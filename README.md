@@ -8,7 +8,7 @@ It gives you three things:
 
 1. **A constraint check.** It reads limits such as `1 ≤ n ≤ 2·10⁵` and shows which running times (O(n), O(n log n), O(n²)…) will fit. This runs offline, with no AI.
 2. **An AI explanation with three hints.** The story is turned into a plain task, followed by hints that go from a gentle nudge to a near-solution idea. You reveal them one at a time.
-3. **Similar practice problems.** A local search finds related problems from a catalog of 72 (58 written for this project and 14 licensed problems from Kattis). If nothing in the catalog is close, it says so.
+3. **Similar practice problems.** A local search finds related problems from a catalog of 301 (287 written for this project and 14 licensed problems from Kattis), covering 38 techniques. If nothing in the catalog is close, it says so.
 
 The whole project runs on a **₹0 budget**: free tools only, and the AI is called only when you ask for an analysis.
 
@@ -41,7 +41,7 @@ flowchart LR
     S --> C[Constraint reader<br/>offline]
     S --> Q[Similar-problem search<br/>offline]
     S --> A[AI analysis]
-    Q --> K[(Catalog<br/>72 problems)]
+    Q --> K[(Catalog<br/>301 problems)]
     A -->|only with a key| G[Groq free API]
     A -->|no key| D[Labelled demo]
 ```
@@ -50,7 +50,7 @@ flowchart LR
 | --- | --- |
 | **Constraint reader** | Turns copied notation into plain text, reads numbers with a small safe grammar (never runs text as code), works out what each number means ("array of n integers", "q queries"), then estimates nine growth curves from O(1) to O(n!). Up to 10⁶ steps is *promising*, up to 10⁸ *possibly feasible*, above that *likely too slow*. These are teaching guides, not verdicts. |
 | **AI analysis** | One request to a free Groq model (`openai/gpt-oss-120b`). The reply must match a strict structure, with exactly three hints, or it is rejected. There are no automatic retries, and at most 10 AI calls per minute. Without a key, a clearly labelled **Demo Mode** example is shown instead. |
-| **Similar-problem search** | TF-IDF text matching (with plural folding) plus about 23 hand-written **task cues**, such as fixed data vs. updates or negative vs. non-negative weights. Final score = 0.8 × text + 0.2 × cues. Technique names are never part of the searched text. A **"No close match"** notice appears when your topic isn't covered. |
+| **Similar-problem search** | TF-IDF text matching (with plural folding) plus about 23 hand-written **task cues**, such as fixed data vs. updates or negative vs. non-negative weights. Final score = 0.8 × text + 0.2 × cues. Technique names are never part of the searched text. A **"No close match"** notice appears when your topic isn't covered. Optionally, a fine-tuned MiniLM model replaces the text score (see [Results](#results)). |
 
 More detail: [architecture](docs/ARCHITECTURE.md) · [constraint reader](docs/DETERMINISTIC_ANALYSIS.md) · [search](docs/RETRIEVAL.md).
 
@@ -231,20 +231,23 @@ GitHub Actions runs all of these on every push ([ci.yml](.github/workflows/ci.ym
 
 ## Results
 
-Search quality is measured on 42 hand-written questions. The 14 **development** questions are used to choose settings; the 28 **held-out** questions are used only to report results.
+Search quality is measured on 150 hand-written questions, split before training: 70 **train** (used only to fine-tune the model), 25 **development** (used to choose settings and the best training epoch) and 55 **held-out test** (scored once, after training, to report results).
 
-Held-out results, current 72-problem catalog, raw statement text:
+Held-out results, 301-problem catalog, raw statement text (46 of the 55 test questions have an answer in the catalog):
 
-| Search | Precision@5 | Recall@5 | MRR |
-| --- | --- | --- | --- |
-| Text only (TF-IDF) | 0.150 | 0.528 | 0.466 |
-| Text + task cues (**default**) | 0.186 | 0.683 | 0.712 |
+| Search | Recall@5 | MRR |
+| --- | --- | --- |
+| Text (TF-IDF) + task cues (**default**) | 0.325 | 0.602 |
+| MiniLM base model + task cues | 0.366 | 0.718 |
+| MiniLM fine-tuned, text only | 0.510 | 0.867 |
+| MiniLM fine-tuned + task cues (**optional**) | **0.497** | **0.878** |
 
 - **Recall@5:** the share of correct problems that appear in the top 5.
 - **MRR:** how high the first correct answer ranks (1.0 = always first).
-- **No-match notice:** it flagged 1 of 7 questions with no answer in the catalog, and gave 0 false alarms on the 21 that have one.
+- **Success margin:** set before training, the fine-tuned model + cues had to reach 0.375 recall@5 and 0.652 MRR (the default + 0.05 each). It passed, so it is offered as an option. The untrained base model does not reach the margin.
+- **No-match notice:** it flagged 1 of 9 test questions with no answer in the catalog, and gave no false alarms.
 
-These numbers are provisional. The labels are assistant-reviewed and still waiting for the project owner's sign-off ([LABEL_REVIEW.md](docs/LABEL_REVIEW.md)), and the test set is small. Full history: [RETRIEVAL.md](docs/RETRIEVAL.md).
+Read these numbers with care. The labels were approved by automated review at the project owner's request and are **not human-reviewed**; the same process wrote the problems, questions and labels, so the scores measure agreement with that process. With 46 scored questions, one question moves recall@5 by about 0.02. These numbers are not comparable with earlier stages, which used a smaller catalog. Full history: [RETRIEVAL.md](docs/RETRIEVAL.md).
 
 ---
 
@@ -295,10 +298,10 @@ Requests take `{"statement": "..."}` with 20–20,000 characters. Errors always 
 - **The AI can be wrong.** Its replies are checked for structure, not correctness.
 - **Hints are not secret.** All three arrive together; the reveal buttons are a study aid.
 - **The constraint reader covers common English patterns only.** Unusual wording and symbolic formulas are reported as unknown rather than guessed. Feasibility labels are rough guides, not judge verdicts.
-- **The catalog is small (72 problems).** Topics such as string matching, number theory, games and max flow are missing.
+- **The catalog is small (301 problems).** Topics such as string matching, number theory, games and max flow are missing.
 - **No login.** The app runs on your own computer or Wi-Fi, or online on free hosting ([how](docs/DEPLOYMENT.md)) that anyone with the link can use. Online, similar problems use word match only, and the free API sleeps when idle (about a minute to wake).
 
-What AlgoLens deliberately does **not** use: databases, web scraping, paid APIs, model training, or automatic retries and fallbacks.
+What AlgoLens deliberately does **not** use: databases, web scraping, paid APIs, or automatic retries and fallbacks. The optional fine-tuned model was trained once, on a separate GPU PC ([how](docs/RETRIEVAL.md#training-on-a-gpu-pc)); the app itself never trains, and runs the model on CPU.
 
 ---
 
