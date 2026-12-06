@@ -38,6 +38,8 @@ The cue weight was **not** changed after relabeling. The dev sweep is flat betwe
 
 ## Your sign-off (about 20 minutes)
 
+Use [the sign-off worksheet](LABEL_REVIEW_WORKSHEET.md) to review all 42 queries in seven batches of six. It includes each full query, proposed matches, catalog task descriptions, and existing review notes. Record explicit user decisions there; preparing the worksheet does not approve any labels. The grouped checklist below is a summary of the same review.
+
 For each query, read its text and the listed `relevant_ids` in the catalog, then mark it here. If you disagree, edit the JSON, run `python -m app.retrieval.catalog_check --strict` and the evaluation, and note the change. When every row is checked, change `label_status` to `user_reviewed` (and update `test_labels_are_marked_assistant_reviewed_not_human_reviewed`).
 
 | Query | Agree? | Notes |
