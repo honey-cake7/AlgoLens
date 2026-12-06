@@ -9,14 +9,13 @@ Normal searches never download anything; they load these folders local-only.
 import argparse
 import hashlib
 import json
-import os
 import shutil
 import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from app.retrieval.config import DEFAULT_FINETUNED_DIR, DEFAULT_MODEL_DIR, FINETUNED_MODEL_ID, MODEL_ID, TRAINED_MODEL_RELEASE, get_retrieval_settings
+from app.retrieval.config import DEFAULT_FINETUNED_DIR, DEFAULT_MODEL_DIR, FINETUNED_MODEL_ID, MODEL_ID, TRAINED_MODEL_RELEASE, get_retrieval_settings, use_local_files_only
 
 MAX_ARCHIVE_BYTES = 512 * 1024 * 1024  # far above the ~90 MB model; refuses runaway downloads
 
@@ -36,7 +35,7 @@ def download_base():
     revision = HfApi().model_info(base_id).sha
     snapshot_download(repo_id=base_id, revision=revision, local_dir=model_dir,
         allow_patterns=["config.json", "config_sentence_transformers.json", "sentence_bert_config.json", "modules.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "vocab.txt", "1_Pooling/config.json"])
-    os.environ["HF_HUB_OFFLINE"] = "1"
+    use_local_files_only()
     from sentence_transformers import SentenceTransformer
     model = SentenceTransformer(str(model_dir), device="cpu", local_files_only=True, trust_remote_code=False)
     shape = model.encode_query(["Check local encoding"], show_progress_bar=False).shape
@@ -85,7 +84,7 @@ def download_trained(release: dict = TRAINED_MODEL_RELEASE, destination: Path = 
         if marker.get("model") != FINETUNED_MODEL_ID or not marker.get("revision"):
             raise SetupError("The archive does not contain the expected fine-tuned model marker")
         if verify_load:
-            os.environ["HF_HUB_OFFLINE"] = "1"
+            use_local_files_only()
             from sentence_transformers import SentenceTransformer
             SentenceTransformer(str(unpacked), device="cpu", local_files_only=True, trust_remote_code=False).encode_query(["Check local encoding"], show_progress_bar=False)
         shutil.rmtree(destination, ignore_errors=True)

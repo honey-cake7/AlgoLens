@@ -24,13 +24,12 @@ import argparse
 import datetime as dt
 import hashlib
 import json
-import os
 import shutil
 import sys
 from pathlib import Path
 
 from app.core.config import REPOSITORY_ROOT
-from app.retrieval.config import FINETUNED_MODEL_ID, MODEL_ID
+from app.retrieval.config import FINETUNED_MODEL_ID, MODEL_ID, use_local_files_only
 from app.retrieval.evaluate import EVALUATION_PATH
 from app.training.devscore import score_encoder
 from app.training.lock import verify_lock
@@ -114,8 +113,7 @@ def main(argv=None) -> int:
         parser.error(f"Base model not found at {args.base}; run: python -m app.retrieval.setup_model --download")
     base_marker = json.loads(base_marker_path.read_text(encoding="utf-8"))
 
-    os.environ["HF_HUB_OFFLINE"] = "1"
-    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    use_local_files_only()  # also disables hub kernels, which broke GPU training offline
     import torch
     from datasets import Dataset
     from sentence_transformers import SentenceTransformer, SentenceTransformerTrainer, SentenceTransformerTrainingArguments

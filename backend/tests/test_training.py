@@ -205,3 +205,16 @@ def test_setup_cli_refuses_trained_download_until_pinned(capsys):
     with pytest.raises(SystemExit) as exit_info:
         setup_model.main(["--download-trained"])
     assert exit_info.value.code == 1 and "pinned" in capsys.readouterr().err
+
+
+def test_model_loading_disables_hub_downloads_and_kernels(tmp_path, monkeypatch):
+    # Hub kernels fetch code from the Hub on GPUs; they broke offline training (decision 029).
+    from app.retrieval import cache
+    from app.retrieval.config import RetrievalUnavailable
+    for name in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "USE_HUB_KERNELS"):
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path / "algolens_model.json").write_text(json.dumps({"model": FINETUNED_MODEL_ID, "revision": "r"}), encoding="utf-8")
+    with pytest.raises(RetrievalUnavailable):
+        cache.load_local_encoder(tmp_path, FINETUNED_MODEL_ID)  # no weights here, so loading fails
+    import os
+    assert os.environ["USE_HUB_KERNELS"] == "0" and os.environ["HF_HUB_OFFLINE"] == "1"

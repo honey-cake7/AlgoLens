@@ -5,7 +5,7 @@ from collections import OrderedDict
 from pathlib import Path
 from threading import RLock
 
-from app.retrieval.config import RetrievalSettings, RetrievalUnavailable
+from app.retrieval.config import RetrievalSettings, RetrievalUnavailable, use_local_files_only
 
 _lock = RLock()
 _indexes = OrderedDict()
@@ -25,6 +25,7 @@ def load_local_encoder(path: Path, model: str):
         marker = json.loads((path / "algolens_model.json").read_text(encoding="utf-8"))
         if marker["model"] != model or not marker.get("revision"):
             raise ValueError("Model identity mismatch")
+        use_local_files_only()
         from sentence_transformers import SentenceTransformer
         return SentenceTransformer(str(path), device="cpu", local_files_only=True, trust_remote_code=False)
     except Exception:

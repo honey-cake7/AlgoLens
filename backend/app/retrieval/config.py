@@ -1,5 +1,6 @@
 """Independent local retrieval settings; invalid LLM settings do not affect search."""
 
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -19,6 +20,19 @@ DEFAULT_FINETUNED_DIR = REPOSITORY_ROOT / ".cache" / "models" / "algolens-minilm
 TRAINED_MODEL_RELEASE: dict = {"url": None, "sha256": None}
 # Task-cue blend weight, selected on the dev split only (docs/RETRIEVAL.md).
 CUE_WEIGHT = 0.2
+
+
+def use_local_files_only() -> None:
+    """Keep model loading on this machine.
+
+    HF_HUB_OFFLINE stops Hugging Face downloads. USE_HUB_KERNELS=0 stops
+    transformers from swapping layers for "hub kernels", which it does by
+    default when the optional `kernels` package is installed and which fetch
+    code from the Hub (on a GPU this failed even in offline mode).
+    """
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    os.environ["USE_HUB_KERNELS"] = "0"
 
 
 class RetrievalUnavailable(Exception):
