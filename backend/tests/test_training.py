@@ -201,10 +201,18 @@ def test_fetch_requires_https(tmp_path):
         setup_model.fetch("http://example.invalid/m.zip", tmp_path / "m.zip")
 
 
-def test_setup_cli_refuses_trained_download_until_pinned(capsys):
+def test_setup_cli_refuses_trained_download_until_pinned(capsys, monkeypatch):
+    monkeypatch.setattr(setup_model, "TRAINED_MODEL_RELEASE", {"url": None, "sha256": None})
     with pytest.raises(SystemExit) as exit_info:
         setup_model.main(["--download-trained"])
     assert exit_info.value.code == 1 and "pinned" in capsys.readouterr().err
+
+
+def test_pinned_release_is_an_https_github_asset_with_a_sha256():
+    from app.retrieval.config import TRAINED_MODEL_RELEASE
+    assert TRAINED_MODEL_RELEASE["url"].startswith("https://github.com/honey-cake7/AlgoLens/releases/download/")
+    assert TRAINED_MODEL_RELEASE["url"].endswith(".zip")
+    assert len(TRAINED_MODEL_RELEASE["sha256"]) == 64 and int(TRAINED_MODEL_RELEASE["sha256"], 16) >= 0
 
 
 def test_model_loading_disables_hub_downloads_and_kernels(tmp_path, monkeypatch):

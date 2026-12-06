@@ -355,7 +355,7 @@ test('standalone practice search uses only local retrieval and preserves paste g
   expect(data.reranking).toBe('task_cues')
   const section = page.getByRole('region', { name: 'Similar practice problems', exact: true })
   await expect(section.getByRole('heading', { name: 'Static ledger totals', exact: true })).toBeVisible()
-  await expect(section).toContainText('TF-IDF + task cues')
+  await expect(section).toContainText('TF-IDF word match + task cues')
   await expect(section).toContainText('Blended score:')
   await expect(section).toContainText('Shared task cues:')
   await expect(section.getByText('AlgoLens practice example', { exact: false })).toHaveCount(5)
@@ -392,6 +392,53 @@ test('visible semantic fallback never mislabels lexical matches', async ({ page 
   await expect(section).toContainText('Semantic model is missing. Using TF-IDF')
   await expect(section).toContainText('TF-IDF')
   await expect(section).not.toContainText('Local semantic')
+})
+
+test('matching switch reruns only the practice search with the fine-tuned model', async ({ page }) => {
+  const methods: (string | undefined)[] = []
+  let analyses = 0
+  await page.route('**/api/v1/analyze', route => { analyses += 1; return route.abort() })
+  await page.route('**/api/v1/similar', async route => {
+    const method = route.request().postDataJSON().method as string | undefined
+    methods.push(method)
+    // Always ask the real test server for word match; the model result below is a fixture.
+    const data = await (await route.fetch({ postData: JSON.stringify({ ...route.request().postDataJSON(), method: 'tfidf' }) })).json()
+    if (method !== 'finetuned') return route.fulfill({ json: data })
+    // Fixture: the browser tests do not load a real model.
+    await route.fulfill({ json: { ...data, requested_method: 'semantic', retrieval_method: 'semantic', embedding_model: 'algolens/minilm-ft',
+      matches: data.matches.map((item: Record<string, unknown>) => ({ ...item, retrieval_method: 'semantic', explanation: 'Fixture: fine-tuned cosine similarity.' })) } })
+  })
+  await page.goto('/')
+  const matching = page.getByRole('group', { name: 'Similar-problem matching' })
+  await expect(matching.getByRole('radio', { name: 'Word match' })).toBeChecked()
+  await page.getByLabel('Problem statement', { exact: true }).fill(retrievalQuery)
+  await page.getByRole('button', { name: 'Find similar problems', exact: true }).click()
+  const section = page.getByRole('region', { name: 'Similar practice problems', exact: true })
+  await expect(section).toContainText('TF-IDF word match + task cues')
+  await matching.getByText('Fine-tuned model', { exact: true }).click()
+  await expect(section).toContainText('Fine-tuned model + task cues')
+  await expect(section).toContainText('Fixture: fine-tuned cosine similarity.')
+  await matching.getByText('Word match', { exact: true }).click()
+  await expect(section).toContainText('TF-IDF word match + task cues')
+  expect(methods).toEqual(['tfidf', 'finetuned', 'tfidf'])
+  expect(analyses).toBe(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})
+
+test('choosing the fine-tuned model without it installed says so visibly', async ({ page }) => {
+  await page.route('**/api/v1/similar', async route => {
+    const data = await (await route.fetch({ postData: JSON.stringify({ ...route.request().postDataJSON(), method: 'tfidf' }) })).json()
+    // Fixture: the server fell back to word match.
+    await route.fulfill({ json: { ...data, requested_method: 'semantic', retrieval_method: 'tfidf', embedding_model: null } })
+  })
+  await page.goto('/')
+  await page.getByRole('group', { name: 'Similar-problem matching' }).getByText('Fine-tuned model', { exact: true }).click()
+  await page.getByLabel('Problem statement', { exact: true }).fill(retrievalQuery)
+  await page.getByRole('button', { name: 'Find similar problems', exact: true }).click()
+  const section = page.getByRole('region', { name: 'Similar practice problems', exact: true })
+  await expect(section.getByRole('note')).toContainText('The model you chose is not available on the server.')
+  await expect(section).toContainText('TF-IDF word match')
+  await expect(section).not.toContainText('Fine-tuned model +')
 })
 
 test('local search has an explicit empty state', async ({ page }) => {

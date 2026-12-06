@@ -32,8 +32,8 @@ The retrieval configuration is independent of LLM settings. Invalid Groq credent
 | --- | --- |
 | RETRIEVAL_METHOD | tfidf |
 | RETRIEVAL_TOP_K | 5, allowed 1–20 |
-| EMBEDDING_MODEL | sentence-transformers/all-MiniLM-L6-v2 |
-| EMBEDDING_CACHE_DIR | .cache/models/all-MiniLM-L6-v2 relative to repository root |
+| EMBEDDING_MODEL | sentence-transformers/all-MiniLM-L6-v2; or algolens/minilm-ft (Stage 7 fine-tuned model) |
+| EMBEDDING_CACHE_DIR | .cache/models/all-MiniLM-L6-v2 (or .cache/models/algolens-minilm-ft for the fine-tuned model), relative to repository root |
 
 TF-IDF needs the standard `pip install -e './backend[dev]'`. Optional semantic setup from the repository root is:
 
@@ -61,15 +61,15 @@ A lock guards initialization and neural search. `/similar` is synchronous and Fa
 
 ## API and frontend
 
-`POST /api/v1/similar` accepts `{"statement":"...","k":5}`. It shares the existing 20–20,000 trimmed Unicode-character input contract; malformed JSON, blank/invalid statements, and noninteger/out-of-range K return 422. The service handles an empty catalog/query explicitly. The endpoint returns a safe 503 for configuration/catalog failures without exposing raw exceptions.
+`POST /api/v1/similar` accepts `{"statement":"...","k":5,"method":"tfidf"}`. The optional `method` is a per-search choice: `tfidf` (word match) or `finetuned` (the Stage 7 model `algolens/minilm-ft`, used from `EMBEDDING_CACHE_DIR` when that names the fine-tuned model, otherwise from `.cache/models/algolens-minilm-ft`). Leaving it out keeps the configured `RETRIEVAL_METHOD`. Other values return 422. It shares the existing 20–20,000 trimmed Unicode-character input contract; malformed JSON, blank/invalid statements, and noninteger/out-of-range K return 422. The service handles an empty catalog/query explicitly. The endpoint returns a safe 503 for configuration/catalog failures without exposing raw exceptions.
 
-SimilarResponse includes actual query, query source, requested/actual method, catalog revision, matches, and warnings. Each match contains ID, title, description, difficulty, technique tags, finite cosine score, actual method, metadata/signal-based explanation, original-practice provenance, and null URL. No model generates recommendation explanations.
+SimilarResponse includes actual query, query source, requested/actual method, the embedding model that ranked the matches (`embedding_model`, null for TF-IDF), catalog revision, matches, and warnings. Each match contains ID, title, description, difficulty, technique tags, finite cosine score, actual method, metadata/signal-based explanation, original-practice provenance, and null URL. No model generates recommendation explanations.
 
 `POST /api/v1/analyze` adds optional server-owned `similar_problems` and `retrieval_warning`, outside AnalysisContent. The Groq adapter, prompt, generation schema, and single request remain unchanged. Fake mode always searches the actual user statement. Real AI mode may reuse an existing simplification only when the provider reports no uncertainties. That rule is a heuristic, not a semantic reliability proof; the response and UI disclose AI query provenance. With reported uncertainty, raw text is used. No extra rewrite request occurs.
 
 Retrieval configuration/loading/timeout failures cannot replace a successful analysis with an error. The frontend also discards malformed optional retrieval data while retaining valid analysis/hints. Standalone malformed retrieval responses are rejected safely. **Find similar problems** makes only a `/similar` request. **Assess constraints only** still uses only `/assess`. All actions share input validation, duplicate-submit protection, stale-result clearing, and preserved input on error.
 
-The existing design is preserved. Similar Problems shows up to five original practice cards with difficulty, tags, scores, actual method, explanations, and limitations. It starts collapsed for combined analyses because tags may hint at a technique, and expanded for explicit practice search. No fake external links are rendered. Desktop/mobile browser checks and screenshot inspection cover the flow.
+The existing design is preserved. Similar Problems shows up to five original practice cards with difficulty, tags, scores, actual method, explanations, and limitations. It starts collapsed for combined analyses because tags may hint at a technique, and expanded for explicit practice search. A **Similar-problem matching** switch in the input panel chooses **Word match** (the default) or **Fine-tuned model** for each search. Changing it while results are shown reruns only the `/similar` search; the analysis and hints stay. A full analysis searches with the server default, so the app reruns the practice search when that differs from the switch. If the server cannot load the fine-tuned model, the results say so in a visible note and use word match. No fake external links are rendered. Desktop/mobile browser checks and screenshot inspection cover the flow.
 
 ## Measured experiment and metric definitions
 
@@ -325,6 +325,35 @@ Larger relevant sets (up to 9 records) cap recall@5 lower than in Stage 6, so th
 Full rows are in [retrieval_results_stage7_baseline.json](retrieval_results_stage7_baseline.json). The "no close match" notice flags 1 of 9 raw held-out no-match queries with no false flags.
 
 **Success margin, stated before training:** on raw test queries, the fine-tuned model + cues must reach at least **R@5 0.375 and MRR 0.652** (TF-IDF + cues plus 0.05 each). Otherwise the model is reported and not offered. TF-IDF + cues stays the default either way.
+
+### Held-out result: passed (scored once on 2026-12-06)
+
+The model `algolens/minilm-ft` (revision `7ba4afed1f31`, best epoch 4 of 4 on dev, trained on an NVIDIA GPU, release `model-v1`) was scored on the test split once, after training. It ran on CPU with the same data hashes as the baseline. Nothing was retrained, reselected or retuned afterwards.
+
+| Test split, 55 queries (46 with matches) | Raw R@5 / MRR | Normalized R@5 / MRR |
+|---|---|---|
+| TF-IDF + cues (baseline, the default) | 0.325 / 0.602 | 0.485 / 0.885 |
+| MiniLM base + cues | 0.366 / 0.718 | 0.562 / 0.937 |
+| MiniLM fine-tuned, text only | 0.510 / 0.867 | 0.627 / 0.951 |
+| **MiniLM fine-tuned + cues** | **0.497 / 0.878** | 0.622 / 0.962 |
+
+On raw test queries, fine-tuned + cues clears the margin of 0.375 / 0.652 by +0.122 R@5 and +0.226 MRR. The base model alone does not clear it: its R@5 is 0.366, so fine-tuning is the source of the gain. The "no close match" notice behaves the same as the baseline (1 of 9 raw no-match queries flagged, no false flags). Dev raw + cues is 0.503 / 0.815. Full rows are in [retrieval_results_stage7.json](retrieval_results_stage7.json).
+
+Read these numbers with care:
+- **Labels are not human-reviewed.** The same automated process wrote the records, the queries and their labels (decision 029). The scores measure agreement with that process, not with an independent judge, and the shared writing style may make held-out queries easier for a model trained on train queries.
+- **The test set is small.** With 46 scored queries, one query moves R@5 by about 0.02.
+- **Cues and the text-only model.** On test, the fine-tuned model without cues has a slightly higher R@5 (0.510 vs 0.497) and a lower MRR. The cue weight was not changed because of this; changing it now would be tuning on test.
+- A higher score shows the model finds labeled similar records more often. It does not show that the records are algorithmically equivalent.
+
+Because the margin was met, the fine-tuned model is offered as an **option**. TF-IDF + cues stays the default. To use it on the main PC:
+
+```powershell
+backend/.venv/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+backend/.venv/Scripts/python.exe -m pip install -e './backend[semantic]'
+backend/.venv/Scripts/python.exe -m app.retrieval.setup_model --download-trained
+```
+
+Then pick **Fine-tuned model** under "Similar-problem matching" in the app, or send `"method": "finetuned"` to `/api/v1/similar`. To make it the server default instead, set `RETRIEVAL_METHOD=semantic` and `EMBEDDING_MODEL=algolens/minilm-ft` in the backend configuration and restart. The first fine-tuned search after a restart loads the model and encodes the catalog (about 15 s on this laptop's CPU); later searches take tens of milliseconds. `--download-trained` fetches the pinned release zip (83.4 MB), checks its sha256 before unpacking, and unpacks it into `.cache/models/algolens-minilm-ft`. That folder is used automatically when `EMBEDDING_CACHE_DIR` is not set; a relative `EMBEDDING_CACHE_DIR` is resolved from the repository root. As with the base model, a missing or broken model falls back visibly to TF-IDF.
 
 Known baseline weakness: `paint_ranges_sum` (range assignment with range sums) repeats the phrase "range-sum queries on an array" and outranks the static-array record `ledger_ranges` for a static range-sum question. Cues lift `ledger_ranges` from 7th to 2nd but cannot overturn that text overlap. Records were not reworded and the cue weight was not retuned to hide it.
 
