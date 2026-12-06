@@ -28,7 +28,7 @@ def test_shipped_catalog_mixes_original_and_reviewed_external_records():
     records = load_catalog()[0]
     original = [item for item in records if item.source_type == "original_practice"]
     external = [item for item in records if item.source_type == "external_curated"]
-    assert len(original) == 58 and len(external) == 14
+    assert len(original) == 287 and len(external) == 14
     assert all(item.source_url is None and item.attribution is None for item in original)
     for item in external:
         # Only pages actually inspected; ids mirror the URL slug.
@@ -93,7 +93,7 @@ def test_service_passes_attribution_to_external_matches():
 
 def test_checker_passes_on_shipped_data():
     report = catalog_check.check()
-    assert report["records"] == 72 and report["problems"] == 0
+    assert report["records"] == 301 and report["problems"] == 0
     assert report["near_duplicates"] == [] and report["query_leakage"] == [] and report["unknown_relevance_ids"] == []
     assert report["single_record_techniques"] == []  # every technique has at least two records
 

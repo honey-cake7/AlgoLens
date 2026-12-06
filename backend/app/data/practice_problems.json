@@ -1104,5 +1104,3318 @@
     "attribution": "“Kastenlauf” by Jakob Krainz (GCPC 2013), Kattis. License: CC BY-SA 3.0. Summary paraphrased by AlgoLens and shared under CC BY-SA 3.0.",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "verified_on": "2026-11-20"
+  },
+  {
+    "id": "knight_hops",
+    "title": "Knight crossing",
+    "short_description": "A chess knight stands on one square of an empty N by N board. Report the fewest knight moves needed to reach a given target square.",
+    "normalized_description": "On an N by N board, find the minimum number of knight moves from a start square to a target square.",
+    "main_technique": "bfs",
+    "secondary_tags": [
+      "implicit_graph",
+      "grid"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "wildfire_spread",
+    "title": "Spreading wildfire",
+    "short_description": "Several trees in a forest map start burning at minute zero, and fire spreads each minute to the four neighbouring tree cells. For every tree, report the minute it catches fire, or that it never burns.",
+    "normalized_description": "Given a grid with several source cells, compute for every passable cell the minimum number of four-directional unit steps from the nearest source, or report it unreachable.",
+    "main_technique": "bfs",
+    "secondary_tags": [
+      "multi_source",
+      "grid"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "dial_lock",
+    "title": "Four-dial padlock",
+    "short_description": "A padlock has four dials showing digits. One turn moves a single dial up or down by one, wrapping around. Some combinations jam the lock. Find the fewest turns from 0000 to the opening code.",
+    "normalized_description": "States are four-digit strings; one step changes one digit by plus or minus one modulo ten; some states are forbidden. Find the minimum number of steps between two states or report impossible.",
+    "main_technique": "bfs",
+    "secondary_tags": [
+      "implicit_graph",
+      "state_space"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "friends_within_k",
+    "title": "Friends of friends",
+    "short_description": "In a social network, friendships are mutual. Count how many members are within K friendship hops of a chosen member, not counting that member.",
+    "normalized_description": "In an unweighted undirected graph, count the vertices other than a source whose edge-count distance from the source is at most K.",
+    "main_technique": "bfs",
+    "secondary_tags": [
+      "levels",
+      "unweighted_graph"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "two_tables",
+    "title": "Two banquet tables",
+    "short_description": "Guests must sit at one of two tables, and some pairs of guests are feuding. Decide whether every feuding pair can be placed at different tables, and give a valid seating if it exists.",
+    "normalized_description": "Given an undirected graph, assign each vertex one of two labels so that every edge connects different labels, or report that no such labeling exists.",
+    "main_technique": "bfs",
+    "secondary_tags": [
+      "bipartite",
+      "two_coloring"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "nearest_hospital",
+    "title": "Nearest hospital",
+    "short_description": "A city has intersections joined by two-way streets with travel times, and a few intersections have hospitals. For every intersection, report the travel time to its closest hospital.",
+    "normalized_description": "Given an undirected graph with nonnegative edge weights and a set of source vertices, compute for every vertex the minimum path weight from any source.",
+    "main_technique": "dijkstra",
+    "secondary_tags": [
+      "multi_source",
+      "nonnegative_weights"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "cheapest_refuel_trip",
+    "title": "Refuelling road trip",
+    "short_description": "Each town sells fuel at its own price per litre, roads use fuel equal to their length, and the tank holds at most C litres. Find the cheapest cost to drive from one town to another starting with an empty tank.",
+    "normalized_description": "Find a minimum-cost path in a state graph whose states are (vertex, fuel level) with nonnegative transition costs for buying one unit or traversing an edge, from a start state to any state at the target vertex.",
+    "main_technique": "dijkstra",
+    "secondary_tags": [
+      "state_graph",
+      "nonnegative_weights"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "least_effort_hike",
+    "title": "Least effort hike",
+    "short_description": "A hiker crosses a height map from the top-left to the bottom-right cell, moving in four directions. Entering a cell costs its given nonnegative toll. Find the minimum total toll of a crossing.",
+    "normalized_description": "On a grid with nonnegative cell entry costs and four-directional moves, find the minimum total cost path between two corner cells.",
+    "main_technique": "dijkstra",
+    "secondary_tags": [
+      "grid",
+      "nonnegative_weights"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "count_fastest_routes",
+    "title": "Counting fastest routes",
+    "short_description": "Flights between airports have positive durations. Find the shortest travel time from the first airport to the last and how many different routes achieve it, modulo a prime.",
+    "normalized_description": "In a directed graph with positive edge weights, compute the minimum path weight from a source to a target and the number of distinct minimum-weight paths modulo a given modulus.",
+    "main_technique": "dijkstra",
+    "secondary_tags": [
+      "path_counting",
+      "nonnegative_weights"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "half_price_coupon",
+    "title": "One discount coupon",
+    "short_description": "A traveller may use a single coupon that halves the price of one flight. Find the cheapest total price from the home city to the destination.",
+    "normalized_description": "In a directed graph with nonnegative weights, find a minimum-cost path from source to target where the weight of at most one chosen edge is halved, rounding down.",
+    "main_technique": "dijkstra",
+    "secondary_tags": [
+      "state_graph",
+      "nonnegative_weights"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "hop_limited_fares",
+    "title": "At most K stopovers",
+    "short_description": "Flights have prices, and a passenger refuses itineraries with more than K stopovers. Find the cheapest price from the origin to the destination under that limit.",
+    "normalized_description": "Find a minimum total weight path from a source to a target in a directed weighted graph using at most K plus one edges, or report none.",
+    "main_technique": "bellman_ford",
+    "secondary_tags": [
+      "hop_limit"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "schedule_constraints",
+    "title": "Timing constraints",
+    "short_description": "A planner has statements of the form 'event B starts at most c minutes after event A', where c may be negative. Decide whether start times exist that satisfy all statements and produce one.",
+    "normalized_description": "Given constraints x_j - x_i <= c with integer c possibly negative, decide feasibility by detecting a negative-weight cycle in the constraint graph and output a feasible assignment if one exists.",
+    "main_technique": "bellman_ford",
+    "secondary_tags": [
+      "difference_constraints",
+      "negative_cycle"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "exchange_loop",
+    "title": "Exchange loop profit",
+    "short_description": "A trader knows exchange rates between pairs of currencies. Decide whether some sequence of exchanges starting and ending in the same currency multiplies money by more than one.",
+    "normalized_description": "Given a directed graph with positive multiplicative edge rates, decide whether a cycle exists whose rate product exceeds one, equivalently a negative cycle under negated logarithmic weights.",
+    "main_technique": "bellman_ford",
+    "secondary_tags": [
+      "negative_cycle",
+      "logarithms"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "energy_portals",
+    "title": "Energy portals",
+    "short_description": "A robot moves along one-way corridors; some drain energy and some recharge it. Find the least energy needed to travel from the dock to each room, reporting rooms where the cost can be lowered without limit.",
+    "normalized_description": "Compute single-source minimum path weights in a directed graph with signed edge weights, labelling targets that can be reached through a negative-weight cycle as unbounded below.",
+    "main_technique": "bellman_ford",
+    "secondary_tags": [
+      "negative_weights",
+      "unbounded"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "endless_score",
+    "title": "Endless score",
+    "short_description": "A game moves from room 1 to room N along one-way passages, each adding a signed number of points. Find the highest possible score at room N, or report that it is unbounded.",
+    "normalized_description": "In a directed graph with signed weights, find the maximum path weight from vertex 1 to vertex N, or report unbounded if a positive-weight cycle lies on some path between them.",
+    "main_technique": "bellman_ford",
+    "secondary_tags": [
+      "positive_cycle",
+      "longest_path"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "reverse_to_reach",
+    "title": "Reversing one-way streets",
+    "short_description": "A town has one-way streets. Find the minimum number of streets whose direction must be reversed so that a path from junction 1 to junction N exists.",
+    "normalized_description": "Given a directed graph, find the minimum number of edges to traverse against their direction on a path from vertex 1 to vertex N, using cost zero forward and cost one backward.",
+    "main_technique": "zero_one_bfs",
+    "secondary_tags": [
+      "edge_reversal"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "arrow_grid",
+    "title": "Arrow grid",
+    "short_description": "Every cell of a board shows an arrow. Following the arrow is free, and repainting a cell's arrow costs one. Find the cheapest way to make a path from the top-left to the bottom-right cell.",
+    "normalized_description": "On a grid where each cell has a preferred direction, moving in that direction costs zero and any other four-directional move costs one; find the minimum cost between two corner cells.",
+    "main_technique": "zero_one_bfs",
+    "secondary_tags": [
+      "grid",
+      "edge_cost_zero_one"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "line_changes",
+    "title": "Fewest line changes",
+    "short_description": "A metro map lists which stations each line serves. Riding along a line is free, while switching lines at a station costs one. Find the fewest line switches from one station to another.",
+    "normalized_description": "Model (station, line) states where moving along the same line costs zero and changing line at a station costs one; find the minimum cost between two stations.",
+    "main_technique": "zero_one_bfs",
+    "secondary_tags": [
+      "state_graph",
+      "edge_cost_zero_one"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "double_or_increment",
+    "title": "Free doubling",
+    "short_description": "A counter starts at S. Doubling the counter is free and adding one costs one coin, and the counter may never exceed a limit. Find the cheapest way to reach exactly T.",
+    "normalized_description": "In an implicit graph on integers up to a bound, an edge from x to 2x costs zero and from x to x+1 costs one; find the minimum cost from S to T.",
+    "main_technique": "zero_one_bfs",
+    "secondary_tags": [
+      "implicit_graph",
+      "edge_cost_zero_one"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "free_tunnels",
+    "title": "Free tunnels",
+    "short_description": "Walking between neighbouring villages takes one hour, while some villages are linked by instant underground tunnels. Find the fewest walking hours from the first village to the last.",
+    "normalized_description": "In an undirected graph whose edges have weight zero or one, find the minimum path weight between two vertices.",
+    "main_technique": "zero_one_bfs",
+    "secondary_tags": [
+      "mixed_edges"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "largest_alliance",
+    "title": "Largest alliance",
+    "short_description": "Kingdoms sign alliances one at a time, and allied kingdoms merge into one bloc. After each treaty report the size of the largest bloc.",
+    "normalized_description": "Under online union operations on initially singleton sets, report the maximum set size after each union.",
+    "main_technique": "disjoint_set_union",
+    "secondary_tags": [
+      "component_size"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "bridge_closures",
+    "title": "Closing bridges",
+    "short_description": "Bridges between islands close one by one in a known order. After each closure report how many groups of islands are still connected to each other.",
+    "normalized_description": "Given an undirected graph and an order in which all edges are deleted, report the number of connected components after each deletion by processing insertions in reverse with union-find.",
+    "main_technique": "disjoint_set_union",
+    "secondary_tags": [
+      "offline",
+      "reverse_processing"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "equation_check",
+    "title": "Equal and unequal",
+    "short_description": "A list of statements says pairs of variables are equal or unequal. Decide whether all statements can hold at once.",
+    "normalized_description": "Given equality and inequality constraints between variables, decide satisfiability by merging equal variables and checking that no inequality joins two variables in the same set.",
+    "main_technique": "disjoint_set_union",
+    "secondary_tags": [
+      "equality_constraints"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "parity_claims",
+    "title": "Parity claims",
+    "short_description": "Statements claim that the number of ones between positions l and r of a hidden bit string is even or odd. Find the first statement that contradicts the earlier ones.",
+    "normalized_description": "Process parity relations between prefix positions online with union-find storing parity to the root, and report the first relation inconsistent with previous ones.",
+    "main_technique": "disjoint_set_union",
+    "secondary_tags": [
+      "parity",
+      "weighted_union_find"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "merge_accounts",
+    "title": "Merging accounts",
+    "short_description": "Each sign-up lists a name and several email addresses. Sign-ups that share any email belong to the same person. Count the distinct people.",
+    "normalized_description": "Given lists of identifiers, merge lists that share an identifier transitively and count the resulting groups.",
+    "main_technique": "disjoint_set_union",
+    "secondary_tags": [
+      "grouping"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "wells_and_pipes",
+    "title": "Wells and pipes",
+    "short_description": "Each house can dig its own well at a known cost, or be connected by pipe to another house at a known cost. Find the cheapest way to supply water to every house.",
+    "normalized_description": "Minimize total cost to connect all vertices where each vertex may instead pay its own activation cost, by adding a virtual vertex with those costs as edges and taking a minimum spanning tree.",
+    "main_technique": "minimum_spanning_tree",
+    "secondary_tags": [
+      "virtual_vertex"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "manhattan_wiring",
+    "title": "Wiring terminals",
+    "short_description": "Terminals sit at integer points on a board. A wire between two terminals costs their Manhattan distance. Connect all terminals as cheaply as possible.",
+    "normalized_description": "Given integer grid coordinates of N terminals, find the minimum total Manhattan length of links forming a connected network over all terminals, using a dense-graph spanning tree.",
+    "main_technique": "minimum_spanning_tree",
+    "secondary_tags": [
+      "dense_graph"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "strongest_backbone",
+    "title": "Strongest backbone",
+    "short_description": "Each possible link between servers has a capacity score. Pick links that connect all servers while maximizing the total score of the chosen links.",
+    "normalized_description": "Select edges of a weighted undirected graph that connect all vertices with maximum total weight.",
+    "main_technique": "minimum_spanning_tree",
+    "secondary_tags": [
+      "maximum_spanning_tree"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "must_use_links",
+    "title": "Contracted links",
+    "short_description": "A network must contain a few already-signed contracts for specific links. Add more links so all sites connect, minimizing the total cost including the forced links.",
+    "normalized_description": "Find a minimum total weight connected spanning subgraph of a weighted undirected graph that must contain a given set of edges.",
+    "main_technique": "minimum_spanning_tree",
+    "secondary_tags": [
+      "forced_edges"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "k_clusters",
+    "title": "Spacing clusters",
+    "short_description": "Split a set of points into exactly K groups so that the smallest distance between points in different groups is as large as possible. Report that distance.",
+    "normalized_description": "Partition points into K nonempty clusters maximizing the minimum distance between points of different clusters, by stopping a Kruskal merge at K components.",
+    "main_technique": "minimum_spanning_tree",
+    "secondary_tags": [
+      "clustering"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "smallest_order",
+    "title": "Smallest valid order",
+    "short_description": "Tasks are numbered and some must precede others. Among all valid orders, print the one that is smallest when compared position by position.",
+    "normalized_description": "Output the lexicographically smallest ordering of vertices that respects all directed edges, or report that a cycle prevents any ordering.",
+    "main_technique": "topological_sorting",
+    "secondary_tags": [
+      "lexicographic",
+      "priority_queue"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "alien_dictionary",
+    "title": "Unknown alphabet",
+    "short_description": "A list of words is sorted according to an unknown alphabet. Recover an order of the letters consistent with the list, or report that the list is contradictory.",
+    "normalized_description": "Derive precedence edges between symbols from adjacent words in a sorted list and find an ordering of symbols consistent with them, or detect a contradiction.",
+    "main_technique": "topological_sorting",
+    "secondary_tags": [
+      "order_inference"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "longest_chain_dag",
+    "title": "Longest project chain",
+    "short_description": "Tasks have durations and dependency arrows with no cycles. Find the minimum total time to finish everything when unlimited workers run independent tasks in parallel.",
+    "normalized_description": "In a directed acyclic graph with vertex durations, compute the maximum total duration over all paths by processing vertices in dependency order.",
+    "main_technique": "topological_sorting",
+    "secondary_tags": [
+      "dag",
+      "longest_path"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "unique_order",
+    "title": "Only one order?",
+    "short_description": "Given precedence rules between contestants, decide whether exactly one ranking is consistent with all rules, whether several are, or whether none is.",
+    "normalized_description": "Decide whether a directed graph has no valid vertex ordering, exactly one, or more than one, by checking whether the zero in-degree queue ever holds two vertices.",
+    "main_technique": "topological_sorting",
+    "secondary_tags": [
+      "uniqueness"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "deadlock_check",
+    "title": "Deadlock check",
+    "short_description": "Processes wait for resources held by other processes. Given who waits for whom, decide whether some processes are stuck in a circular wait.",
+    "normalized_description": "Decide whether a directed graph contains a cycle.",
+    "main_technique": "topological_sorting",
+    "secondary_tags": [
+      "cycle_detection"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "largest_oil_field",
+    "title": "Largest oil field",
+    "short_description": "A survey map marks oil cells. Cells touching in any of eight directions belong to the same field. Report the size of the largest field.",
+    "normalized_description": "Find the largest connected component size among marked grid cells under eight-directional adjacency.",
+    "main_technique": "flood_fill",
+    "secondary_tags": [
+      "eight_directional",
+      "component_size"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "surrounded_regions",
+    "title": "Capturing territory",
+    "short_description": "On a board of stones, every open region that does not touch the board edge is captured and filled. Output the board after captures.",
+    "normalized_description": "Mark every connected region of open grid cells that does not touch the border, under four-directional adjacency, by flood filling from border cells first.",
+    "main_technique": "flood_fill",
+    "secondary_tags": [
+      "border_fill"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "distinct_islands",
+    "title": "Distinct island shapes",
+    "short_description": "Count how many differently shaped islands appear on a map, where two islands have the same shape if one is a shifted copy of the other.",
+    "normalized_description": "Count connected components of marked grid cells, under four-directional adjacency, that are distinct up to translation.",
+    "main_technique": "flood_fill",
+    "secondary_tags": [
+      "canonical_shape"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "colour_patches",
+    "title": "Colour patches",
+    "short_description": "An image stores a colour in each pixel. Count the patches, where a patch is a maximal group of same-colour pixels linked through side neighbours.",
+    "normalized_description": "Count maximal four-directionally connected groups of equal-valued cells in a grid where every cell has a value.",
+    "main_technique": "flood_fill",
+    "secondary_tags": [
+      "multi_colour"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "inland_lakes",
+    "title": "Inland lakes",
+    "short_description": "On an island map, water connected to the edge of the map is sea. Count the separate bodies of water that are completely surrounded by land.",
+    "normalized_description": "Count four-directionally connected components of water cells that contain no border cell.",
+    "main_technique": "flood_fill",
+    "secondary_tags": [
+      "border_exclusion"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "xor_span_queries",
+    "title": "Checksum spans",
+    "short_description": "A firmware image is stored as a list of bytes that never changes. Engineers ask for the bitwise XOR of the bytes between two positions many times.",
+    "normalized_description": "Given an immutable integer array, answer many queries for the bitwise XOR of elements over an inclusive index range.",
+    "main_technique": "prefix_sums",
+    "secondary_tags": [
+      "xor",
+      "static_queries"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "vowel_window_counts",
+    "title": "Vowel counts",
+    "short_description": "A long fixed text is given. For many pairs of positions, report how many vowels appear between them, inclusive.",
+    "normalized_description": "Given a fixed string, answer many queries for the number of characters from a given set inside an inclusive index range.",
+    "main_technique": "prefix_sums",
+    "secondary_tags": [
+      "counting",
+      "static_queries"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "balance_point",
+    "title": "Balance point",
+    "short_description": "Weights hang at positions along a rod. Find the first position where the total weight strictly left of it equals the total strictly right of it.",
+    "normalized_description": "Find the smallest index whose left-side element total equals its right-side element total in a signed array, or report none.",
+    "main_technique": "prefix_sums",
+    "secondary_tags": [
+      "single_pass"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "average_rating_ranges",
+    "title": "Average rating ranges",
+    "short_description": "Daily ratings for a past season are recorded and never revised. For many date ranges, report the average rating rounded down.",
+    "normalized_description": "Given a fixed integer array, answer many queries for the floor of the mean of elements over an inclusive index range.",
+    "main_technique": "prefix_sums",
+    "secondary_tags": [
+      "static_queries",
+      "average"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "box_totals_3d",
+    "title": "Warehouse box totals",
+    "short_description": "A warehouse is a 3D lattice of shelves, each holding a fixed count of parcels. Answer many queries for the total parcels inside an axis-aligned box of shelves.",
+    "normalized_description": "Given an immutable three-dimensional integer array, answer many inclusive axis-aligned box sum queries by inclusion-exclusion over cumulative sums.",
+    "main_technique": "prefix_sums",
+    "secondary_tags": [
+      "three_dimensional",
+      "static_queries"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "poster_layers",
+    "title": "Poster layers",
+    "short_description": "Rectangular posters are glued on a wall one after another. After all posters are placed, report how many posters cover each wall cell.",
+    "normalized_description": "Apply many rectangle increments to an initially zero grid and output the final value of every cell, using a two-dimensional difference array.",
+    "main_technique": "difference_array",
+    "secondary_tags": [
+      "two_dimensional",
+      "offline_updates"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "shuttle_capacity",
+    "title": "Shuttle capacity",
+    "short_description": "A shuttle drives along a line of stops. Each booking boards some passengers at one stop and drops them at a later stop. Decide whether the seat limit is ever exceeded.",
+    "normalized_description": "Given intervals with positive loads, decide whether the total load at any point exceeds a capacity, by accumulating start and end changes and scanning once.",
+    "main_technique": "difference_array",
+    "secondary_tags": [
+      "offline_updates",
+      "capacity_check"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "adds_then_sums",
+    "title": "Adjust then report",
+    "short_description": "First a list of range additions is applied to an array, and only afterwards many range-sum questions are asked about the final array.",
+    "normalized_description": "Apply all additive interval updates to an array, then answer many inclusive range-sum queries on the final array; no query occurs before the last update.",
+    "main_technique": "difference_array",
+    "secondary_tags": [
+      "offline_updates",
+      "prefix_sums"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "lamp_toggles",
+    "title": "Lamp toggles",
+    "short_description": "A row of lamps starts off. Each command flips every lamp in a range. After all commands, report which lamps are on.",
+    "normalized_description": "Apply many interval parity flips to a zero array and output the final value of each position.",
+    "main_technique": "difference_array",
+    "secondary_tags": [
+      "parity",
+      "offline_updates"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "fewest_raise_operations",
+    "title": "Fewest raises",
+    "short_description": "Starting from all zeros, one operation adds one to every element of a chosen range. Find the fewest operations that produce a given target array.",
+    "normalized_description": "Find the minimum number of unit range-increment operations that transform a zero array into a given nonnegative array, equal to the sum of positive adjacent increases.",
+    "main_technique": "difference_array",
+    "secondary_tags": [
+      "greedy"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "count_inversions",
+    "title": "Out-of-order pairs",
+    "short_description": "Count pairs of positions in a list where an earlier value is strictly greater than a later value.",
+    "normalized_description": "Count index pairs i < j with a_i > a_j in an integer array.",
+    "main_technique": "fenwick_tree",
+    "secondary_tags": [
+      "inversions",
+      "coordinate_compression"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "range_add_point_read",
+    "title": "Bulk raises, single reads",
+    "short_description": "An array receives additions over whole ranges, interleaved with questions asking the current value at one position.",
+    "normalized_description": "Support interleaved range additions and single-position value queries on an array, answering each query against the current values.",
+    "main_technique": "fenwick_tree",
+    "secondary_tags": [
+      "range_update",
+      "point_query"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "kth_smallest_live",
+    "title": "Live order statistic",
+    "short_description": "Numbers between 1 and M are inserted and removed over time. Some requests ask for the K-th smallest number currently present.",
+    "normalized_description": "Maintain a multiset of bounded integers under insertions and deletions, answering k-th smallest queries online.",
+    "main_technique": "fenwick_tree",
+    "secondary_tags": [
+      "order_statistics"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "grid_sensor_totals",
+    "title": "Grid sensor totals",
+    "short_description": "Sensors on a grid change their readings one at a time, while operators ask for the total reading inside rectangles.",
+    "normalized_description": "Support single-cell additions and rectangle sum queries on a two-dimensional array, interleaved and answered online.",
+    "main_technique": "fenwick_tree",
+    "secondary_tags": [
+      "two_dimensional",
+      "point_update"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "seat_occupancy",
+    "title": "Reading room seats",
+    "short_description": "Seats in a row are taken or freed one at a time. Between changes, a librarian asks how many seats in a range are currently taken.",
+    "normalized_description": "Maintain a binary array under single-position set or clear operations interleaved with inclusive range count queries.",
+    "main_technique": "fenwick_tree",
+    "secondary_tags": [
+      "point_update",
+      "range_query"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "range_gcd_queries",
+    "title": "Common divisor ranges",
+    "short_description": "A fixed list of positive integers is given. Answer many requests for the greatest common divisor of the values between two positions.",
+    "normalized_description": "Answer many inclusive range greatest-common-divisor queries on an immutable positive integer array.",
+    "main_technique": "sparse_table",
+    "secondary_tags": [
+      "gcd",
+      "static_queries"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "lowest_position_queries",
+    "title": "Where is the lowest",
+    "short_description": "For a fixed list of altitudes, each request asks at which position inside a range the lowest altitude occurs, choosing the leftmost on ties.",
+    "normalized_description": "Answer many queries for the leftmost index of the minimum value inside an inclusive range of an immutable array.",
+    "main_technique": "sparse_table",
+    "secondary_tags": [
+      "argmin",
+      "static_queries"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "steady_window_check",
+    "title": "Steady windows",
+    "short_description": "A finished temperature log is fixed. For many windows, decide whether the highest and lowest readings inside differ by at most D.",
+    "normalized_description": "For many inclusive ranges of an immutable array, decide whether the range maximum minus the range minimum is at most D.",
+    "main_technique": "sparse_table",
+    "secondary_tags": [
+      "range_min",
+      "range_max"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "range_and_queries",
+    "title": "Shared flags",
+    "short_description": "Each record in an archived list has a bit mask of flags. Many requests ask which flags are set in every record of a range.",
+    "normalized_description": "Answer many inclusive range bitwise AND queries on an immutable integer array.",
+    "main_technique": "sparse_table",
+    "secondary_tags": [
+      "bitwise_and",
+      "static_queries"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "few_kinds_streak",
+    "title": "Few kinds in a row",
+    "short_description": "A shelf of jars is labelled by flavour. Find the longest stretch of adjacent jars containing at most K different flavours.",
+    "normalized_description": "Find the maximum length contiguous substring containing at most K distinct characters.",
+    "main_technique": "sliding_window",
+    "secondary_tags": [
+      "distinct_count"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "shortest_sum_reach",
+    "title": "Reach the quota",
+    "short_description": "Daily sales are positive numbers. Find the shortest run of consecutive days whose total sales reach at least a quota.",
+    "normalized_description": "Given positive array values and a threshold S, find the minimum length contiguous subarray with sum at least S, or report none.",
+    "main_technique": "sliding_window",
+    "secondary_tags": [
+      "positive_values"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "flip_k_zeros",
+    "title": "Repairing gaps",
+    "short_description": "A binary strip has working (1) and broken (0) cells, and at most K broken cells can be repaired. Find the longest run of consecutive working cells possible after repairs.",
+    "normalized_description": "Find the maximum length contiguous subarray of a binary array containing at most K zeros.",
+    "main_technique": "sliding_window",
+    "secondary_tags": [
+      "count_constraint"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_k_block",
+    "title": "Best week",
+    "short_description": "Given daily visitor counts, find the largest total over any K consecutive days.",
+    "normalized_description": "Find the maximum sum over all contiguous subarrays of fixed length K.",
+    "main_technique": "sliding_window",
+    "secondary_tags": [
+      "fixed_window"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "pairs_under_limit",
+    "title": "Pairs under limit",
+    "short_description": "Prices are listed in increasing order. Count pairs of different items whose combined price is strictly below a budget.",
+    "normalized_description": "Given a sorted array, count pairs of distinct positions whose values sum to strictly less than X.",
+    "main_technique": "two_pointers",
+    "secondary_tags": [
+      "sorted",
+      "counting"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "zero_triples",
+    "title": "Balanced triples",
+    "short_description": "Find all distinct value triples from a list of signed integers that add up to zero.",
+    "normalized_description": "List all distinct value triples from different positions of an integer array whose sum is zero, by sorting and scanning with two indices.",
+    "main_technique": "two_pointers",
+    "secondary_tags": [
+      "sorting",
+      "triples"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "closest_cross_pair",
+    "title": "Closest pairing",
+    "short_description": "Two sorted lists of sizes are given. Pick one value from each list so their difference is as small as possible.",
+    "normalized_description": "Given two sorted arrays, find the minimum absolute difference between an element of the first and an element of the second.",
+    "main_technique": "two_pointers",
+    "secondary_tags": [
+      "sorted",
+      "two_arrays"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "widest_basin",
+    "title": "Widest basin",
+    "short_description": "Vertical walls of different heights stand at equal spacing. Pick two walls to hold water between them, maximizing the stored area.",
+    "normalized_description": "Choose indices i < j maximizing (j - i) times min(h_i, h_j).",
+    "main_technique": "two_pointers",
+    "secondary_tags": [
+      "greedy",
+      "maximization"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rescue_boats",
+    "title": "Rescue boats",
+    "short_description": "Each boat carries at most two people and a total weight limit. Find the fewest boats needed to carry everyone.",
+    "normalized_description": "Partition values into the fewest groups of size at most two with group sum at most L.",
+    "main_technique": "two_pointers",
+    "secondary_tags": [
+      "greedy",
+      "pairing"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "previous_shorter",
+    "title": "Previous shorter tree",
+    "short_description": "Trees stand in a row. For each tree, report the position of the closest tree to its left that is strictly shorter, or none.",
+    "normalized_description": "For each position, find the nearest earlier position with a strictly smaller value.",
+    "main_technique": "monotonic_stack",
+    "secondary_tags": [
+      "previous_smaller"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "price_span",
+    "title": "Price span",
+    "short_description": "For each day of stock prices, report how many consecutive days ending today had a price no higher than today's price.",
+    "normalized_description": "For each index, count the length of the maximal run of consecutive elements ending there with values at most the current value.",
+    "main_technique": "monotonic_stack",
+    "secondary_tags": [
+      "span"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "trapped_rain",
+    "title": "Trapped rain",
+    "short_description": "Bars of given heights stand side by side. Compute how much rain water stays trapped between them after a storm.",
+    "normalized_description": "Given nonnegative bar heights, compute the total water held above bars, bounded by the lower of the tallest bars on each side.",
+    "main_technique": "monotonic_stack",
+    "secondary_tags": [
+      "water"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "minimum_sum_all_spans",
+    "title": "Sum of minimums",
+    "short_description": "Compute the sum of the minimum value of every nonempty contiguous subarray, modulo a prime.",
+    "normalized_description": "Sum over all contiguous subarrays of their minimum value, counting each element's contribution with nearest smaller boundaries.",
+    "main_technique": "monotonic_stack",
+    "secondary_tags": [
+      "contribution"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "largest_clear_rectangle",
+    "title": "Largest clear plot",
+    "short_description": "A field map marks clear and blocked cells. Find the area of the largest axis-aligned rectangle containing only clear cells.",
+    "normalized_description": "Find the maximum area all-ones rectangle in a binary matrix by treating each row as histogram heights.",
+    "main_technique": "monotonic_stack",
+    "secondary_tags": [
+      "binary_matrix",
+      "histogram"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "pairs_with_sum_count",
+    "title": "Matching ticket pairs",
+    "short_description": "Ticket numbers are listed in no particular order. Count pairs of different tickets whose numbers add up to K.",
+    "normalized_description": "Count unordered pairs of distinct positions in an unsorted integer array whose values sum to K.",
+    "main_technique": "hash_map",
+    "secondary_tags": [
+      "counting",
+      "complement"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "first_repeat",
+    "title": "First repeat",
+    "short_description": "Visitors sign a guest book in order. Report the first name that appears a second time.",
+    "normalized_description": "Find the first element in a sequence whose value already occurred earlier.",
+    "main_technique": "hash_map",
+    "secondary_tags": [
+      "membership"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "four_list_zero",
+    "title": "Four-list zero sums",
+    "short_description": "Four lists of numbers are given. Count ways to pick one number from each list so the four sum to zero.",
+    "normalized_description": "Count quadruples with one element from each of four arrays summing to zero, by storing pairwise sums of two arrays and looking up complements.",
+    "main_technique": "hash_map",
+    "secondary_tags": [
+      "meet_in_the_middle",
+      "complement"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "anagram_groups",
+    "title": "Anagram groups",
+    "short_description": "Group words that use exactly the same letters with the same counts.",
+    "normalized_description": "Partition strings into groups whose sorted character multisets are equal.",
+    "main_technique": "hash_map",
+    "secondary_tags": [
+      "grouping",
+      "canonical_key"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "longest_consecutive_run",
+    "title": "Longest number run",
+    "short_description": "From an unsorted list of integers, find the length of the longest set of values that form consecutive integers.",
+    "normalized_description": "Find the maximum length of a sequence of consecutive integers all present in an unsorted array.",
+    "main_technique": "hash_map",
+    "secondary_tags": [
+      "set_membership"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "sum_k_segments",
+    "title": "Exact total segments",
+    "short_description": "Count the runs of consecutive days whose signed balance changes add up to exactly K.",
+    "normalized_description": "Count nonempty contiguous subarrays with sum exactly K in a signed integer array.",
+    "main_technique": "frequency_counting",
+    "secondary_tags": [
+      "prefix_sums",
+      "hash_map"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "divisible_segments",
+    "title": "Divisible stretches",
+    "short_description": "Count the stretches of consecutive values whose total is a multiple of M.",
+    "normalized_description": "Count nonempty contiguous subarrays whose sum is divisible by M.",
+    "main_technique": "frequency_counting",
+    "secondary_tags": [
+      "prefix_sums",
+      "modulo"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "majority_vote",
+    "title": "Majority vote",
+    "short_description": "Ballots name candidates. Report the candidate with more than half the votes, if any.",
+    "normalized_description": "Find the value occurring more than n/2 times in an array, or report none.",
+    "main_technique": "frequency_counting",
+    "secondary_tags": [
+      "majority"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "even_split_stretch",
+    "title": "Balanced stretch",
+    "short_description": "A log records wins and losses. Find the longest run of consecutive games with as many wins as losses.",
+    "normalized_description": "Find the maximum length contiguous subarray of a binary array with equal counts of zeros and ones, using first occurrences of prefix balances.",
+    "main_technique": "frequency_counting",
+    "secondary_tags": [
+      "prefix_balance"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "most_common_words",
+    "title": "Most common words",
+    "short_description": "Report the K words that appear most often in a document, breaking ties alphabetically.",
+    "normalized_description": "Return the K most frequent strings, ordering ties lexicographically.",
+    "main_technique": "frequency_counting",
+    "secondary_tags": [
+      "top_k"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "eating_speed",
+    "title": "Snack speed",
+    "short_description": "Snack piles must be finished within H hours, eating from one pile per hour at a fixed speed. Find the slowest speed that finishes in time.",
+    "normalized_description": "Find the minimum integer rate r such that the sum of ceil(p_i / r) over all piles is at most H.",
+    "main_technique": "binary_search_answer",
+    "secondary_tags": [
+      "feasibility_check"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "board_painters",
+    "title": "Board painters",
+    "short_description": "K painters each paint a consecutive run of fence boards of given lengths. Minimize the time when the slowest painter finishes.",
+    "normalized_description": "Split an ordered positive array into at most K contiguous parts minimizing the maximum part sum.",
+    "main_technique": "binary_search_answer",
+    "secondary_tags": [
+      "contiguous_partition"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "hen_coops",
+    "title": "Spacing hens",
+    "short_description": "Coops stand at given positions along a fence. Place C hens in different coops so that the closest pair of hens is as far apart as possible.",
+    "normalized_description": "Select C of the given line positions maximizing the smallest gap between selected positions.",
+    "main_technique": "binary_search_answer",
+    "secondary_tags": [
+      "max_min_distance"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "kth_pair_gap",
+    "title": "K-th smallest gap",
+    "short_description": "Among all pairs of measurements, find the K-th smallest absolute difference.",
+    "normalized_description": "Find the K-th smallest absolute difference over all unordered index pairs of an array.",
+    "main_technique": "binary_search_answer",
+    "secondary_tags": [
+      "counting",
+      "sorting"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rope_pieces",
+    "title": "Equal rope pieces",
+    "short_description": "Ropes of various lengths are cut into pieces of one common length. Find the greatest length that still yields at least K pieces.",
+    "normalized_description": "Find the maximum length L such that the sum of floor(a_i / L) is at least K.",
+    "main_technique": "binary_search_answer",
+    "secondary_tags": [
+      "feasibility_check"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "street_heist",
+    "title": "Quiet street",
+    "short_description": "Houses along a street hold different amounts of cash, and alarms trigger if two adjacent houses are entered. Find the most cash that can be collected.",
+    "normalized_description": "Choose a subset of array positions with no two adjacent maximizing the sum of chosen values.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "no_adjacent"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "courier_tour",
+    "title": "Courier tour",
+    "short_description": "A courier must visit at most 16 depots exactly once each and return home. Travel times between all pairs are known. Find the shortest tour.",
+    "normalized_description": "Find a minimum weight Hamiltonian cycle on a complete weighted graph with at most 16 vertices using subset-state dynamic programming.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "bitmask",
+      "hamiltonian_cycle"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "pile_merging",
+    "title": "Merging piles",
+    "short_description": "Sand piles stand in a row. Merging two adjacent piles costs their combined size. Find the cheapest way to merge everything into one pile.",
+    "normalized_description": "Minimize the total cost of repeatedly merging adjacent elements, where a merge costs the sum of the merged parts, using range dynamic programming.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "interval_dp"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "digit_sum_count",
+    "title": "Digit sum count",
+    "short_description": "Count how many integers from 1 to N have digits adding up to exactly S, where N can have up to 18 digits.",
+    "normalized_description": "Count integers in [1, N] whose decimal digit sum equals S using a digit-by-digit state over position, running sum and a tight flag.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "digit_dp"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "party_invites",
+    "title": "Company party",
+    "short_description": "Employees form a tree of managers. Each has a fun rating, and nobody attends together with their direct manager. Maximize the total fun of the guests.",
+    "normalized_description": "Find a maximum weight set of vertices in a rooted tree containing no parent-child pair.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "tree_dp",
+      "independent_set"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "message_decodings",
+    "title": "Message decodings",
+    "short_description": "Letters were encoded as numbers 1 to 26 and concatenated. Count the ways a digit string can be decoded, modulo a prime.",
+    "normalized_description": "Count ways to split a digit string into parts each representing an integer from 1 to 26 without leading zeros.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "counting",
+      "strings"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "mirror_subsequence",
+    "title": "Mirror subsequence",
+    "short_description": "Find the longest subsequence of a word that reads the same forwards and backwards; skipped letters are allowed.",
+    "normalized_description": "Compute the length of the longest palindromic subsequence of a string using a two-index table over the string and its reverse.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "palindrome",
+      "subsequence"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "delete_to_match",
+    "title": "Delete to match",
+    "short_description": "Two words must become identical by deleting characters only. Find the fewest deletions needed in total.",
+    "normalized_description": "Compute the minimum total deletions making two strings equal, equal to the sum of lengths minus twice their longest common subsequence.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "subsequence",
+      "two_sequences"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "shortest_merge_word",
+    "title": "Shortest merged word",
+    "short_description": "Find the shortest word that contains both given words as subsequences.",
+    "normalized_description": "Compute the shortest common supersequence of two strings via a longest-common-subsequence table.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "supersequence",
+      "two_sequences"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "gig_schedule",
+    "title": "Freelance gigs",
+    "short_description": "A freelancer is offered gigs with start time, end time and pay. Gigs cannot overlap. Choose gigs to earn as much as possible.",
+    "normalized_description": "Choose a set of nonoverlapping weighted intervals maximizing total weight, sorting by end time and finding the latest compatible interval.",
+    "main_technique": "dynamic_programming",
+    "secondary_tags": [
+      "weighted_intervals",
+      "binary_search"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "equal_halves",
+    "title": "Fair split",
+    "short_description": "Split a set of gold bars between two heirs so both receive exactly the same total weight, if possible.",
+    "normalized_description": "Decide whether a multiset of positive integers can be partitioned into two subsets of equal sum.",
+    "main_technique": "knapsack",
+    "secondary_tags": [
+      "subset_sum",
+      "partition"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "bounded_stock_knapsack",
+    "title": "Limited stock",
+    "short_description": "A shop sells several product types, each with a weight, value and a limited number of copies. Fill a bag of limited capacity with maximum value.",
+    "normalized_description": "Maximize total value under a weight limit where item type i may be chosen up to c_i times, using binary splitting of copies.",
+    "main_technique": "knapsack",
+    "secondary_tags": [
+      "bounded_copies"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "fewest_coins",
+    "title": "Fewest coins",
+    "short_description": "Using unlimited coins of given denominations, pay an exact amount with as few coins as possible.",
+    "normalized_description": "Find the minimum number of items from unlimited copies of given positive sizes summing exactly to a target, or report impossible.",
+    "main_technique": "knapsack",
+    "secondary_tags": [
+      "unbounded",
+      "minimization"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "plus_minus_target",
+    "title": "Plus or minus",
+    "short_description": "Put a plus or minus sign before each number in a list. Count the sign choices whose total equals a target.",
+    "normalized_description": "Count assignments of signs to integers achieving a target sum, by counting subsets with a derived exact sum using each element at most once.",
+    "main_technique": "knapsack",
+    "secondary_tags": [
+      "subset_sum",
+      "counting"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "two_limit_pack",
+    "title": "Weight and volume",
+    "short_description": "Cargo items have weight, volume and value. Choose items, each at most once, staying within both a weight limit and a volume limit, maximizing value.",
+    "normalized_description": "Select a subset of items, each used at most once, maximizing value subject to two independent capacity limits.",
+    "main_technique": "knapsack",
+    "secondary_tags": [
+      "multi_constraint"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "fewest_removals_sorted",
+    "title": "Fewest removals",
+    "short_description": "Remove as few cards as possible from a row so the remaining numbers strictly increase from left to right.",
+    "normalized_description": "Compute the minimum number of deletions making a sequence strictly increasing, equal to its length minus the longest increasing subsequence length.",
+    "main_technique": "longest_increasing_subsequence",
+    "secondary_tags": [
+      "deletions"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "count_best_climbs",
+    "title": "Counting best climbs",
+    "short_description": "Count how many longest strictly increasing subsequences a sequence has, where positions may be skipped.",
+    "normalized_description": "Count the number of strictly increasing subsequences of maximum length, not necessarily contiguous.",
+    "main_technique": "longest_increasing_subsequence",
+    "secondary_tags": [
+      "counting"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "non_decreasing_chain",
+    "title": "Steady growth",
+    "short_description": "Find the longest subsequence of measurements that never decreases; positions may be skipped and equal values are allowed.",
+    "normalized_description": "Find the maximum length non-decreasing subsequence of a sequence, not necessarily contiguous.",
+    "main_technique": "longest_increasing_subsequence",
+    "secondary_tags": [
+      "non_strict"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "mountain_subsequence",
+    "title": "Mountain lineup",
+    "short_description": "Remove the fewest people from a line so heights first strictly rise and then strictly fall.",
+    "normalized_description": "Find the longest subsequence that strictly increases and then strictly decreases, combining increasing subsequence lengths from both ends.",
+    "main_technique": "longest_increasing_subsequence",
+    "secondary_tags": [
+      "bitonic"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "fewest_jumps",
+    "title": "Fewest jumps",
+    "short_description": "Each stepping stone shows the maximum distance you may jump forward from it. Find the fewest jumps from the first stone to the last.",
+    "normalized_description": "Given maximum forward jump lengths per index, find the minimum number of jumps from index 0 to the last index by extending the farthest reachable range level by level.",
+    "main_technique": "greedy",
+    "secondary_tags": [
+      "reach"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "circular_fuel_start",
+    "title": "Circular route start",
+    "short_description": "Stations on a ring offer fuel, and each leg to the next station costs fuel. Find a starting station from which the whole ring can be driven, or report none.",
+    "normalized_description": "Find a start index on a circular array of gains and costs such that the running balance never becomes negative, or report impossible.",
+    "main_technique": "greedy",
+    "secondary_tags": [
+      "circular"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "snack_matching",
+    "title": "Snack matching",
+    "short_description": "Each child is satisfied by a snack at least as large as their appetite. Each snack goes to at most one child. Maximize satisfied children.",
+    "normalized_description": "Maximize the number of pairs (a_i, b_j) with b_j >= a_i, using each element at most once, by sorting both lists.",
+    "main_technique": "greedy",
+    "secondary_tags": [
+      "sorting",
+      "matching"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "remove_k_digits",
+    "title": "Smallest after removals",
+    "short_description": "Remove exactly K digits from a large number written as a string to make the remaining number as small as possible.",
+    "normalized_description": "Delete exactly K characters from a digit string to minimize the resulting number, keeping the remaining order.",
+    "main_technique": "greedy",
+    "secondary_tags": [
+      "stack",
+      "lexicographic"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "fractional_cargo",
+    "title": "Divisible cargo",
+    "short_description": "Goods can be split into any fraction. Fill a hold of limited weight to maximize total value.",
+    "normalized_description": "Maximize value under a weight limit when items may be taken fractionally, choosing by value-to-weight ratio.",
+    "main_technique": "greedy",
+    "secondary_tags": [
+      "ratio_sorting"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "fewest_arrows",
+    "title": "Fewest arrows",
+    "short_description": "Balloons stretch over horizontal ranges. An arrow shot at position x pops every balloon covering x. Find the fewest arrows to pop all balloons.",
+    "normalized_description": "Find the minimum number of points such that every closed interval contains at least one point.",
+    "main_technique": "sorting_intervals",
+    "secondary_tags": [
+      "stabbing"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "remove_overlaps",
+    "title": "Clearing overlaps",
+    "short_description": "Remove the fewest bookings so the remaining bookings never overlap.",
+    "normalized_description": "Find the minimum number of half-open intervals to delete so that the rest are pairwise nonoverlapping.",
+    "main_technique": "sorting_intervals",
+    "secondary_tags": [
+      "deletion"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "insert_booking",
+    "title": "Insert a booking",
+    "short_description": "A sorted list of disjoint busy periods is given. Add one new period and merge any overlaps.",
+    "normalized_description": "Insert one interval into a sorted list of disjoint intervals and merge overlapping intervals.",
+    "main_technique": "sorting_intervals",
+    "secondary_tags": [
+      "merge"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rooms_needed",
+    "title": "Rooms needed",
+    "short_description": "Given meeting times, find the fewest rooms that host all meetings without overlap.",
+    "normalized_description": "Find the maximum number of half-open intervals covering a single point, equal to the minimum number of resources needed.",
+    "main_technique": "sorting_intervals",
+    "secondary_tags": [
+      "sweep"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "shared_free_time",
+    "title": "Shared free time",
+    "short_description": "Two people each list sorted, disjoint free periods. List the periods when both are free.",
+    "normalized_description": "Compute the pairwise intersections of two sorted lists of disjoint closed intervals.",
+    "main_technique": "sorting_intervals",
+    "secondary_tags": [
+      "two_lists",
+      "intersection"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "subtree_headcount",
+    "title": "Team sizes",
+    "short_description": "In a company tree, report for every employee how many people are in their team, including all indirect reports and themselves.",
+    "normalized_description": "For every vertex of a rooted tree, compute the number of vertices in its subtree.",
+    "main_technique": "tree_traversal",
+    "secondary_tags": [
+      "subtree_size"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "tree_diameter",
+    "title": "Longest trail",
+    "short_description": "Cabins are linked by trails forming a tree with lengths. Find the longest distance between any two cabins.",
+    "normalized_description": "Find the maximum path weight between two vertices of a weighted tree.",
+    "main_technique": "tree_traversal",
+    "secondary_tags": [
+      "diameter"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_branch_total",
+    "title": "Best branch",
+    "short_description": "Each department in a tree has a signed profit. Find the department whose whole subtree has the largest total profit.",
+    "normalized_description": "Find the maximum subtree sum over all vertices of a rooted tree with signed vertex values.",
+    "main_technique": "tree_traversal",
+    "secondary_tags": [
+      "subtree_sum",
+      "maximization"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "leaf_counts",
+    "title": "Leaf counts",
+    "short_description": "For every folder in a directory tree, count the files (leaves) stored anywhere inside it.",
+    "normalized_description": "For every vertex of a rooted tree, count the leaves in its subtree.",
+    "main_technique": "tree_traversal",
+    "secondary_tags": [
+      "leaves"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "depth_listing",
+    "title": "Generation numbers",
+    "short_description": "In a family tree, report the generation number of every person, with the root as generation zero.",
+    "normalized_description": "Compute the depth of every vertex in a rooted tree.",
+    "main_technique": "tree_traversal",
+    "secondary_tags": [
+      "depth"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "tree_path_lengths",
+    "title": "Trail distances",
+    "short_description": "Many questions ask the distance between two cabins in a weighted tree of trails.",
+    "normalized_description": "Answer many queries for the path weight between two vertices of a weighted tree using lowest common ancestors and root distances.",
+    "main_technique": "binary_lifting",
+    "secondary_tags": [
+      "lca",
+      "distance"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "k_step_teleports",
+    "title": "Teleport chains",
+    "short_description": "Each planet has exactly one outgoing teleporter. Many questions ask where a traveller ends after K teleports from a planet, with K up to 10^18.",
+    "normalized_description": "In a functional graph, answer many queries for the vertex reached after K steps from a start vertex using doubling tables.",
+    "main_technique": "binary_lifting",
+    "secondary_tags": [
+      "functional_graph"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "path_heaviest_edge",
+    "title": "Weakest link",
+    "short_description": "Many questions ask for the heaviest edge on the path between two vertices of a weighted tree.",
+    "normalized_description": "Answer many queries for the maximum edge weight on the path between two vertices of a weighted tree using ancestor doubling tables.",
+    "main_technique": "binary_lifting",
+    "secondary_tags": [
+      "path_maximum"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "lazy_raise_minimum",
+    "title": "Raise and inspect",
+    "short_description": "An array receives additions over whole ranges, interleaved with requests for the minimum value in a range.",
+    "normalized_description": "Support interleaved range additions and inclusive range-minimum queries on an array, answered online with lazy propagation.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "lazy_propagation",
+      "range_update"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "paint_ranges_sum",
+    "title": "Repainting planks",
+    "short_description": "Planks along a fence are repainted in ranges with a new numeric shade, and questions ask the total shade value over a range.",
+    "normalized_description": "Support range assignment of a value interleaved with range-sum queries on an array.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "range_assignment",
+      "lazy_propagation"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "live_range_minimum",
+    "title": "Live lowest price",
+    "short_description": "Store prices change one at a time, and shoppers ask for the lowest current price between two shelf positions.",
+    "normalized_description": "Support single-position value changes interleaved with inclusive range-minimum queries.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "point_update",
+      "range_min"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "live_range_total",
+    "title": "Live meter totals",
+    "short_description": "Meters along a pipeline are overwritten one at a time, and engineers ask for the current total over a stretch of meters.",
+    "normalized_description": "Support single-position overwrites interleaved with inclusive range-sum queries, using a binary tree of segment totals.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "point_update",
+      "range_sum"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_segment_live",
+    "title": "Best stretch, live",
+    "short_description": "Values change one at a time; after each change report the largest sum of any contiguous stretch.",
+    "normalized_description": "Maintain the maximum contiguous subarray sum of an array under single-position updates by merging prefix, suffix, total and best values per segment.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "merge_nodes",
+      "max_subarray"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "count_above_live",
+    "title": "First tall enough",
+    "short_description": "Hotels along a road have free rooms that change. Each group asks for the first hotel with at least R free rooms and books them there.",
+    "normalized_description": "Find the leftmost position with value at least R and decrease it by R, under repeated queries, by descending a tree of segment maxima.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "descend",
+      "first_position"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "covered_length",
+    "title": "Covered length",
+    "short_description": "Segments are added to and removed from a line. After each operation report the total length covered by at least one segment.",
+    "normalized_description": "Maintain the total length of the union of intervals under insertions and deletions using counts and covered lengths per segment.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "union_length",
+      "sweep"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "distinct_in_range_offline",
+    "title": "Distinct values per range",
+    "short_description": "For a fixed list, many questions ask how many distinct values appear between two positions.",
+    "normalized_description": "Answer many queries for the number of distinct values in an inclusive range of an array, offline by right endpoint with last-occurrence updates.",
+    "main_technique": "segment_tree",
+    "secondary_tags": [
+      "offline_queries",
+      "distinct"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "all_city_distances",
+    "title": "Distance table",
+    "short_description": "A road atlas needs the shortest driving distance between every pair of up to 400 towns.",
+    "normalized_description": "Compute shortest path weights between all ordered vertex pairs of a weighted directed graph with no negative cycles.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "all_pairs"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "reachability_closure",
+    "title": "Who can reach whom",
+    "short_description": "For each pair of computers in a one-way network, decide whether data can travel from the first to the second.",
+    "normalized_description": "Compute the transitive closure of a directed graph with up to a few hundred vertices.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "transitive_closure"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_meeting_town",
+    "title": "Best meeting town",
+    "short_description": "Pick the town from which the fewest other towns lie within a travel distance D.",
+    "normalized_description": "Using all-pairs shortest paths, find the vertex with the fewest other vertices within distance D, ties broken by largest index.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "all_pairs",
+      "threshold"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "ranking_from_matches",
+    "title": "Ranks from matches",
+    "short_description": "From results of some matches, decide for which players the exact ranking position is already determined.",
+    "normalized_description": "Using the transitive closure of a win relation, count players whose number of known winners plus known losers equals n minus one.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "transitive_closure",
+      "ranking"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "negative_cycle_any",
+    "title": "Any losing loop",
+    "short_description": "With all pairwise transfer costs known, decide whether any loop of transfers has negative total cost.",
+    "normalized_description": "Detect whether a dense directed weighted graph has a negative cycle by checking diagonal entries after all-pairs relaxation.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "negative_cycle"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "added_roads_effect",
+    "title": "Opening new roads",
+    "short_description": "Roads open one at a time. After each opening, report the sum of shortest distances over all pairs of towns.",
+    "normalized_description": "Maintain all-pairs shortest path weights under edge insertions, relaxing through the endpoints of each new edge.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "incremental"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "minimax_paths",
+    "title": "Lowest peak route",
+    "short_description": "For every pair of camps, find the route whose highest pass altitude is as low as possible.",
+    "normalized_description": "For all vertex pairs, compute the minimum over paths of the maximum edge weight on the path.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "bottleneck_paths"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "smallest_cycle_weight",
+    "title": "Shortest loop",
+    "short_description": "Find the shortest round trip in an undirected weighted road network that uses at least three distinct junctions.",
+    "normalized_description": "Find the minimum weight simple cycle in an undirected weighted graph with up to a few hundred vertices.",
+    "main_technique": "floyd_warshall",
+    "secondary_tags": [
+      "minimum_cycle"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "mutual_reach_groups",
+    "title": "Mutual reach groups",
+    "short_description": "In a one-way road network, group junctions so that within a group every junction can reach every other.",
+    "normalized_description": "Partition the vertices of a directed graph into maximal sets in which every vertex reaches every other.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "components"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "one_way_check",
+    "title": "All reachable?",
+    "short_description": "Decide whether every junction can reach every other junction in a city of one-way streets.",
+    "normalized_description": "Decide whether a directed graph is strongly connected.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "strong_connectivity"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rumour_seeds",
+    "title": "Rumour seeds",
+    "short_description": "Gossip flows along one-way trust links. Find the fewest people to tell so the rumour reaches everyone.",
+    "normalized_description": "Count the components with zero in-degree in the condensation of a directed graph.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "condensation",
+      "sources"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "coin_collector_dag",
+    "title": "Coin collector",
+    "short_description": "Rooms hold coins and are linked by one-way corridors that may form loops. Collect as many coins as possible on one walk.",
+    "normalized_description": "Find the maximum total vertex weight collectable along a walk in a directed graph by condensing components and running a longest path over the resulting acyclic graph.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "condensation",
+      "dag_dp"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "two_choice_clauses",
+    "title": "Either-or wishes",
+    "short_description": "Each guest makes a wish of the form 'topping A or topping B', where a topping is chosen either on or off. Decide whether all wishes can be met.",
+    "normalized_description": "Decide satisfiability of a conjunction of two-literal clauses by computing strongly connected components of the implication graph.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "two_satisfiability",
+      "implication_graph"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "make_strongly_connected",
+    "title": "Adding one-way roads",
+    "short_description": "Find the fewest new one-way roads to add so every junction can reach every other.",
+    "normalized_description": "Compute the minimum number of edges to add to make a directed graph strongly connected, from source and sink counts of its condensation.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "condensation",
+      "augmentation"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "cycle_membership",
+    "title": "On some loop",
+    "short_description": "For every junction, decide whether some one-way route leaves it and returns to it.",
+    "normalized_description": "For every vertex of a directed graph, decide whether it lies on a directed cycle.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "cycles"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "capital_choice",
+    "title": "Choosing a capital",
+    "short_description": "Pick all cities from which every other city can be reached by one-way roads.",
+    "normalized_description": "Find all vertices from which every vertex of a directed graph is reachable, via the unique source component of the condensation if it exists.",
+    "main_technique": "strongly_connected_components",
+    "secondary_tags": [
+      "condensation",
+      "universal_source"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "critical_links",
+    "title": "Critical links",
+    "short_description": "Find every cable whose failure would split a computer network into separate parts.",
+    "normalized_description": "Find all bridges of an undirected graph.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "bridges"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "critical_routers",
+    "title": "Critical routers",
+    "short_description": "Find every router whose failure would disconnect some remaining routers from each other.",
+    "normalized_description": "Find all articulation points of an undirected graph.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "articulation_points"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "orient_streets",
+    "title": "Orienting streets",
+    "short_description": "Make every two-way street one-way so that every junction can still reach every other, or report that it is impossible.",
+    "normalized_description": "Orient every edge of a connected undirected graph to obtain a strongly connected directed graph; possible exactly when the graph has no bridge.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "strong_orientation"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "two_edge_groups",
+    "title": "Robust clusters",
+    "short_description": "Group junctions so that within a group, any single road closure keeps them connected.",
+    "normalized_description": "Find the two-edge-connected components of an undirected graph by removing its bridges.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "two_edge_connected"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "bridge_count_after_add",
+    "title": "Bridges after new links",
+    "short_description": "After each added road, report how many roads are still bridges.",
+    "normalized_description": "Maintain the number of bridges in an undirected graph under edge insertions.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "bridge_tree"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "biconnected_blocks",
+    "title": "Biconnected blocks",
+    "short_description": "Split a network into maximal parts that stay connected after removing any one router.",
+    "normalized_description": "Find the biconnected components of an undirected graph.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "biconnected_components"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "safe_removal_count",
+    "title": "Safe closures",
+    "short_description": "Count how many intersections can be closed one at a time without splitting the city's road network.",
+    "normalized_description": "Count vertices of a connected undirected graph that are not articulation points.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "articulation_points",
+      "counting"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "bridge_on_path",
+    "title": "Unavoidable roads",
+    "short_description": "For a start and a goal junction, count the roads that every route between them must use.",
+    "normalized_description": "Count edges that lie on every path between two vertices of an undirected graph, which are bridges separating them.",
+    "main_technique": "bridges_articulation",
+    "secondary_tags": [
+      "bridges",
+      "paths"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "prefix_counts",
+    "title": "Autocomplete counts",
+    "short_description": "A dictionary is loaded word by word. Queries ask how many stored words start with a given prefix.",
+    "normalized_description": "Insert strings and answer queries for the number of stored strings having a given prefix.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "prefix_queries"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "max_xor_pair",
+    "title": "Most different pair",
+    "short_description": "Find two numbers in a list whose bitwise XOR is as large as possible.",
+    "normalized_description": "Find the maximum XOR of two elements of an integer array using a binary prefix tree over bits.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "binary_trie",
+      "xor"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "phone_list_consistency",
+    "title": "Consistent phone list",
+    "short_description": "Decide whether any phone number in a list is a prefix of another number in the list.",
+    "normalized_description": "Decide whether some string in a set is a prefix of another string in the set.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "prefix_conflict"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "shortest_unique_prefix",
+    "title": "Shortest unique prefix",
+    "short_description": "For each word in a list, find the shortest prefix that no other word in the list starts with.",
+    "normalized_description": "For each string in a set, find its shortest prefix not shared as a prefix by any other string.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "unique_prefix"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "word_break_dictionary",
+    "title": "Splitting into words",
+    "short_description": "Decide whether a string without spaces can be split into dictionary words.",
+    "normalized_description": "Decide whether a string can be partitioned into pieces all belonging to a dictionary, scanning prefixes along a prefix tree.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "segmentation",
+      "dynamic_programming"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "max_xor_subarray",
+    "title": "Brightest stretch",
+    "short_description": "Find the contiguous stretch of an integer list whose XOR of all elements is largest.",
+    "normalized_description": "Find the maximum XOR over all contiguous subarrays using prefix XOR values stored in a binary prefix tree.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "binary_trie",
+      "prefix_xor"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "replace_with_roots",
+    "title": "Shortening words",
+    "short_description": "Replace every word in a sentence by the shortest root from a list that begins it, if any.",
+    "normalized_description": "For each word, replace it by the shortest dictionary string that is a prefix of it.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "replacement"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "xor_below_limit",
+    "title": "Pairs under XOR limit",
+    "short_description": "Count pairs of numbers in a list whose XOR is strictly below K.",
+    "normalized_description": "Count unordered pairs of array elements with XOR less than K using a binary prefix tree with subtree counts.",
+    "main_technique": "trie",
+    "secondary_tags": [
+      "binary_trie",
+      "counting"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "first_at_least",
+    "title": "First large enough",
+    "short_description": "A sorted list of shoe sizes is given. For many requested sizes, report the first position holding a size at least as large.",
+    "normalized_description": "Answer many lower-bound queries on a sorted array.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "lower_bound"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rotated_lookup",
+    "title": "Rotated shelf",
+    "short_description": "A sorted list was rotated at an unknown point. Find the position of a given value.",
+    "normalized_description": "Find the index of a target in a rotated sorted array of distinct values in logarithmic time.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "rotated_array"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "count_in_value_range",
+    "title": "Readings in range",
+    "short_description": "A sorted log of readings is fixed. Many questions ask how many readings lie between two values.",
+    "normalized_description": "Answer many queries counting elements of a sorted array within a value interval [L, R].",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "upper_bound"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "peak_finder",
+    "title": "Any peak",
+    "short_description": "Find any position whose value is strictly greater than its neighbours in a list where adjacent values differ.",
+    "normalized_description": "Find an index of a local maximum in an array with distinct adjacent values in logarithmic time.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "peak"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "matrix_sorted_search",
+    "title": "Sorted table search",
+    "short_description": "A table has rows sorted left to right, and each row starts after the previous row ends. Decide whether a value appears.",
+    "normalized_description": "Decide membership of a value in a row-major sorted matrix by binary search over flattened indices.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "two_dimensional"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "integer_square_root",
+    "title": "Integer square root",
+    "short_description": "Find the largest integer whose square does not exceed N, for N up to 10^18.",
+    "normalized_description": "Find the largest integer x with x*x <= N by binary search on a monotone predicate.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "monotone_predicate"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "median_two_sorted",
+    "title": "Median of two lists",
+    "short_description": "Two sorted lists are given. Find the median of all their values combined.",
+    "normalized_description": "Find the median of the union of two sorted arrays in logarithmic time by binary searching a partition point.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "partition"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "first_bad_build",
+    "title": "First broken build",
+    "short_description": "Builds are numbered, and once a build is broken all later builds are broken too. Find the first broken build with few checks.",
+    "normalized_description": "Find the smallest index where a monotone boolean predicate becomes true using logarithmically many evaluations.",
+    "main_technique": "binary_search",
+    "secondary_tags": [
+      "monotone_predicate",
+      "interactive"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "queen_placements",
+    "title": "Peaceful queens",
+    "short_description": "Count the ways to place N queens on an N by N board so no two attack each other.",
+    "normalized_description": "Count placements of N non-attacking queens on an N by N board by depth-first search with pruning.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "constraint_search"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "sudoku_fill",
+    "title": "Number grid fill",
+    "short_description": "Fill the empty cells of a 9 by 9 number grid so every row, column and 3 by 3 box contains each digit once.",
+    "normalized_description": "Complete a partially filled 9 by 9 grid satisfying row, column and box all-different constraints by search with backtracking.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "constraint_search"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "subsets_to_target",
+    "title": "Listing combinations",
+    "short_description": "List every combination of distinct numbers from a small set whose sum equals a target.",
+    "normalized_description": "Enumerate all subsets of at most 20 distinct integers with a given sum.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "enumeration"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "word_in_grid",
+    "title": "Word in a letter grid",
+    "short_description": "Decide whether a word can be traced in a letter grid by moving between side neighbours without reusing a cell.",
+    "normalized_description": "Decide whether a string can be spelled by a simple four-directional path of grid cells.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "grid",
+      "path_search"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "all_permutations_unique",
+    "title": "Distinct arrangements",
+    "short_description": "List every distinct arrangement of a small multiset of letters.",
+    "normalized_description": "Enumerate all distinct permutations of a multiset of at most 8 elements.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "permutations",
+      "duplicates"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "balanced_parentheses_list",
+    "title": "All balanced strings",
+    "short_description": "List every string of N pairs of balanced parentheses.",
+    "normalized_description": "Generate all balanced bracket strings with N pairs.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "generation"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "graph_colouring_small",
+    "title": "Map colouring",
+    "short_description": "Decide whether the regions of a small map can be coloured with K colours so neighbours differ.",
+    "normalized_description": "Decide whether a graph with at most 20 vertices has a proper vertex coloring with K colors by search with pruning.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "coloring",
+      "pruning"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "ip_splits",
+    "title": "Restoring addresses",
+    "short_description": "Insert three dots into a digit string to form every valid IPv4 address.",
+    "normalized_description": "Enumerate all ways to split a digit string into four parts, each an integer from 0 to 255 without leading zeros.",
+    "main_technique": "backtracking",
+    "secondary_tags": [
+      "string_partition"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "merge_k_sorted",
+    "title": "Merging sorted logs",
+    "short_description": "Merge K sorted log files into one sorted log.",
+    "normalized_description": "Merge K sorted sequences into a single sorted sequence using a min-heap of current heads.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "k_way_merge"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "running_median",
+    "title": "Running median",
+    "short_description": "Numbers arrive one at a time. After each arrival, report the median of all numbers so far.",
+    "normalized_description": "Report the median after each insertion into a stream using two heaps.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "two_heaps"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rope_joining",
+    "title": "Joining ropes",
+    "short_description": "Join ropes into one; joining two ropes costs their combined length. Minimize total cost.",
+    "normalized_description": "Repeatedly merge the two smallest values, paying their sum, and minimize the total paid.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "greedy",
+      "huffman"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "k_closest_points",
+    "title": "Closest stores",
+    "short_description": "Report the K stores closest to home from a list of coordinates.",
+    "normalized_description": "Return the K points with the smallest Euclidean distance to the origin.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "top_k"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "cpu_task_cooldown",
+    "title": "Task cooldown",
+    "short_description": "Tasks of several types must run with at least N time units between two tasks of the same type. Find the shortest total schedule length.",
+    "normalized_description": "Find the minimum schedule length for labelled unit tasks where equal labels must be at least N steps apart.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "scheduling"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "project_capital",
+    "title": "Growing capital",
+    "short_description": "Projects need minimum capital and give profit. Starting with W capital, complete at most K projects to maximize final capital.",
+    "normalized_description": "Select at most K projects, each requiring capital at most the current total, maximizing final capital using heaps.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "two_heaps",
+      "greedy"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "event_simulation",
+    "title": "Checkout simulation",
+    "short_description": "Customers arrive at known times and need service; each takes the free counter with the lowest number. Report each customer's counter.",
+    "normalized_description": "Simulate assignment of timed jobs to the lowest-indexed available server using priority queues of free and busy servers.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "simulation"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "kth_largest_stream",
+    "title": "K-th highest score",
+    "short_description": "Scores arrive one at a time. After each, report the K-th highest score so far.",
+    "normalized_description": "Report the K-th largest element of a stream after each insertion using a size-K min-heap.",
+    "main_technique": "priority_queue",
+    "secondary_tags": [
+      "streaming"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "bracket_check",
+    "title": "Bracket check",
+    "short_description": "Decide whether a string of round, square and curly brackets is properly nested.",
+    "normalized_description": "Decide whether a string over three bracket types is balanced.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "matching"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "expression_value",
+    "title": "Calculator",
+    "short_description": "Evaluate an arithmetic expression with integers, + - * / and parentheses.",
+    "normalized_description": "Evaluate an infix integer expression with standard operator precedence and parentheses.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "parsing",
+      "precedence"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "postfix_value",
+    "title": "Postfix calculator",
+    "short_description": "Evaluate an expression written in postfix order.",
+    "normalized_description": "Evaluate a postfix integer expression.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "postfix"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "path_simplify",
+    "title": "Folder path cleanup",
+    "short_description": "Simplify a Unix-style folder path containing '.', '..' and repeated slashes.",
+    "normalized_description": "Normalize an absolute path by resolving current and parent directory tokens.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "parsing"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "asteroid_collisions",
+    "title": "Asteroid collisions",
+    "short_description": "Asteroids move left or right with sizes; when two meet, the smaller explodes. Report survivors.",
+    "normalized_description": "Simulate collisions of signed values where opposite directions meet and the smaller magnitude is removed.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "simulation"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "longest_valid_brackets",
+    "title": "Longest valid stretch",
+    "short_description": "Find the longest contiguous stretch of a bracket string that is properly nested.",
+    "normalized_description": "Find the maximum length balanced contiguous substring of a parenthesis string.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "matching",
+      "longest"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "decode_nested_string",
+    "title": "Expanding repeats",
+    "short_description": "Expand a string like 3[ab2[c]] into its full form.",
+    "normalized_description": "Expand nested count[...] repetition notation into the resulting string.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "parsing",
+      "repetition"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "min_add_balance",
+    "title": "Fixing brackets",
+    "short_description": "Find the fewest brackets to insert so a parenthesis string becomes balanced.",
+    "normalized_description": "Find the minimum number of parentheses to insert to make a string balanced.",
+    "main_technique": "stack",
+    "secondary_tags": [
+      "counting"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "overlapping_pairs",
+    "title": "Clashing bookings",
+    "short_description": "Count how many pairs of bookings overlap in time.",
+    "normalized_description": "Count unordered pairs of closed intervals that intersect by sweeping sorted endpoints and tracking active intervals.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "events",
+      "counting"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "skyline_outline",
+    "title": "City skyline outline",
+    "short_description": "Rectangular buildings stand on a line. Output the outline of the skyline as key points.",
+    "normalized_description": "Compute the upper envelope of axis-aligned rectangles resting on a line as a list of height change points.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "heap",
+      "events"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "rectangle_union_area",
+    "title": "Covered area",
+    "short_description": "Several rectangles may overlap. Compute the total area covered by at least one.",
+    "normalized_description": "Compute the area of the union of axis-aligned rectangles.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "area",
+      "coordinate_compression"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "segment_crossings_hv",
+    "title": "Crossing wires",
+    "short_description": "Horizontal and vertical wires are drawn on a board. Count their crossings.",
+    "normalized_description": "Count intersections between horizontal and vertical segments by sweeping and counting active horizontals.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "intersections"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "union_length_static",
+    "title": "Painted length",
+    "short_description": "Painters each paint a segment of a long wall. Find the total length painted at least once.",
+    "normalized_description": "Compute the total length of the union of closed intervals on a line by sorting endpoint events.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "union_length"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "free_slots_union",
+    "title": "Common free slots",
+    "short_description": "Given everyone's busy periods during a day, list the periods when nobody is busy.",
+    "normalized_description": "Compute the gaps not covered by the union of intervals within a day.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "events",
+      "gaps"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "points_in_intervals",
+    "title": "Points per interval",
+    "short_description": "For many intervals, count how many of a set of given points they contain.",
+    "normalized_description": "For each interval, count contained points by sorting points and interval endpoints together.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "offline",
+      "counting"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "peak_load_time",
+    "title": "Peak power draw",
+    "short_description": "Machines run during intervals and draw given power. Find the moment of highest total draw.",
+    "normalized_description": "Find the point of maximum total weight over weighted intervals by processing endpoint events.",
+    "main_technique": "sweep_line",
+    "secondary_tags": [
+      "events",
+      "weighted"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_profit_stretch",
+    "title": "Best profit stretch",
+    "short_description": "Daily signed profits are known. Find the largest total over a stretch of consecutive days.",
+    "normalized_description": "Find the maximum sum of a nonempty contiguous subarray of a signed array.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "kadane"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "circular_best_stretch",
+    "title": "Best stretch on a ring",
+    "short_description": "Profits are arranged around a circular track. Find the largest total over a stretch of consecutive positions, possibly wrapping.",
+    "normalized_description": "Find the maximum nonempty contiguous subarray sum in a circular array.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "circular"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_product_stretch",
+    "title": "Best product stretch",
+    "short_description": "Find the consecutive stretch of signed integers with the largest product.",
+    "normalized_description": "Find the maximum product of a nonempty contiguous subarray, tracking both maximum and minimum products.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "product"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "best_rectangle_sum",
+    "title": "Richest plot",
+    "short_description": "A field map holds signed values. Find the axis-aligned rectangle with the largest total.",
+    "normalized_description": "Find the maximum sum rectangle in a signed matrix by fixing row pairs and running a one-dimensional maximum subarray scan.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "two_dimensional"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "one_deletion_best",
+    "title": "Skip one day",
+    "short_description": "Find the largest total of a consecutive stretch when one value inside may be dropped.",
+    "normalized_description": "Find the maximum contiguous subarray sum allowing deletion of at most one element, keeping the result nonempty.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "deletion"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "flip_one_segment",
+    "title": "Flip a stretch",
+    "short_description": "A binary string may have one contiguous stretch flipped. Maximize the number of ones.",
+    "normalized_description": "Maximize the count of ones after flipping one contiguous segment of a binary array, mapping bits to plus or minus one.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "transformation"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "stock_single_trade",
+    "title": "Single trade",
+    "short_description": "Buy once and sell later to maximize profit from a list of prices.",
+    "normalized_description": "Find the maximum of a_j - a_i over i < j, or zero if negative.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "differences"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "min_sum_stretch",
+    "title": "Worst stretch",
+    "short_description": "Find the smallest total over any stretch of consecutive days.",
+    "normalized_description": "Find the minimum sum of a nonempty contiguous subarray.",
+    "main_technique": "maximum_subarray",
+    "secondary_tags": [
+      "minimization"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "window_maximums",
+    "title": "Window maximums",
+    "short_description": "For every window of K consecutive readings, report the largest reading.",
+    "normalized_description": "Report the maximum of every contiguous window of length K in linear time.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "sliding_window"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "limited_spread_window",
+    "title": "Stable stretch",
+    "short_description": "Find the longest run of consecutive readings whose maximum and minimum differ by at most D.",
+    "normalized_description": "Find the maximum length contiguous subarray whose maximum minus minimum is at most D.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "two_deques"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "jump_game_best_score",
+    "title": "Bounded jumps",
+    "short_description": "Starting at the first tile, jump forward at most K tiles at a time, adding tile scores. Maximize the total at the last tile.",
+    "normalized_description": "Maximize the sum of visited values from index 0 to n-1 where each jump advances 1 to K positions, using a deque of best previous values.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "dp_optimization"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "shortest_sum_signed",
+    "title": "Shortest strong stretch",
+    "short_description": "With signed values, find the shortest consecutive stretch whose sum reaches at least K.",
+    "normalized_description": "Find the minimum length contiguous subarray with sum at least K in a signed array, using a monotone deque of prefix sums.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "prefix_sums"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "window_minimums",
+    "title": "Window minimums",
+    "short_description": "For every window of K consecutive prices, report the lowest price.",
+    "normalized_description": "Report the minimum of every contiguous window of length K in linear time.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "sliding_window"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "constrained_subsequence",
+    "title": "Close picks",
+    "short_description": "Pick a nonempty subsequence where consecutive picks are at most K positions apart, maximizing the total.",
+    "normalized_description": "Maximize the sum of a nonempty subsequence whose consecutive chosen indices differ by at most K.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "dp_optimization"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "first_negative_windows",
+    "title": "First loss per window",
+    "short_description": "For every window of K days, report the first day with a loss.",
+    "normalized_description": "For each contiguous window of length K, report the first negative element or zero if none.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "queue"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "max_score_teleport",
+    "title": "Decaying lookback",
+    "short_description": "Choose a value from each of the last K positions to add to the current position's value, maximizing a running best score.",
+    "normalized_description": "Compute dp_i = a_i + max(0, max over the previous K dp values) using a monotone deque.",
+    "main_technique": "monotonic_deque",
+    "secondary_tags": [
+      "dp_optimization",
+      "decay"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "domino_chain",
+    "title": "Domino chain",
+    "short_description": "Arrange all given dominoes in one line so touching halves match, rotating dominoes if needed.",
+    "normalized_description": "Find a path using every edge of an undirected multigraph exactly once, or report none.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "undirected",
+      "path"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "ticket_itinerary",
+    "title": "Using all tickets",
+    "short_description": "Use every plane ticket exactly once, starting from a given airport, choosing the alphabetically smallest route.",
+    "normalized_description": "Find the lexicographically smallest directed trail from a start vertex using every edge exactly once.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "directed",
+      "lexicographic"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "street_sweeper",
+    "title": "Street sweeper",
+    "short_description": "Decide whether a sweeper can clean every street exactly once and return to the depot.",
+    "normalized_description": "Decide whether a connected undirected graph has an Euler circuit by checking that every degree is even.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "circuit",
+      "undirected"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "word_ring",
+    "title": "Word ring",
+    "short_description": "Arrange all words in a ring so each word starts with the last letter of the previous word.",
+    "normalized_description": "Decide whether a directed multigraph over letters, with each word as an edge, has an Euler circuit.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "directed",
+      "circuit"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "de_bruijn_lock",
+    "title": "Keypad sweep",
+    "short_description": "Find the shortest digit string containing every possible N-digit code of a K-digit keypad.",
+    "normalized_description": "Construct a minimum length string containing every length-N word over K symbols via an Euler circuit on overlaps.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "de_bruijn"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "pen_strokes",
+    "title": "Fewest pen strokes",
+    "short_description": "Find the fewest continuous pen strokes needed to draw a line figure without drawing any line twice.",
+    "normalized_description": "Find the minimum number of trails covering every edge of a connected undirected graph exactly once, equal to max(1, odd-degree vertices / 2).",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "odd_degree"
+    ],
+    "difficulty": "medium",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "mail_route_check",
+    "title": "Mail route check",
+    "short_description": "Decide whether a one-way mail route can cover each road exactly once, starting and ending anywhere.",
+    "normalized_description": "Decide whether a directed graph has an Euler trail using in-degree and out-degree conditions and connectivity.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "directed",
+      "degree_check"
+    ],
+    "difficulty": "easy",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
+  },
+  {
+    "id": "reconstruct_from_pairs",
+    "title": "Reconstructing a sequence",
+    "short_description": "A sequence was cut into all its overlapping adjacent pairs, which were shuffled. Rebuild the original sequence.",
+    "normalized_description": "Reconstruct a sequence from the multiset of its adjacent ordered pairs via an Euler trail.",
+    "main_technique": "eulerian_path",
+    "secondary_tags": [
+      "reconstruction"
+    ],
+    "difficulty": "hard",
+    "constraints_summary": null,
+    "source_type": "original_practice",
+    "source_url": null
   }
 ]

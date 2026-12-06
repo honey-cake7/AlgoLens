@@ -12,7 +12,7 @@ It gives you three things:
 
 The whole project runs on a **₹0 budget**: free tools only, and the AI is called only when you ask for an analysis.
 
-> **Status:** Stages 0–6 are complete, plus the local part of Stage 8 (security, logging, CI). Stage 7 (training a custom model) is on hold until there is enough reviewed data. Online hosting is planned. See the [roadmap](docs/ROADMAP.md).
+> **Status:** Stages 0–6 are complete, plus the local part of Stage 8 (security, logging, CI). Stage 7 (fine-tuning the local retrieval model) is in progress: the data (301 records, 150 queries with a frozen test split) and training code are ready, and training runs on a separate GPU PC ([how](docs/RETRIEVAL.md#training-on-a-gpu-pc)). Online hosting is planned. See the [roadmap](docs/ROADMAP.md).
 
 ---
 

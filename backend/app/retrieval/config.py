@@ -3,12 +3,20 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from app.core.config import REPOSITORY_ROOT, _environment
 
 MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_MODEL_DIR = REPOSITORY_ROOT / ".cache" / "models" / "all-MiniLM-L6-v2"
+# Stage 7 (decision 029): MiniLM fine-tuned on the train split, used only when
+# EMBEDDING_MODEL selects it. TF-IDF stays the default retrieval method.
+FINETUNED_MODEL_ID = "algolens/minilm-ft"
+DEFAULT_FINETUNED_DIR = REPOSITORY_ROOT / ".cache" / "models" / "algolens-minilm-ft"
+# Pinned after the model is published as a GitHub Release asset. The explicit
+# `setup_model --download-trained` command refuses to run while these are None
+# and rejects any download whose sha256 differs.
+TRAINED_MODEL_RELEASE: dict = {"url": None, "sha256": None}
 # Task-cue blend weight, selected on the dev split only (docs/RETRIEVAL.md).
 CUE_WEIGHT = 0.2
 
@@ -21,11 +29,19 @@ class RetrievalSettings(BaseModel):
     model_config = ConfigDict(frozen=True, hide_input_in_errors=True)
     method: Literal["tfidf", "semantic"] = "tfidf"
     top_k: int = Field(default=5, ge=1, le=20)
-    model: Literal["sentence-transformers/all-MiniLM-L6-v2"] = MODEL_ID
+    model: Literal["sentence-transformers/all-MiniLM-L6-v2", "algolens/minilm-ft"] = MODEL_ID
     model_dir: Path = DEFAULT_MODEL_DIR
     # "cues" blends deterministic task-cue similarity into the base ranking;
     # "none" reproduces the Stage 4 text-only ranking exactly.
     rerank: Literal["cues", "none"] = "cues"
+
+    @model_validator(mode="before")
+    @classmethod
+    def finetuned_default_dir(cls, values):
+        # The fine-tuned model lives in its own folder unless a folder is given.
+        if isinstance(values, dict) and values.get("model") == FINETUNED_MODEL_ID and "model_dir" not in values:
+            values = {**values, "model_dir": DEFAULT_FINETUNED_DIR}
+        return values
 
 
 def get_retrieval_settings() -> RetrievalSettings:
