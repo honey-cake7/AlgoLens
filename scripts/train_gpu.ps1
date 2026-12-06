@@ -36,11 +36,63 @@ function Invoke-Step {
     }
 }
 
+# backend/pyproject.toml requires Python 3.11 or newer. Prefer the py launcher's
+# 3.12, 3.13 or 3.11, then fall back to whatever `python` is on PATH.
+function Find-Python311Plus {
+    $candidates = @(
+        @("py", "-3.12"),
+        @("py", "-3.13"),
+        @("py", "-3.11"),
+        @("python")
+    )
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        foreach ($candidate in $candidates) {
+            $exe = $candidate[0]
+            # Always a list: splatting a single string would pass it character by character.
+            $prefixArgs = @($candidate | Select-Object -Skip 1)
+            if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) {
+                continue
+            }
+            # Capture all output before taking the first line: piping a running program
+            # into Select-Object -First 1 stops it early and reports exit code -1.
+            $output = @(& $exe @prefixArgs -c "import sys; print(sys.executable if sys.version_info >= (3, 11) else '')" 2>$null)
+            $exitCode = $LASTEXITCODE
+            $resolved = $output | Select-Object -First 1
+            if ($exitCode -eq 0 -and $resolved -and (Test-Path $resolved.Trim())) {
+                return $resolved.Trim()
+            }
+        }
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    throw "Python 3.11 or newer is required (backend/pyproject.toml). Install Python 3.12 from python.org with the py launcher, then run this script again."
+}
+
 $venv = Join-Path $root "backend\.venv-train"
 $py = Join-Path $venv "Scripts\python.exe"
 
+# A training environment built with an older Python cannot install the backend; rebuild it.
+if (Test-Path $py) {
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $venvOutput = @(& $py -c "import sys; print('1' if sys.version_info >= (3, 11) else '0')" 2>$null)
+        $venvExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    if ($venvExit -ne 0 -or ($venvOutput | Select-Object -First 1) -ne "1") {
+        Write-Host ""
+        Write-Host "==> Remove training environment built with Python older than 3.11" -ForegroundColor Cyan
+        Remove-Item -Recurse -Force $venv
+    }
+}
+
 if (-not (Test-Path $py)) {
-    Invoke-Step "Create training environment" { python -m venv $venv }
+    $basePython = Find-Python311Plus
+    Invoke-Step "Create training environment ($basePython)" { & $basePython -m venv $venv }
 }
 Invoke-Step "Upgrade pip" { & $py -m pip install --upgrade pip }
 Invoke-Step "Install PyTorch ($Cuda)" { & $py -m pip install torch --index-url "https://download.pytorch.org/whl/$Cuda" }
