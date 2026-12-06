@@ -27,11 +27,11 @@ def write_catalog(tmp_path, data):
 
 
 def test_catalog_is_original_diverse_valid_and_has_no_fake_links(records):
-    assert len(records) == 72
-    assert len({record.id for record in records}) == 72
+    assert len(records) == 301
+    assert len({record.id for record in records}) == 301
     assert len({record.main_technique for record in records}) >= 23
     original = [record for record in records if record.source_type == "original_practice"]
-    assert len(original) == 58 and all(record.source_url is None for record in original)
+    assert len(original) == 287 and all(record.source_url is None for record in original)
     # External records carry only inspected Kattis links (see test_catalog_stage6).
     assert all(record.source_url.startswith("https://open.kattis.com/problems/") for record in records if record.source_type == "external_curated")
 
@@ -197,16 +197,17 @@ def test_metric_definitions_use_query_specific_relevance_and_full_ranking():
 def test_evaluation_is_separate_and_labels_are_provisional(records):
     data = json.loads(EVALUATION_PATH.read_text(encoding="utf-8"))
     queries = [EvaluationQuery.model_validate(item) for item in data]
-    assert len(queries) == 42
-    assert sum(query.split == "dev" for query in queries) == 14
-    assert sum(query.split == "test" for query in queries) == 28
+    assert len(queries) == 150
+    assert sum(query.split == "train" for query in queries) == 70
+    assert sum(query.split == "dev" for query in queries) == 25
+    assert sum(query.split == "test" for query in queries) == 55
     assert all(query.query not in {record.short_description for record in records} for query in queries)
     assert any(len(query.relevant_ids) > 5 for query in queries)
     assert any(not query.relevant_ids for query in queries)
     result = evaluate("tfidf", RetrievalSettings())
-    assert result["positive_query_count"] == 34 and len(result["story_pair_top5_jaccard"]) == 4
+    assert result["positive_query_count"] == 139 and len(result["story_pair_top5_jaccard"]) == 4
     dev = evaluate("tfidf", RetrievalSettings(), split="dev")
-    assert dev["query_count"] == 14 and dev["positive_query_count"] == 13 and len(dev["story_pair_top5_jaccard"]) == 3
+    assert dev["query_count"] == 25 and dev["positive_query_count"] == 23 and len(dev["story_pair_top5_jaccard"]) == 3
     assert 0 <= result["precision_at_5"] <= 1 and 0 <= result["mrr"] <= 1
 
 

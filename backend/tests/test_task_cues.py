@@ -100,10 +100,14 @@ def test_service_labels_cue_reranking_and_none_restores_text_only():
     assert all("Shared task cues: " in m.explanation or "No shared task cues." in m.explanation for m in cued.matches)
     plain = SimilarProblemService(RetrievalSettings(rerank="none")).search(query)
     assert plain.reranking == "none" and all("task cues" not in m.explanation for m in plain.matches)
-    # The static-array record wins outright once plurals are folded
-    # ("ranges"/"range"); before that fix it lost a 0.351 vs 0.352 near tie.
-    assert cued.matches[0].problem_id == "ledger_ranges"
-    assert cued.matches[0].similarity_score - cued.matches[1].similarity_score > 0.02
+    # Stage 7 catalog (301 records): the hard negative "paint_ranges_sum" repeats
+    # the phrase "range-sum queries on an array" and stays first on text overlap.
+    # Cues still lift the static-array record from 7th (text only) to 2nd.
+    # Recorded in RETRIEVAL.md; not hidden by rewording records or retuning the weight.
+    cued_ids = [m.problem_id for m in cued.matches]
+    plain_ids = [m.problem_id for m in plain.matches]
+    assert "ledger_ranges" in cued_ids[:2]
+    assert "ledger_ranges" not in plain_ids or plain_ids.index("ledger_ranges") > cued_ids.index("ledger_ranges")
 
 
 def test_semantic_fallback_keeps_cue_reranking(tmp_path):
@@ -138,7 +142,7 @@ def test_test_split_is_held_out_and_labels_reference_catalog(records):
 def test_split_filter_and_cue_weight_are_recorded():
     result = evaluate("tfidf", RetrievalSettings(), split="test", cue_weight=CUE_WEIGHT)
     assert result["split"] == "test" and result["cue_weight"] == CUE_WEIGHT
-    assert result["query_count"] == 28 and result["positive_query_count"] == 21
+    assert result["query_count"] == 55 and result["positive_query_count"] == 46
 
 
 def test_old_split_field_defaults_to_dev(tmp_path):
@@ -175,10 +179,10 @@ def test_cue_inflections_for_min_max_objectives():
 
 def test_evaluation_reports_out_of_catalog_rates():
     rates = evaluate("tfidf", RetrievalSettings(), split="test", cue_weight=CUE_WEIGHT)["out_of_catalog"]
-    assert rates["no_match_queries"] == 7 and rates["real_match_queries"] == 21
+    assert rates["no_match_queries"] == 9 and rates["real_match_queries"] == 46
     assert 0 <= rates["flagged_no_match_rate"] <= 1 and 0 <= rates["false_flag_rate"] <= 1
     assert evaluate("tfidf", RetrievalSettings(), split="test")["out_of_catalog"] is None
 
 
-def test_labels_are_marked_assistant_reviewed_not_human_reviewed():
-    assert {query.label_status for query in load_queries()} == {"assistant_reviewed_pending_user"}
+def test_labels_are_marked_automated_review_not_human_reviewed():
+    assert {query.label_status for query in load_queries()} == {"automated_review_user_delegated"}

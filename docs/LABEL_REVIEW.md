@@ -1,6 +1,6 @@
 # Relevance label review
 
-**Status: assistant-reviewed on 2026-11-14 (58 records) and 2026-11-20 (14 Kattis records added in Stage 6), waiting for user sign-off.** Every query in `backend/app/data/retrieval_queries.json` has `label_status: assistant_reviewed_pending_user`. That means labels were checked for consistency against all 72 catalog records, but **no human has confirmed them**. Do not describe the benchmark as human-labeled until the sign-off below is done.
+**Status: approved by automated review on 2026-12-06 at the user's request (decision 029); not human-reviewed.** Every query in `backend/app/data/retrieval_queries.json` has `label_status: automated_review_user_delegated`. On the same day the catalog grew to 301 records and the query set to 150 (70 train, 25 dev, 55 test). Every new record was checked against all queries, and every new query was labelled against all records. Earlier history: reviewed for consistency on 2026-11-14 (58 records) and 2026-11-20 (14 Kattis records). The user delegated approval instead of signing off personally, so do not describe the benchmark as human-labeled. Because the same process wrote many records, queries and labels, held-out scores measure agreement with that process.
 
 ## Policy used
 
@@ -33,23 +33,10 @@ A catalog record is **relevant** to a query when a student who solved the record
 | `rebate_loop` | test | + `kattis_shortestpath3` (Stage 6) | Negative weights with negative-cycle detection. |
 | `pipeline_layout` | test | + `kattis_minspantree`, `kattis_lostmap` (Stage 6) | Spanning-tree method; Lost Map (tree from a distance matrix) is the most subjective call. |
 | `merging_clubs`, `mixing_desk_levels`, `exact_parcel`, `lake_regions`, `dungeon_moves` | test | + `kattis_unionfind`, `kattis_fenwick`, `kattis_knapsack`, `kattis_countingstars`, `kattis_grid` (Stage 6) | Same main idea. Fenwick not added to static or offline range-sum queries (hard negatives); `kattis_bank` and `kattis_kastenlauf` matched no query. |
+| `rainfall_intervals`, `audio_intervals` (dev); `frozen_price_totals`, `archive_page_sums` (test) | dev/test | + `rectangle_totals` (2026-12-06 approval) | 2D prefix sums reuse the same cumulative-sum idea, so they count as a variant under the policy. Adds a relevant record, which *lowers* measured recall. |
 
 The cue weight was **not** changed after relabeling. The dev sweep is flat between 0.15 and 0.4 (within 0.02), and re-tuning on 14 queries would chase noise. See RETRIEVAL.md.
 
-## Your sign-off (about 20 minutes)
+## Optional human spot check
 
-Use [the sign-off worksheet](LABEL_REVIEW_WORKSHEET.md) to review all 42 queries in seven batches of six. It includes each full query, proposed matches, catalog task descriptions, and existing review notes. Record explicit user decisions there; preparing the worksheet does not approve any labels. The grouped checklist below is a summary of the same review.
-
-For each query, read its text and the listed `relevant_ids` in the catalog, then mark it here. If you disagree, edit the JSON, run `python -m app.retrieval.catalog_check --strict` and the evaluation, and note the change. When every row is checked, change `label_status` to `user_reviewed` (and update `test_labels_are_marked_assistant_reviewed_not_human_reviewed`).
-
-| Query | Agree? | Notes |
-|---|---|---|
-| dev: capacity_timetables, capacity_music | ☐ | |
-| dev: rainfall_intervals, audio_intervals | ☐ | |
-| dev: battery_paths, currency_paths | ☐ | |
-| dev: signed_balance, room_choices, rising_noncontiguous | ☐ | `envelope_chain` as relevant is the most subjective call |
-| dev: prerequisites, one_use_equipment, batch_changes | ☐ | |
-| dev: stateful_choices, circle_geometry | ☐ | |
-| test: hard negatives (8) | ☐ | |
-| test: coverage and multiple-relevant (13) | ☐ | |
-| test: no-match (7) | ☐ | |
+The user delegated approval (decision 029), so no sign-off is required. [The review worksheet](LABEL_REVIEW_WORKSHEET.md) records the decision for every query. A human spot check would still make the benchmark stronger. Reading the most subjective calls is enough: `envelope_chain` for `rising_noncontiguous`, `kattis_lostmap` for `pipeline_layout`, `kattis_getshorty` for the shortest-path queries, and the new `rectangle_totals` links. To change a label, edit the JSON, run `python -m app.retrieval.catalog_check --strict`, and record the change in the table above. Never edit test-split labels after the Stage 7 test lock without recording it as a lock change.

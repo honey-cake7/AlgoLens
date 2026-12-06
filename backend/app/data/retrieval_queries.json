@@ -5,12 +5,13 @@
     "normalized_query": "Minimize the maximum sum of at most seven contiguous groups of a positive page-count sequence.",
     "relevant_ids": [
       "capacity_manifest",
-      "split_workload"
+      "split_workload",
+      "board_painters"
     ],
     "category": "same_algorithm_different_story",
-    "notes": "Both records optimize the largest contiguous-group load with positive entries; exactly K and at-most K are related under K <= n.",
+    "notes": "Both records optimize the largest contiguous-group load with positive entries; exactly K and at-most K are related under K <= n. 2026-12-06 catalog expansion (automated review): + board_painters.",
     "story_pair": "partition",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -19,12 +20,13 @@
     "normalized_query": "Minimize capacity for partitioning ordered positive lengths into at most K consecutive groups.",
     "relevant_ids": [
       "capacity_manifest",
-      "split_workload"
+      "split_workload",
+      "board_painters"
     ],
     "category": "story_invariance",
-    "notes": "Same positive contiguous partition objective as the publisher query; labels concern structure, not vocabulary.",
+    "notes": "Same positive contiguous partition objective as the publisher query; labels concern structure, not vocabulary. 2026-12-06 catalog expansion (automated review): + board_painters.",
     "story_pair": "partition",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -32,12 +34,17 @@
     "query": "A meteorologist stores signed daily rainfall corrections once and receives many questions about their total between two dates inclusive. Corrections are never updated.",
     "normalized_query": "Answer many inclusive interval sums on a fixed signed numeric sequence.",
     "relevant_ids": [
-      "ledger_ranges"
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
     ],
     "category": "same_algorithm_different_story",
-    "notes": "Static one-dimensional range sums, rather than dynamic interval updates.",
+    "notes": "Static one-dimensional range sums, rather than dynamic interval updates. 2026-12-06: + rectangle_totals (2D prefix sums reuse the same cumulative-sum idea). 2026-12-06 catalog expansion (automated review): + xor_span_queries, vowel_window_counts, average_rating_ranges, box_totals_3d.",
     "story_pair": "range_sum",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -45,12 +52,17 @@
     "query": "A fixed sound recording is represented by signed samples. For each requested consecutive sample slice, return the sum of its samples. There are many requests and the recording stays unchanged.",
     "normalized_query": "Compute inclusive contiguous-range totals repeatedly on an immutable signed array.",
     "relevant_ids": [
-      "ledger_ranges"
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
     ],
     "category": "story_invariance",
-    "notes": "Rephrases the same fixed-array range-sum task without copying the catalog text.",
+    "notes": "Rephrases the same fixed-array range-sum task without copying the catalog text. 2026-12-06: + rectangle_totals (2D prefix sums reuse the same cumulative-sum idea). 2026-12-06 catalog expansion (automated review): + xor_span_queries, vowel_window_counts, average_rating_ranges, box_totals_3d.",
     "story_pair": "range_sum",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -61,12 +73,17 @@
       "toll_routes",
       "delivery_distances",
       "kattis_shortestpath1",
-      "kattis_getshorty"
+      "kattis_getshorty",
+      "nearest_hospital",
+      "cheapest_refuel_trip",
+      "least_effort_hike",
+      "count_fastest_routes",
+      "half_price_coupon"
     ],
     "category": "same_algorithm_different_story",
-    "notes": "Weighted cheapest paths are related; unweighted maze steps and connectivity-only tasks are not primary matches.",
+    "notes": "Weighted cheapest paths are related; unweighted maze steps and connectivity-only tasks are not primary matches. 2026-12-06 catalog expansion (automated review): + nearest_hospital, cheapest_refuel_trip, least_effort_hike, count_fastest_routes, half_price_coupon.",
     "story_pair": "weighted_paths",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -77,12 +94,17 @@
       "toll_routes",
       "delivery_distances",
       "kattis_shortestpath1",
-      "kattis_getshorty"
+      "kattis_getshorty",
+      "nearest_hospital",
+      "cheapest_refuel_trip",
+      "least_effort_hike",
+      "count_fastest_routes",
+      "half_price_coupon"
     ],
     "category": "story_invariance",
-    "notes": "Same nonnegative weighted shortest-path task as battery paths, in a different narrative.",
+    "notes": "Same nonnegative weighted shortest-path task as battery paths, in a different narrative. 2026-12-06 catalog expansion (automated review): + nearest_hospital, cheapest_refuel_trip, least_effort_hike, count_fastest_routes, half_price_coupon.",
     "story_pair": "weighted_paths",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -90,12 +112,15 @@
     "query": "For a list of signed gains and losses, count every consecutive block with net change exactly zero, including overlapping blocks.",
     "normalized_query": "Count nonempty zero-sum contiguous subarrays of a signed array.",
     "relevant_ids": [
-      "zero_sum_segments"
+      "zero_sum_segments",
+      "sum_k_segments",
+      "divisible_segments",
+      "even_split_stretch"
     ],
     "category": "similar_story_different_algorithm",
-    "notes": "An array total appears, but the goal is counting zero-sum intervals rather than answering supplied range requests.",
+    "notes": "An array total appears, but the goal is counting zero-sum intervals rather than answering supplied range requests. 2026-12-06 catalog expansion (automated review): + sum_k_segments, divisible_segments, even_split_stretch.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -103,12 +128,14 @@
     "query": "A studio has one room and receives start/end reservations. It can reject requests. Find the largest number it can accept without overlapping interiors.",
     "normalized_query": "Choose as many pairwise nonoverlapping half-open time intervals as possible.",
     "relevant_ids": [
-      "meeting_schedule"
+      "meeting_schedule",
+      "fewest_arrows",
+      "remove_overlaps"
     ],
     "category": "similar_story_different_algorithm",
-    "notes": "Reservation vocabulary overlaps occupancy counting, but here a maximum subset is selected.",
+    "notes": "Reservation vocabulary overlaps occupancy counting, but here a maximum subset is selected. 2026-12-06 catalog expansion (automated review): + fewest_arrows, remove_overlaps.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -118,12 +145,16 @@
     "relevant_ids": [
       "rising_readings",
       "envelope_chain",
-      "kattis_longincsubseq"
+      "kattis_longincsubseq",
+      "fewest_removals_sorted",
+      "count_best_climbs",
+      "non_decreasing_chain",
+      "mountain_subsequence"
     ],
     "category": "same_algorithm_different_story",
-    "notes": "Rising readings is direct; envelope nesting is a structurally related extension with an extra coordinate, a subjective broader relevance judgment.",
+    "notes": "Rising readings is direct; envelope nesting is a structurally related extension with an extra coordinate, a subjective broader relevance judgment. 2026-12-06 catalog expansion (automated review): + fewest_removals_sorted, count_best_climbs, non_decreasing_chain, mountain_subsequence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -132,12 +163,17 @@
     "normalized_query": "Find a vertex order respecting directed prerequisite edges, or detect a cycle.",
     "relevant_ids": [
       "build_order",
-      "course_layers"
+      "course_layers",
+      "smallest_order",
+      "alien_dictionary",
+      "longest_chain_dag",
+      "unique_order",
+      "deadlock_check"
     ],
     "category": "multiple_relevant",
-    "notes": "Both use dependency ordering and cycle detection; layer minimization is a related extension.",
+    "notes": "Both use dependency ordering and cycle detection; layer minimization is a related extension. 2026-12-06 catalog expansion (automated review): + smallest_order, alien_dictionary, longest_chain_dag, unique_order, deadlock_check.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -147,12 +183,15 @@
     "relevant_ids": [
       "rucksack_value",
       "exact_weight_check",
-      "kattis_knapsack"
+      "kattis_knapsack",
+      "equal_halves",
+      "plus_minus_target",
+      "two_limit_pack"
     ],
     "category": "same_algorithm_different_story",
-    "notes": "One-use optimization differs from unlimited coin combination counting.",
+    "notes": "One-use optimization differs from unlimited coin combination counting. 2026-12-06 catalog expansion (automated review): + equal_halves, plus_minus_target, two_limit_pack.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -161,12 +200,16 @@
     "normalized_query": "Apply offline additive interval updates and output final values at all positions.",
     "relevant_ids": [
       "field_increments",
-      "seat_reservations"
+      "seat_reservations",
+      "poster_layers",
+      "shuttle_capacity",
+      "adds_then_sums",
+      "lamp_toggles"
     ],
     "category": "multiple_relevant",
-    "notes": "Direct interval increments plus the related interval occupancy accumulation pattern.",
+    "notes": "Direct interval increments plus the related interval occupancy accumulation pattern. 2026-12-06 catalog expansion (automated review): + poster_layers, shuttle_capacity, adds_then_sums, lamp_toggles.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -184,12 +227,27 @@
       "coin_combinations",
       "exact_weight_check",
       "kattis_knapsack",
-      "kattis_pebblesolitaire"
+      "kattis_pebblesolitaire",
+      "street_heist",
+      "courier_tour",
+      "pile_merging",
+      "digit_sum_count",
+      "party_invites",
+      "message_decodings",
+      "mirror_subsequence",
+      "delete_to_match",
+      "shortest_merge_word",
+      "gig_schedule",
+      "equal_halves",
+      "bounded_stock_knapsack",
+      "fewest_coins",
+      "plus_minus_target",
+      "two_limit_pack"
     ],
     "category": "multiple_relevant",
-    "notes": "Broad practice request; relevant set is every record whose main technique is dynamic programming or knapsack (recall denominator 9). Rewritten 2026-11-14 so it no longer lists the records it should find.",
+    "notes": "Broad practice request; relevant set is every record whose main technique is dynamic programming or knapsack (recall denominator 9). Rewritten 2026-11-14 so it no longer lists the records it should find. 2026-12-06 catalog expansion (automated review): + street_heist, courier_tour, pile_merging, digit_sum_count, party_invites, message_decodings, mirror_subsequence, delete_to_match, shortest_merge_word, gig_schedule, equal_halves, bounded_stock_knapsack, fewest_coins, plus_minus_target, two_limit_pack.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -200,7 +258,7 @@
     "category": "no_strong_match",
     "notes": "No computational-geometry record is present. Textual neighbors must not be treated as known algorithmic matches.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "dev"
   },
   {
@@ -210,12 +268,16 @@
     "relevant_ids": [
       "sensor_adjustments",
       "scoreboard_bonuses",
-      "kattis_fenwick"
+      "kattis_fenwick",
+      "range_add_point_read",
+      "grid_sensor_totals",
+      "seat_occupancy",
+      "live_range_total"
     ],
     "category": "hard_negative",
-    "notes": "Range sums with interleaved point changes; the static prefix-sum record is a deliberate near miss.",
+    "notes": "Range sums with interleaved point changes; the static prefix-sum record is a deliberate near miss. 2026-12-06 catalog expansion (automated review): + range_add_point_read, grid_sensor_totals, seat_occupancy. 2026-12-06 catalog expansion (automated review): + live_range_total.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -223,12 +285,17 @@
     "query": "Yesterday's closing prices are final and will not change. Analysts send many requests, each asking for the sum of prices from one position to another inclusive.",
     "normalized_query": "Answer many inclusive range-sum queries on an array that is never modified.",
     "relevant_ids": [
-      "ledger_ranges"
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
     ],
     "category": "hard_negative",
-    "notes": "Static range sums; the point-update record is a deliberate near miss.",
+    "notes": "Static range sums; the point-update record is a deliberate near miss. 2026-12-06: + rectangle_totals (2D prefix sums reuse the same cumulative-sum idea). 2026-12-06 catalog expansion (automated review): + xor_span_queries, vowel_window_counts, average_rating_ranges, box_totals_3d.",
     "story_pair": "test_static_sums",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -236,12 +303,17 @@
     "query": "An archive stores word counts per page, fixed forever. Researchers repeatedly ask how many words appear from page a to page b, both included.",
     "normalized_query": "Repeated inclusive interval totals over an immutable count array.",
     "relevant_ids": [
-      "ledger_ranges"
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
     ],
     "category": "story_invariance",
-    "notes": "Same static range-sum task as frozen prices with another story.",
+    "notes": "Same static range-sum task as frozen prices with another story. 2026-12-06: + rectangle_totals (2D prefix sums reuse the same cumulative-sum idea). 2026-12-06 catalog expansion (automated review): + xor_span_queries, vowel_window_counts, average_rating_ranges, box_totals_3d.",
     "story_pair": "test_static_sums",
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -250,12 +322,16 @@
     "normalized_query": "Answer many range-minimum queries on a fixed array.",
     "relevant_ids": [
       "lowest_reading_queries",
-      "tallest_wave_lookup"
+      "tallest_wave_lookup",
+      "range_gcd_queries",
+      "lowest_position_queries",
+      "steady_window_check",
+      "range_and_queries"
     ],
     "category": "hard_negative",
-    "notes": "Minimum, not sum, over static ranges.",
+    "notes": "Minimum, not sum, over static ranges. 2026-12-06 catalog expansion (automated review): + range_gcd_queries, lowest_position_queries, steady_window_check, range_and_queries.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -263,12 +339,13 @@
     "query": "A lecturer is offered talks, each with a start, an end and a payment. Talks cannot overlap. Which set of talks earns the most money in total?",
     "normalized_query": "Maximize total value of pairwise nonoverlapping weighted intervals.",
     "relevant_ids": [
-      "paid_bookings"
+      "paid_bookings",
+      "gig_schedule"
     ],
     "category": "hard_negative",
-    "notes": "Weighted selection; the unweighted maximum-count interval record is a deliberate near miss.",
+    "notes": "Weighted selection; the unweighted maximum-count interval record is a deliberate near miss. 2026-12-06 catalog expansion (automated review): + gig_schedule.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -278,12 +355,17 @@
     "relevant_ids": [
       "island_count",
       "paint_bucket",
-      "kattis_countingstars"
+      "kattis_countingstars",
+      "largest_oil_field",
+      "surrounded_regions",
+      "distinct_islands",
+      "colour_patches",
+      "inland_lakes"
     ],
     "category": "coverage",
-    "notes": "Grid connected components; unit-step grid shortest path is related vocabulary only.",
+    "notes": "Grid connected components; unit-step grid shortest path is related vocabulary only. 2026-12-06 catalog expansion (automated review): + largest_oil_field, surrounded_regions, distinct_islands, colour_patches, inland_lakes.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -292,12 +374,17 @@
     "normalized_query": "Shortest path in a directed graph whose edge weights are only zero or one.",
     "relevant_ids": [
       "free_and_paid_links",
-      "wall_breaker"
+      "wall_breaker",
+      "reverse_to_reach",
+      "arrow_grid",
+      "line_changes",
+      "double_or_increment",
+      "free_tunnels"
     ],
     "category": "hard_negative",
-    "notes": "General nonnegative-weight records would also be correct but are not the targeted specialization.",
+    "notes": "General nonnegative-weight records would also be correct but are not the targeted specialization. 2026-12-06 catalog expansion (automated review): + reverse_to_reach, arrow_grid, line_changes, double_or_increment, free_tunnels.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -307,12 +394,16 @@
     "relevant_ids": [
       "rebate_routes",
       "arbitrage_alarm",
-      "kattis_shortestpath3"
+      "kattis_shortestpath3",
+      "schedule_constraints",
+      "exchange_loop",
+      "energy_portals",
+      "endless_score"
     ],
     "category": "hard_negative",
-    "notes": "Negative weights rule out the nonnegative shortest-path records.",
+    "notes": "Negative weights rule out the nonnegative shortest-path records. 2026-12-06 catalog expansion (automated review): + schedule_constraints, exchange_loop, energy_portals, endless_score.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -323,12 +414,17 @@
       "cable_network",
       "bottleneck_cables",
       "kattis_minspantree",
-      "kattis_lostmap"
+      "kattis_lostmap",
+      "wells_and_pipes",
+      "manhattan_wiring",
+      "strongest_backbone",
+      "must_use_links",
+      "k_clusters"
     ],
     "category": "hard_negative",
-    "notes": "Connect everything cheaply, not shortest paths from a source.",
+    "notes": "Connect everything cheaply, not shortest paths from a source. 2026-12-06 catalog expansion (automated review): + wells_and_pipes, manhattan_wiring, strongest_backbone, must_use_links, k_clusters.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -337,12 +433,14 @@
     "normalized_query": "Longest contiguous substring with all distinct characters.",
     "relevant_ids": [
       "fresh_letters",
-      "distinct_badges"
+      "distinct_badges",
+      "few_kinds_streak",
+      "flip_k_zeros"
     ],
     "category": "coverage",
-    "notes": "Sliding window over characters.",
+    "notes": "Sliding window over characters. 2026-12-06 catalog expansion (automated review): + few_kinds_streak, flip_k_zeros.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -351,12 +449,14 @@
     "normalized_query": "Find two distinct indices in an unsorted array with values summing to a target.",
     "relevant_ids": [
       "matching_receipts",
-      "price_gap_pairs"
+      "price_gap_pairs",
+      "pairs_with_sum_count",
+      "four_list_zero"
     ],
     "category": "hard_negative",
-    "notes": "The sorted maximum-pair-under-limit record is a deliberate near miss.",
+    "notes": "The sorted maximum-pair-under-limit record is a deliberate near miss. 2026-12-06 catalog expansion (automated review): + pairs_with_sum_count, four_list_zero.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -365,12 +465,15 @@
     "normalized_query": "Longest common subsequence length of two strings.",
     "relevant_ids": [
       "shared_melody",
-      "edit_sequence"
+      "edit_sequence",
+      "mirror_subsequence",
+      "delete_to_match",
+      "shortest_merge_word"
     ],
     "category": "multiple_relevant",
-    "notes": "Edit distance is a closely related two-string DP; subjective broader relevance judgment.",
+    "notes": "Edit distance is a closely related two-string DP; subjective broader relevance judgment. 2026-12-06 catalog expansion (automated review): + mirror_subsequence, delete_to_match, shortest_merge_word.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -380,12 +483,15 @@
     "relevant_ids": [
       "exact_weight_check",
       "rucksack_value",
-      "kattis_knapsack"
+      "kattis_knapsack",
+      "equal_halves",
+      "plus_minus_target",
+      "two_limit_pack"
     ],
     "category": "multiple_relevant",
-    "notes": "0/1 capacity optimization is a related single-use item DP.",
+    "notes": "0/1 capacity optimization is a related single-use item DP. 2026-12-06 catalog expansion (automated review): + equal_halves, plus_minus_target, two_limit_pack.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -393,12 +499,13 @@
     "query": "Feeders can be hung at given positions along a fence. Hang K of them so that the two closest feeders are as far apart as possible.",
     "normalized_query": "Maximize the minimum pairwise distance when choosing K points on a line.",
     "relevant_ids": [
-      "spread_out_towers"
+      "spread_out_towers",
+      "hen_coops"
     ],
     "category": "coverage",
-    "notes": "Maximize-the-minimum answer search.",
+    "notes": "Maximize-the-minimum answer search. 2026-12-06 catalog expansion (automated review): + hen_coops.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -407,12 +514,15 @@
     "normalized_query": "Lowest common ancestor queries in a rooted tree.",
     "relevant_ids": [
       "family_meeting_point",
-      "kth_ancestor_lookup"
+      "kth_ancestor_lookup",
+      "tree_path_lengths",
+      "k_step_teleports",
+      "path_heaviest_edge"
     ],
     "category": "coverage",
-    "notes": "Tree path queries rather than whole-subtree aggregation.",
+    "notes": "Tree path queries rather than whole-subtree aggregation. 2026-12-06 catalog expansion (automated review): + tree_path_lengths, k_step_teleports, path_heaviest_edge.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -420,12 +530,13 @@
     "query": "Some students dislike each other. Can all students be put into two dormitories so that no two who dislike each other share a dormitory?",
     "normalized_query": "Check whether a conflict graph can be two-colored.",
     "relevant_ids": [
-      "two_team_split"
+      "two_team_split",
+      "two_tables"
     ],
     "category": "coverage",
-    "notes": "Bipartiteness test.",
+    "notes": "Bipartiteness test. 2026-12-06 catalog expansion (automated review): + two_tables.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -434,12 +545,14 @@
     "normalized_query": "Unit-cost shortest path between two cells in an obstacle grid.",
     "relevant_ids": [
       "maze_steps",
-      "kattis_grid"
+      "kattis_grid",
+      "knight_hops",
+      "wildfire_spread"
     ],
     "category": "coverage",
-    "notes": "Grid BFS; counting regions is a related grid vocabulary near miss.",
+    "notes": "Grid BFS; counting regions is a related grid vocabulary near miss. 2026-12-06 catalog expansion (automated review): + knight_hops, wildfire_spread.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -447,12 +560,14 @@
     "query": "People stand in a queue with given heights. For each person, how many places ahead is the first person who is strictly taller?",
     "normalized_query": "For every position find the distance to the next strictly greater value to its right.",
     "relevant_ids": [
-      "next_warmer"
+      "next_warmer",
+      "previous_shorter",
+      "price_span"
     ],
     "category": "coverage",
-    "notes": "Next greater element.",
+    "notes": "Next greater element. 2026-12-06 catalog expansion (automated review): + previous_shorter, price_span.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -462,12 +577,17 @@
     "relevant_ids": [
       "friend_components",
       "road_redundancy",
-      "kattis_unionfind"
+      "kattis_unionfind",
+      "largest_alliance",
+      "bridge_closures",
+      "equation_check",
+      "parity_claims",
+      "merge_accounts"
     ],
     "category": "coverage",
-    "notes": "Incremental connectivity; redundant-edge detection uses the same structure.",
+    "notes": "Incremental connectivity; redundant-edge detection uses the same structure. 2026-12-06 catalog expansion (automated review): + largest_alliance, bridge_closures, equation_check, parity_claims, merge_accounts.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -475,12 +595,13 @@
     "query": "A truck crosses a desert road with fuel depots at known kilometre marks and can drive a fixed distance on a full tank. Minimize the number of refuelling stops.",
     "normalized_query": "Minimum refills to travel along a line with a fixed range per full tank and given stop positions.",
     "relevant_ids": [
-      "station_refills"
+      "station_refills",
+      "fewest_jumps"
     ],
     "category": "coverage",
-    "notes": "Greedy refuelling.",
+    "notes": "Greedy refuelling. 2026-12-06 catalog expansion (automated review): + fewest_jumps.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -488,12 +609,15 @@
     "query": "In a management tree each employee has a salary. For every manager, compute the total salary of themselves and everyone below them.",
     "normalized_query": "Subtree value sums for every vertex of a rooted tree.",
     "relevant_ids": [
-      "subtree_totals"
+      "subtree_totals",
+      "subtree_headcount",
+      "best_branch_total",
+      "leaf_counts"
     ],
     "category": "coverage",
-    "notes": "Subtree aggregation.",
+    "notes": "Subtree aggregation. 2026-12-06 catalog expansion (automated review): + subtree_headcount, best_branch_total, leaf_counts.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -504,7 +628,7 @@
     "category": "no_strong_match",
     "notes": "No computational-geometry record exists; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -515,7 +639,7 @@
     "category": "no_strong_match",
     "notes": "Out-of-catalog topic written before the abstention rule; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -526,7 +650,7 @@
     "category": "no_strong_match",
     "notes": "Out-of-catalog topic written before the abstention rule; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -537,7 +661,7 @@
     "category": "no_strong_match",
     "notes": "Out-of-catalog topic written before the abstention rule; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -548,7 +672,7 @@
     "category": "no_strong_match",
     "notes": "Out-of-catalog topic written before the abstention rule; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -559,7 +683,7 @@
     "category": "no_strong_match",
     "notes": "Out-of-catalog topic written before the abstention rule; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   },
   {
@@ -570,7 +694,1782 @@
     "category": "no_strong_match",
     "notes": "Out-of-catalog topic written before the abstention rule; returned neighbors are failure evidence.",
     "story_pair": null,
-    "label_status": "assistant_reviewed_pending_user",
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "tr_truck_loading",
+    "query": "Boxes leave a conveyor in a fixed order and must be packed into at most M trucks, each truck taking a consecutive run of boxes without splitting any box. What is the smallest truck capacity that makes this possible?",
+    "normalized_query": "Smallest maximum group sum when splitting an ordered list of positive sizes into at most M consecutive groups.",
+    "relevant_ids": [
+      "capacity_manifest",
+      "split_workload",
+      "board_painters"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Same contiguous min-max partition. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_router_spacing",
+    "query": "Houses stand at known positions along a street. Install K routers at some of the houses so that the two closest routers are as far apart as possible.",
+    "normalized_query": "Choose K of the given positions on a line to maximize the smallest distance between chosen positions.",
+    "relevant_ids": [
+      "spread_out_towers",
+      "hen_coops"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Max-min spacing on a line. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_frozen_payroll",
+    "query": "The payroll list is frozen for the year. Auditors repeatedly ask for the total salary of employees numbered L through R.",
+    "normalized_query": "Many inclusive range-sum queries over an unchanging array.",
+    "relevant_ids": [
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Static range aggregate by cumulative sums. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_orchard_blocks",
+    "query": "An orchard is a grid where each tree's apple count was recorded once and never changes. Answer many requests for the total apples inside a rectangular block of trees.",
+    "normalized_query": "Many rectangle-sum queries over an unchanging two-dimensional grid.",
+    "relevant_ids": [
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "2D variant counts under the policy. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_sprinkler_beds",
+    "query": "Sprinklers each add a fixed amount of water to a range of garden beds. Only after every sprinkler has run, print how much water each bed received.",
+    "normalized_query": "Apply many range additions to a zero array and output all final values once.",
+    "relevant_ids": [
+      "field_increments",
+      "seat_reservations",
+      "poster_layers",
+      "shuttle_capacity",
+      "adds_then_sums",
+      "lamp_toggles"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Offline range additions. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_campaign_support",
+    "query": "Each campaign raises support in a consecutive range of districts by some amount. After all campaigns finish, list the support of every district.",
+    "normalized_query": "Output final values after all interval increments are applied to an initially zero array.",
+    "relevant_ids": [
+      "field_increments",
+      "seat_reservations",
+      "poster_layers",
+      "shuttle_capacity",
+      "adds_then_sums",
+      "lamp_toggles"
+    ],
+    "category": "story_invariance",
+    "notes": "Offline range additions. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_live_scores",
+    "query": "Player scores change one at a time during a tournament. Between changes, a commentator asks for the combined score of players L to R.",
+    "normalized_query": "Interleaved single-position changes and range-sum queries on an array.",
+    "relevant_ids": [
+      "sensor_adjustments",
+      "scoreboard_bonuses",
+      "kattis_fenwick",
+      "range_add_point_read",
+      "grid_sensor_totals",
+      "seat_occupancy",
+      "live_range_total"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Point update with range sum. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_bin_counts",
+    "query": "Items are added to or taken from individual warehouse bins. Between changes, managers ask how many items currently sit in bins 1 through k.",
+    "normalized_query": "Interleaved point additions and prefix-sum queries on current values.",
+    "relevant_ids": [
+      "sensor_adjustments",
+      "scoreboard_bonuses",
+      "kattis_fenwick",
+      "range_add_point_read",
+      "grid_sensor_totals",
+      "seat_occupancy",
+      "live_range_total"
+    ],
+    "category": "story_invariance",
+    "notes": "Point update with prefix sum. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_mountain_peaks",
+    "query": "A survey lists mountain heights along a ridge and is never revised. Many hikers ask for the highest mountain between positions L and R.",
+    "normalized_query": "Many range-maximum queries on an unchanging array.",
+    "relevant_ids": [
+      "lowest_reading_queries",
+      "tallest_wave_lookup",
+      "range_gcd_queries",
+      "lowest_position_queries",
+      "steady_window_check",
+      "range_and_queries"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Static idempotent range query. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_flag_union",
+    "query": "Archived records each carry a bit mask of permissions. Many questions ask which permission bits appear in at least one record of a range.",
+    "normalized_query": "Many range bitwise-OR queries on an unchanging integer array.",
+    "relevant_ids": [
+      "lowest_reading_queries",
+      "tallest_wave_lookup",
+      "range_gcd_queries",
+      "lowest_position_queries",
+      "steady_window_check",
+      "range_and_queries"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "OR is idempotent; same sparse-table idea. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_drone_energy",
+    "query": "Drones fly between hubs along one-way corridors, each using a nonnegative amount of energy. Find the least energy needed to reach every hub from the base.",
+    "normalized_query": "Single-source minimum path weights from one vertex in a directed graph with nonnegative weights.",
+    "relevant_ids": [
+      "toll_routes",
+      "delivery_distances",
+      "kattis_shortestpath1",
+      "kattis_getshorty",
+      "nearest_hospital",
+      "cheapest_refuel_trip",
+      "least_effort_hike",
+      "count_fastest_routes",
+      "half_price_coupon"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Nonnegative single-source shortest paths. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_terrain_crossing",
+    "query": "Each cell of a terrain map has a nonnegative crossing time. Find the fastest way from the start cell to the goal cell moving to side neighbours.",
+    "normalized_query": "Minimum total cost path between two cells of a grid with nonnegative per-cell costs.",
+    "relevant_ids": [
+      "toll_routes",
+      "delivery_distances",
+      "kattis_shortestpath1",
+      "kattis_getshorty",
+      "nearest_hospital",
+      "cheapest_refuel_trip",
+      "least_effort_hike",
+      "count_fastest_routes",
+      "half_price_coupon"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Grid Dijkstra variant. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_rebate_transfers",
+    "query": "Moving money between accounts costs a fee, and some moves pay a rebate instead. Decide whether some loop of moves earns money without limit.",
+    "normalized_query": "Detect a negative-weight cycle in a directed graph with signed edge weights.",
+    "relevant_ids": [
+      "rebate_routes",
+      "arbitrage_alarm",
+      "kattis_shortestpath3",
+      "schedule_constraints",
+      "exchange_loop",
+      "energy_portals",
+      "endless_score"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Negative cycle detection. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_ski_energy",
+    "query": "Lifts cost energy and downhill runs give energy back. From the base station, find the least energy needed to reach each station, flagging stations where it is unbounded.",
+    "normalized_query": "Single-source shortest paths with signed directed edge weights, reporting targets affected by negative cycles.",
+    "relevant_ids": [
+      "rebate_routes",
+      "arbitrage_alarm",
+      "kattis_shortestpath3",
+      "schedule_constraints",
+      "exchange_loop",
+      "energy_portals",
+      "endless_score"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Signed weights with unbounded targets. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_ferry_tolls",
+    "query": "Roads between towns each charge one toll, but some links are free ferries. Find the fewest tolls from town A to town B.",
+    "normalized_query": "Shortest path when every edge weight is zero or one.",
+    "relevant_ids": [
+      "free_and_paid_links",
+      "wall_breaker",
+      "reverse_to_reach",
+      "arrow_grid",
+      "line_changes",
+      "double_or_increment",
+      "free_tunnels"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "0/1 weights. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_locked_doors",
+    "query": "In a maze, walking through open corridors is free but passing a locked door uses up one key. Find the fewest keys needed to reach the exit.",
+    "normalized_query": "Minimum cost grid path where entering some cells costs one and others cost zero.",
+    "relevant_ids": [
+      "free_and_paid_links",
+      "wall_breaker",
+      "reverse_to_reach",
+      "arrow_grid",
+      "line_changes",
+      "double_or_increment",
+      "free_tunnels"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "0/1 weights on a grid. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_warehouse_robot",
+    "query": "A robot moves one cell at a time in a warehouse grid where shelves block cells. Find the fewest moves to reach the charging dock.",
+    "normalized_query": "Fewest unit moves between two cells of a grid with blocked cells.",
+    "relevant_ids": [
+      "maze_steps",
+      "kattis_grid",
+      "knight_hops",
+      "wildfire_spread"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Unit-cost grid BFS. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_water_jugs",
+    "query": "Two jugs of capacities A and B can be filled, emptied or poured into each other. Find the fewest operations to measure exactly C litres.",
+    "normalized_query": "Fewest moves between states of an implicit unweighted state graph.",
+    "relevant_ids": [
+      "word_transform",
+      "dial_lock"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Implicit-state BFS. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_exam_sessions",
+    "query": "Each exam goes into the morning or afternoon session, and pairs of exams sharing a student must be in different sessions. Decide whether this is possible.",
+    "normalized_query": "Decide whether a conflict graph can be two-colored.",
+    "relevant_ids": [
+      "two_team_split",
+      "two_tables"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Bipartite check. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_cable_networks",
+    "query": "Cables are added between computers one at a time. After each cable, report how many separate networks exist.",
+    "normalized_query": "Number of connected components after each edge insertion.",
+    "relevant_ids": [
+      "friend_components",
+      "road_redundancy",
+      "kattis_unionfind",
+      "largest_alliance",
+      "bridge_closures",
+      "equation_check",
+      "parity_claims",
+      "merge_accounts"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Incremental components. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_redundant_requests",
+    "query": "Friend requests are accepted in order. Count how many requests joined two people who were already linked through friends.",
+    "normalized_query": "Count edge insertions whose endpoints were already connected.",
+    "relevant_ids": [
+      "friend_components",
+      "road_redundancy",
+      "kattis_unionfind",
+      "largest_alliance",
+      "bridge_closures",
+      "equation_check",
+      "parity_claims",
+      "merge_accounts"
+    ],
+    "category": "story_invariance",
+    "notes": "Redundant edges with union-find. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_village_roads",
+    "query": "Roads can be built between pairs of villages at known costs. Connect all villages as cheaply as possible.",
+    "normalized_query": "Minimum total weight edge set connecting all vertices of a weighted undirected graph.",
+    "relevant_ids": [
+      "cable_network",
+      "bottleneck_cables",
+      "kattis_minspantree",
+      "kattis_lostmap",
+      "wells_and_pipes",
+      "manhattan_wiring",
+      "strongest_backbone",
+      "must_use_links",
+      "k_clusters"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Spanning tree. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_radio_links",
+    "query": "Outposts are linked by radio, and longer links are less reliable. Connect all outposts while keeping the longest link used as short as possible.",
+    "normalized_query": "Connect all vertices minimizing the maximum edge weight used.",
+    "relevant_ids": [
+      "cable_network",
+      "bottleneck_cables",
+      "kattis_minspantree",
+      "kattis_lostmap",
+      "wells_and_pipes",
+      "manhattan_wiring",
+      "strongest_backbone",
+      "must_use_links",
+      "k_clusters"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Bottleneck spanning tree variant. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_recipe_steps",
+    "query": "A recipe lists rules of the form 'step A must happen before step B'. Produce a valid order of steps or report that the rules are circular.",
+    "normalized_query": "Order vertices so every directed edge goes forward, or detect a cycle.",
+    "relevant_ids": [
+      "build_order",
+      "course_layers",
+      "smallest_order",
+      "alien_dictionary",
+      "longest_chain_dag",
+      "unique_order",
+      "deadlock_check"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Topological order. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_package_installs",
+    "query": "Software packages depend on other packages. Find an installation order, or report a circular dependency.",
+    "normalized_query": "Find an ordering respecting dependency edges, detecting cycles.",
+    "relevant_ids": [
+      "build_order",
+      "course_layers",
+      "smallest_order",
+      "alien_dictionary",
+      "longest_chain_dag",
+      "unique_order",
+      "deadlock_check"
+    ],
+    "category": "story_invariance",
+    "notes": "Topological order. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_forest_count",
+    "query": "On a map, tree cells that touch side by side form one forest. Count the forests.",
+    "normalized_query": "Count four-directionally connected components of marked cells.",
+    "relevant_ids": [
+      "island_count",
+      "paint_bucket",
+      "kattis_countingstars",
+      "largest_oil_field",
+      "surrounded_regions",
+      "distinct_islands",
+      "colour_patches",
+      "inland_lakes"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Component counting on a grid. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_bucket_tool",
+    "query": "Clicking a pixel recolours every pixel of the same colour connected to it through side neighbours. Simulate the click.",
+    "normalized_query": "Recolour the four-directionally connected equal-value region containing a start cell.",
+    "relevant_ids": [
+      "island_count",
+      "paint_bucket",
+      "kattis_countingstars",
+      "largest_oil_field",
+      "surrounded_regions",
+      "distinct_islands",
+      "colour_patches",
+      "inland_lakes"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Flood fill. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_improving_scores",
+    "query": "A student's exam scores are listed in order. Find the longest selection of exams, in order but not necessarily consecutive, whose scores strictly improve.",
+    "normalized_query": "Longest strictly increasing subsequence length.",
+    "relevant_ids": [
+      "rising_readings",
+      "envelope_chain",
+      "kattis_longincsubseq",
+      "fewest_removals_sorted",
+      "count_best_climbs",
+      "non_decreasing_chain",
+      "mountain_subsequence"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "LIS. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_shelf_removals",
+    "query": "Remove the fewest books from a shelf so that the remaining heights strictly increase from left to right.",
+    "normalized_query": "Minimum deletions leaving a strictly increasing sequence.",
+    "relevant_ids": [
+      "rising_readings",
+      "envelope_chain",
+      "kattis_longincsubseq",
+      "fewest_removals_sorted",
+      "count_best_climbs",
+      "non_decreasing_chain",
+      "mountain_subsequence"
+    ],
+    "category": "story_invariance",
+    "notes": "LIS complement. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_hiker_pack",
+    "query": "A hiker chooses gear items, each at most once, with given weights and usefulness, without exceeding a weight limit. Maximize usefulness.",
+    "normalized_query": "0/1 selection maximizing value under a capacity.",
+    "relevant_ids": [
+      "rucksack_value",
+      "exact_weight_check",
+      "kattis_knapsack",
+      "equal_halves",
+      "plus_minus_target",
+      "two_limit_pack"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "0/1 knapsack. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_exact_gift_budget",
+    "query": "Can a set of different gifts, each bought at most once, cost exactly the gift card amount?",
+    "normalized_query": "Decide whether a subset of positive prices sums exactly to a target.",
+    "relevant_ids": [
+      "rucksack_value",
+      "exact_weight_check",
+      "kattis_knapsack",
+      "equal_halves",
+      "plus_minus_target",
+      "two_limit_pack"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Subset sum. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_merged_slogan",
+    "query": "A designer wants the shortest slogan that still contains two given brand names as letter sequences in order, with other letters allowed in between.",
+    "normalized_query": "Shortest string containing two given strings as subsequences.",
+    "relevant_ids": [
+      "shared_melody",
+      "edit_sequence",
+      "mirror_subsequence",
+      "delete_to_match",
+      "shortest_merge_word"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Shortest common supersequence uses the same two-sequence table. Rewritten from a draft that paraphrased the test query common_genes. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_typo_distance",
+    "query": "Find the fewest single-letter insertions, deletions or replacements that turn one word into another.",
+    "normalized_query": "Minimum edit operations between two strings.",
+    "relevant_ids": [
+      "shared_melody",
+      "edit_sequence",
+      "mirror_subsequence",
+      "delete_to_match",
+      "shortest_merge_word"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Edit distance is the same two-sequence table. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_hall_rentals",
+    "query": "A concert hall receives rental requests with start, end and fee. Accept non-overlapping requests to maximize income.",
+    "normalized_query": "Maximum total weight of pairwise nonoverlapping weighted intervals.",
+    "relevant_ids": [
+      "paid_bookings",
+      "gig_schedule"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Weighted interval scheduling. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_conference_talks",
+    "query": "Attend as many talks as possible at a conference where no two attended talks overlap.",
+    "normalized_query": "Maximum number of pairwise nonoverlapping intervals.",
+    "relevant_ids": [
+      "meeting_schedule",
+      "fewest_arrows",
+      "remove_overlaps"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Earliest-end greedy. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_vacation_merge",
+    "query": "Employees submitted vacation periods that may overlap. Merge them into a clean sorted list of disjoint periods.",
+    "normalized_query": "Merge overlapping intervals into their union.",
+    "relevant_ids": [
+      "merge_coverage",
+      "insert_booking"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Interval merging. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_unique_playlist",
+    "query": "Find the longest stretch of consecutive songs in a playlist with no song repeated.",
+    "normalized_query": "Longest contiguous window with all distinct values.",
+    "relevant_ids": [
+      "fresh_letters",
+      "distinct_badges",
+      "few_kinds_streak",
+      "flip_k_zeros"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Counting window. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_cost_budget_run",
+    "query": "Daily costs are positive. Find the longest run of consecutive days whose total cost stays within a budget.",
+    "normalized_query": "Longest contiguous subarray of positive values with sum at most a budget.",
+    "relevant_ids": [
+      "bounded_positive_segment",
+      "shortest_sum_reach"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Sum window. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_gift_card_pair",
+    "query": "Item prices are listed in no particular order. Find two different items whose prices add up exactly to a gift card value.",
+    "normalized_query": "Two distinct indices in an unsorted array summing to a target.",
+    "relevant_ids": [
+      "matching_receipts",
+      "price_gap_pairs",
+      "pairs_with_sum_count",
+      "four_list_zero"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Complement lookup. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_net_zero_days",
+    "query": "Daily temperature changes are signed numbers. Count stretches of consecutive days with zero net change.",
+    "normalized_query": "Count contiguous subarrays with sum zero.",
+    "relevant_ids": [
+      "zero_sum_segments",
+      "sum_k_segments",
+      "divisible_segments",
+      "even_split_stretch"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Prefix sums with a hash map. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_taller_skyline",
+    "query": "For each building in a row, report how many buildings to the right you must pass to reach the next strictly taller one.",
+    "normalized_query": "Distance to the next strictly greater element to the right.",
+    "relevant_ids": [
+      "next_warmer",
+      "previous_shorter",
+      "price_span"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Monotonic stack. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_poster_bars",
+    "query": "Bars of different heights stand side by side. Find the largest rectangular poster that fits under the bars.",
+    "normalized_query": "Largest rectangle in a histogram.",
+    "relevant_ids": [
+      "skyline_rectangle",
+      "largest_clear_rectangle"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Histogram stack. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_manager_budgets",
+    "query": "In an organization tree, report each manager's total budget, including everyone below them.",
+    "normalized_query": "Subtree sums in a rooted tree.",
+    "relevant_ids": [
+      "subtree_totals",
+      "subtree_headcount",
+      "best_branch_total",
+      "leaf_counts"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Subtree aggregation. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_taxonomy_ancestor",
+    "query": "Species form a taxonomy tree. Many questions ask for the most specific group containing two given species.",
+    "normalized_query": "Lowest common ancestor queries.",
+    "relevant_ids": [
+      "family_meeting_point",
+      "kth_ancestor_lookup",
+      "tree_path_lengths",
+      "k_step_teleports",
+      "path_heaviest_edge"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "LCA. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_ev_charging",
+    "query": "An electric car drives along a highway with chargers at known positions and a fixed range per charge. Find the fewest charging stops.",
+    "normalized_query": "Minimum refuelling stops along a line with fixed range.",
+    "relevant_ids": [
+      "station_refills",
+      "fewest_jumps"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Greedy farthest reach. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_deadline_profit",
+    "query": "Unit-length jobs have deadlines and profits, and one job runs per time slot. Choose jobs to maximize profit.",
+    "normalized_query": "Schedule unit jobs by deadlines maximizing profit.",
+    "relevant_ids": [
+      "deadline_jobs",
+      "kattis_bank"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Deadline greedy. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_sorted_two_items",
+    "query": "Prices are sorted. Find the largest total of two different items that does not exceed a spending limit.",
+    "normalized_query": "Max pair sum at most a limit in a sorted array.",
+    "relevant_ids": [
+      "pair_budget",
+      "pairs_under_limit"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Sorted two pointers. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_guest_lists",
+    "query": "Two guest lists are each sorted by name. Combine them into one sorted list keeping duplicates.",
+    "normalized_query": "Merge two sorted sequences.",
+    "relevant_ids": [
+      "merge_streams"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Two-pointer merge. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_weekly_peaks",
+    "query": "For every 7-day window of temperatures, report the highest temperature.",
+    "normalized_query": "Maximum of every fixed-length window.",
+    "relevant_ids": [
+      "window_maximums",
+      "window_minimums"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Monotonic deque. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_best_season",
+    "query": "Monthly profits are signed. Find the best total over a run of consecutive months.",
+    "normalized_query": "Maximum sum contiguous subarray.",
+    "relevant_ids": [
+      "best_profit_stretch",
+      "circular_best_stretch",
+      "best_rectangle_sum",
+      "one_deletion_best",
+      "flip_one_segment",
+      "stock_single_trade",
+      "min_sum_stretch"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Kadane family. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_html_tags",
+    "query": "Decide whether a sequence of opening and closing tags of three kinds is properly nested.",
+    "normalized_query": "Check balanced nesting of three bracket types.",
+    "relevant_ids": [
+      "bracket_check",
+      "min_add_balance",
+      "longest_valid_brackets"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Bracket stack. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_formula_eval",
+    "query": "Evaluate a formula containing integers, the four operators and parentheses.",
+    "normalized_query": "Evaluate an arithmetic expression with precedence.",
+    "relevant_ids": [
+      "expression_value",
+      "postfix_value"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Expression stack. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_price_median",
+    "query": "Prices arrive one by one. After each arrival, report the median price so far.",
+    "normalized_query": "Median after every insertion into a stream.",
+    "relevant_ids": [
+      "running_median"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Two heaps. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_sorted_files",
+    "query": "Merge many already-sorted files of records into one sorted output.",
+    "normalized_query": "K-way merge of sorted sequences.",
+    "relevant_ids": [
+      "merge_k_sorted"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Heap merge. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_file_combining",
+    "query": "Files are combined two at a time, costing the sum of their sizes. Minimize the total combining cost.",
+    "normalized_query": "Repeatedly merge the two smallest values minimizing total cost.",
+    "relevant_ids": [
+      "rope_joining"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Huffman-style heap greedy. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_contact_search",
+    "query": "A phone stores contact names. As the user types, report how many contacts start with the letters typed so far.",
+    "normalized_query": "Count stored strings sharing a given prefix.",
+    "relevant_ids": [
+      "prefix_counts",
+      "phone_list_consistency",
+      "shortest_unique_prefix",
+      "replace_with_roots"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Prefix tree. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_id_xor",
+    "query": "Among a list of numeric IDs, find two whose bitwise XOR is largest.",
+    "normalized_query": "Maximum XOR of two array elements.",
+    "relevant_ids": [
+      "max_xor_pair",
+      "max_xor_subarray",
+      "xor_below_limit"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Binary trie. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_event_times",
+    "query": "Event timestamps are sorted. Many queries ask for the first event at or after a given time.",
+    "normalized_query": "Lower-bound queries on a sorted array.",
+    "relevant_ids": [
+      "first_at_least",
+      "count_in_value_range"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Binary search. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_rotated_ids",
+    "query": "A sorted list of IDs was rotated at an unknown position. Find where a given ID sits.",
+    "normalized_query": "Search a rotated sorted array.",
+    "relevant_ids": [
+      "rotated_lookup"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Rotated binary search. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_rook_queens",
+    "query": "Count the ways to place N queens on an N by N board with no two attacking each other.",
+    "normalized_query": "Count non-attacking queen placements by search.",
+    "relevant_ids": [
+      "queen_placements",
+      "sudoku_fill",
+      "graph_colouring_small"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Constraint search. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_coin_subsets",
+    "query": "List every combination of distinct coins from a small purse that adds up to a price.",
+    "normalized_query": "Enumerate subsets with a given sum.",
+    "relevant_ids": [
+      "subsets_to_target"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Enumeration. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_mutual_cities",
+    "query": "Group cities so that within a group every city can reach every other along one-way roads.",
+    "normalized_query": "Strongly connected components of a directed graph.",
+    "relevant_ids": [
+      "mutual_reach_groups",
+      "one_way_check",
+      "cycle_membership"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "SCC. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_pizza_wishes",
+    "query": "Each friend wants topping X on or topping Y off, and at least one wish per friend must hold. Decide whether some topping choice satisfies everyone.",
+    "normalized_query": "Two-literal clause satisfiability.",
+    "relevant_ids": [
+      "two_choice_clauses"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "2-SAT via SCC. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_fragile_roads",
+    "query": "Find every road whose closure would split the road network into disconnected parts.",
+    "normalized_query": "List the edges whose removal disconnects an undirected graph.",
+    "relevant_ids": [
+      "critical_links",
+      "two_edge_groups",
+      "orient_streets",
+      "bridge_on_path"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Bridges. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_key_hubs",
+    "query": "Find every airport hub whose closure would disconnect some remaining airports.",
+    "normalized_query": "Find all articulation points.",
+    "relevant_ids": [
+      "critical_routers",
+      "safe_removal_count",
+      "biconnected_blocks"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Articulation points. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_station_table",
+    "query": "Print the shortest travel time between every pair of stations in a small rail network.",
+    "normalized_query": "All-pairs shortest paths.",
+    "relevant_ids": [
+      "all_city_distances",
+      "best_meeting_town",
+      "added_roads_effect"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Floyd-Warshall. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_reporting_lines",
+    "query": "For every pair of employees, decide whether the first can pass a message up to the second through a chain of one-way reports.",
+    "normalized_query": "Transitive closure of a directed graph.",
+    "relevant_ids": [
+      "reachability_closure",
+      "ranking_from_matches"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Closure. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_repair_zones",
+    "query": "Repair crews each close a stretch of highway. Find the total length of highway closed by at least one crew.",
+    "normalized_query": "Total length of the union of intervals.",
+    "relevant_ids": [
+      "union_length_static",
+      "merge_coverage"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Union length. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_train_tickets",
+    "query": "Use every train ticket exactly once, starting from home, to plan one trip.",
+    "normalized_query": "Euler trail through a directed multigraph.",
+    "relevant_ids": [
+      "ticket_itinerary",
+      "domino_chain",
+      "reconstruct_from_pairs",
+      "mail_route_check"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Euler trail. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "tr_postman_loop",
+    "query": "Can a postman walk every street exactly once and finish where he started?",
+    "normalized_query": "Decide whether an undirected graph has an Euler circuit.",
+    "relevant_ids": [
+      "street_sweeper",
+      "word_ring"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Euler circuit. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "train"
+  },
+  {
+    "id": "dev_projectors",
+    "query": "Lectures have start and end times. Find the fewest projectors needed so every lecture has one.",
+    "normalized_query": "Maximum number of intervals overlapping at one point.",
+    "relevant_ids": [
+      "rooms_needed",
+      "peak_load_time"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Point-overlap maximum. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_two_fruits",
+    "query": "Trees in a row each bear one fruit kind. With two baskets, each holding one kind, find the longest run of consecutive trees you can pick.",
+    "normalized_query": "Longest contiguous window with at most two distinct values.",
+    "relevant_ids": [
+      "fresh_letters",
+      "distinct_badges",
+      "few_kinds_streak",
+      "flip_k_zeros"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Counting window. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_equal_unequal",
+    "query": "Constraints say some pairs of variables are equal and others differ. Decide whether all constraints can hold.",
+    "normalized_query": "Satisfiability of equality and inequality constraints.",
+    "relevant_ids": [
+      "friend_components",
+      "road_redundancy",
+      "kattis_unionfind",
+      "largest_alliance",
+      "bridge_closures",
+      "equation_check",
+      "parity_claims",
+      "merge_accounts"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Union-find. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_fastest_count",
+    "query": "Count how many different fastest routes lead from the depot to the market in a road network with positive travel times.",
+    "normalized_query": "Number of minimum-weight paths between two vertices.",
+    "relevant_ids": [
+      "toll_routes",
+      "delivery_distances",
+      "kattis_shortestpath1",
+      "kattis_getshorty",
+      "nearest_hospital",
+      "cheapest_refuel_trip",
+      "least_effort_hike",
+      "count_fastest_routes",
+      "half_price_coupon"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Dijkstra with counting. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_range_means",
+    "query": "An archive of daily rainfall never changes. Many questions ask for the average rainfall over a range of days.",
+    "normalized_query": "Many range-average queries on an unchanging array.",
+    "relevant_ids": [
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
+    ],
+    "category": "story_invariance",
+    "notes": "Static cumulative sums. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_landmark_tour",
+    "query": "A tourist must visit 12 landmarks exactly once each and return to the hotel, with known travel times between every pair. Find the shortest tour.",
+    "normalized_query": "Minimum Hamiltonian cycle for a small complete graph.",
+    "relevant_ids": [
+      "courier_tour"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Subset-state DP. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_slime_merge",
+    "query": "Slimes stand in a row and only neighbours can merge, costing their combined size. Find the cheapest way to merge them all.",
+    "normalized_query": "Minimum cost to merge adjacent elements into one.",
+    "relevant_ids": [
+      "pile_merging"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Interval DP. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_gossip_seeds",
+    "query": "Messages spread along one-way follow links. Find the fewest accounts to message so that everyone eventually hears.",
+    "normalized_query": "Number of source components in the condensation of a directed graph.",
+    "relevant_ids": [
+      "rumour_seeds",
+      "make_strongly_connected",
+      "capital_choice",
+      "coin_collector_dag"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Condensation. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_kth_score",
+    "query": "Scores arrive one at a time. After each, report the K-th highest so far.",
+    "normalized_query": "K-th largest element after each insertion.",
+    "relevant_ids": [
+      "kth_largest_stream",
+      "k_closest_points"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Size-K heap. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_low_toll_pairs",
+    "query": "For every pair of cities, find the route whose most expensive toll booth is as cheap as possible.",
+    "normalized_query": "All-pairs minimax path values.",
+    "relevant_ids": [
+      "minimax_paths"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Minimax all-pairs. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "dev_spanning_count",
+    "query": "Count how many different spanning trees a given undirected graph has.",
+    "normalized_query": "Count the spanning trees of a graph.",
+    "relevant_ids": [],
+    "category": "no_strong_match",
+    "notes": "Needs the matrix-tree theorem; no catalog record counts spanning trees. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "dev"
+  },
+  {
+    "id": "test_shipping_days",
+    "query": "Parcels must be shipped in their given order within D days, each day taking a consecutive group of parcels. Find the smallest daily weight limit that ships all parcels in time.",
+    "normalized_query": "Minimize the largest consecutive group sum when an ordered list is split into at most D groups.",
+    "relevant_ids": [
+      "capacity_manifest",
+      "split_workload",
+      "board_painters"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Min-max partition. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_lamp_posts",
+    "query": "Street lamps can only go at certain marked spots along a road. Place K lamps so that the nearest two are as far apart as possible.",
+    "normalized_query": "Maximize the minimum gap among K selected positions on a line.",
+    "relevant_ids": [
+      "spread_out_towers",
+      "hen_coops"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Max-min spacing. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_elevation_blocks",
+    "query": "An elevation grid was measured once. Answer many questions about the total elevation inside rectangular regions.",
+    "normalized_query": "Many rectangle sums over a fixed 2D array.",
+    "relevant_ids": [
+      "ledger_ranges",
+      "rectangle_totals",
+      "xor_span_queries",
+      "vowel_window_counts",
+      "average_rating_ranges",
+      "box_totals_3d"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "2D cumulative sums. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_hotel_nights",
+    "query": "Reservations each cover a range of nights. After reading all reservations, report how many rooms are booked on each night.",
+    "normalized_query": "Final per-position counts after all interval increments.",
+    "relevant_ids": [
+      "field_increments",
+      "seat_reservations",
+      "poster_layers",
+      "shuttle_capacity",
+      "adds_then_sums",
+      "lamp_toggles"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Difference array. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_parking_counts",
+    "query": "Parking spaces become free or occupied one at a time, and between changes attendants ask how many spaces in a range are taken.",
+    "normalized_query": "Interleaved point changes and range counts on a binary array.",
+    "relevant_ids": [
+      "sensor_adjustments",
+      "scoreboard_bonuses",
+      "kattis_fenwick",
+      "range_add_point_read",
+      "grid_sensor_totals",
+      "seat_occupancy",
+      "live_range_total"
+    ],
+    "category": "hard_negative",
+    "notes": "Dynamic range sum. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_lowest_station",
+    "query": "A finished log of pressures never changes. Many questions ask at which position the lowest pressure occurs within a range.",
+    "normalized_query": "Many range-argmin queries on an unchanging array.",
+    "relevant_ids": [
+      "lowest_reading_queries",
+      "tallest_wave_lookup",
+      "range_gcd_queries",
+      "lowest_position_queries",
+      "steady_window_check",
+      "range_and_queries"
+    ],
+    "category": "hard_negative",
+    "notes": "Static idempotent queries. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_raise_and_min",
+    "query": "Whole ranges of shelves get extra stock added, and between additions managers ask for the smallest stock in a range.",
+    "normalized_query": "Interleaved range additions and range-minimum queries.",
+    "relevant_ids": [
+      "lazy_raise_minimum"
+    ],
+    "category": "hard_negative",
+    "notes": "Needs lazy range updates; point-update records excluded as simpler. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_closest_clinic",
+    "query": "Several towns have clinics. Roads have nonnegative travel times. For every town, report the travel time to the nearest clinic.",
+    "normalized_query": "Multi-source nonnegative shortest distances.",
+    "relevant_ids": [
+      "toll_routes",
+      "delivery_distances",
+      "kattis_shortestpath1",
+      "kattis_getshorty",
+      "nearest_hospital",
+      "cheapest_refuel_trip",
+      "least_effort_hike",
+      "count_fastest_routes",
+      "half_price_coupon"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Dijkstra. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_timing_rules",
+    "query": "Rules say 'task B starts at most c minutes after task A', with c possibly negative. Decide whether a consistent schedule exists.",
+    "normalized_query": "Feasibility of difference constraints.",
+    "relevant_ids": [
+      "rebate_routes",
+      "arbitrage_alarm",
+      "kattis_shortestpath3",
+      "schedule_constraints",
+      "exchange_loop",
+      "energy_portals",
+      "endless_score"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Negative cycle on a constraint graph. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_free_shortcuts",
+    "query": "Walking between neighbouring rooms costs one minute, but some rooms are linked by instant elevators. Find the fewest minutes between two rooms.",
+    "normalized_query": "Shortest path with zero and one edge weights.",
+    "relevant_ids": [
+      "free_and_paid_links",
+      "wall_breaker",
+      "reverse_to_reach",
+      "arrow_grid",
+      "line_changes",
+      "double_or_increment",
+      "free_tunnels"
+    ],
+    "category": "hard_negative",
+    "notes": "0/1 BFS. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_knight_tour_steps",
+    "query": "How many knight moves does it take to go from one square of a chessboard to another?",
+    "normalized_query": "Minimum knight moves between two squares.",
+    "relevant_ids": [
+      "maze_steps",
+      "kattis_grid",
+      "knight_hops",
+      "wildfire_spread"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "BFS. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_biggest_bloc",
+    "query": "Companies merge in a sequence of deals. After each deal, report the size of the largest merged company.",
+    "normalized_query": "Largest set size after each union.",
+    "relevant_ids": [
+      "friend_components",
+      "road_redundancy",
+      "kattis_unionfind",
+      "largest_alliance",
+      "bridge_closures",
+      "equation_check",
+      "parity_claims",
+      "merge_accounts"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Union-find with sizes. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_water_supply",
+    "query": "Each farm can dig its own well at a cost or be piped to another farm at a cost. Supply all farms with water as cheaply as possible.",
+    "normalized_query": "Spanning tree with optional per-vertex activation costs.",
+    "relevant_ids": [
+      "cable_network",
+      "bottleneck_cables",
+      "kattis_minspantree",
+      "kattis_lostmap",
+      "wells_and_pipes",
+      "manhattan_wiring",
+      "strongest_backbone",
+      "must_use_links",
+      "k_clusters"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Virtual-vertex MST. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_single_ranking",
+    "query": "Given which team beat which, decide whether exactly one full ranking fits all results.",
+    "normalized_query": "Decide whether a directed graph has a unique topological order.",
+    "relevant_ids": [
+      "build_order",
+      "course_layers",
+      "smallest_order",
+      "alien_dictionary",
+      "longest_chain_dag",
+      "unique_order",
+      "deadlock_check"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Unique topological order. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_sealed_ponds",
+    "query": "Water cells connected to the map edge drain away. Count the ponds fully enclosed by land.",
+    "normalized_query": "Count water components not touching the border.",
+    "relevant_ids": [
+      "island_count",
+      "paint_bucket",
+      "kattis_countingstars",
+      "largest_oil_field",
+      "surrounded_regions",
+      "distinct_islands",
+      "colour_patches",
+      "inland_lakes"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Flood fill. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_hill_profile",
+    "query": "Keep a subsequence of trail heights, in order, that strictly rises and then strictly falls, as long as possible.",
+    "normalized_query": "Longest bitonic subsequence.",
+    "relevant_ids": [
+      "rising_readings",
+      "envelope_chain",
+      "kattis_longincsubseq",
+      "fewest_removals_sorted",
+      "count_best_climbs",
+      "non_decreasing_chain",
+      "mountain_subsequence"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "LIS from both sides. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_fair_inheritance",
+    "query": "Divide a collection of items between two siblings so both get exactly the same total value.",
+    "normalized_query": "Partition into two equal-sum subsets.",
+    "relevant_ids": [
+      "rucksack_value",
+      "exact_weight_check",
+      "kattis_knapsack",
+      "equal_halves",
+      "plus_minus_target",
+      "two_limit_pack"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Subset sum. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_palindrome_keep",
+    "query": "Delete letters from a word to leave the longest palindrome possible, keeping the order.",
+    "normalized_query": "Longest palindromic subsequence.",
+    "relevant_ids": [
+      "shared_melody",
+      "edit_sequence",
+      "mirror_subsequence",
+      "delete_to_match",
+      "shortest_merge_word"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Two-sequence DP. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_balloon_pins",
+    "query": "Each banner hangs over a range of positions. Find the fewest pins so that every banner has a pin inside its range.",
+    "normalized_query": "Minimum points stabbing all intervals.",
+    "relevant_ids": [
+      "meeting_schedule",
+      "fewest_arrows",
+      "remove_overlaps"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Earliest-end greedy. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_pair_count_k",
+    "query": "Count pairs of different tickets in an unsorted pile whose numbers add up to K.",
+    "normalized_query": "Count index pairs with a given sum in an unsorted array.",
+    "relevant_ids": [
+      "matching_receipts",
+      "price_gap_pairs",
+      "pairs_with_sum_count",
+      "four_list_zero"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Complement counting. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_divisible_runs",
+    "query": "Count runs of consecutive sales whose total is a multiple of M.",
+    "normalized_query": "Count subarrays with sum divisible by M.",
+    "relevant_ids": [
+      "zero_sum_segments",
+      "sum_k_segments",
+      "divisible_segments",
+      "even_split_stretch"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Prefix remainders. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_dial_prefixes",
+    "query": "A phone book is consistent if no number is the beginning of another number. Check a phone book.",
+    "normalized_query": "Decide whether a string set is prefix-free.",
+    "relevant_ids": [
+      "prefix_counts",
+      "phone_list_consistency",
+      "shortest_unique_prefix",
+      "replace_with_roots"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Prefix tree. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_domino_line",
+    "query": "Lay all dominoes in one line so that touching halves show the same number.",
+    "normalized_query": "Euler path in an undirected multigraph.",
+    "relevant_ids": [
+      "ticket_itinerary",
+      "domino_chain",
+      "reconstruct_from_pairs",
+      "mail_route_check"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Euler trail. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_cut_cables",
+    "query": "Which single cables, if cut, would disconnect part of the network?",
+    "normalized_query": "Bridges of an undirected graph.",
+    "relevant_ids": [
+      "critical_links",
+      "two_edge_groups",
+      "orient_streets",
+      "bridge_on_path"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Bridges. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_ring_profit",
+    "query": "Stalls stand around a circular market with signed daily profits. Find the best total over consecutive stalls, possibly wrapping around.",
+    "normalized_query": "Maximum circular subarray sum.",
+    "relevant_ids": [
+      "best_profit_stretch",
+      "circular_best_stretch",
+      "best_rectangle_sum",
+      "one_deletion_best",
+      "flip_one_segment",
+      "stock_single_trade",
+      "min_sum_stretch"
+    ],
+    "category": "same_algorithm_different_story",
+    "notes": "Kadane variant. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_polynomial_product",
+    "query": "Multiply two polynomials with a hundred thousand coefficients each and print the product coefficients.",
+    "normalized_query": "Fast polynomial multiplication.",
+    "relevant_ids": [],
+    "category": "no_strong_match",
+    "notes": "Needs FFT/NTT; outside the catalog. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
+    "split": "test"
+  },
+  {
+    "id": "test_job_assignment",
+    "query": "Assign N workers to N jobs one-to-one, minimizing the total cost from a cost table.",
+    "normalized_query": "Minimum-cost perfect assignment.",
+    "relevant_ids": [],
+    "category": "no_strong_match",
+    "notes": "Needs the Hungarian method or min-cost flow; outside the catalog. Labelled 2026-12-06 by automated review against all 301 records.",
+    "story_pair": null,
+    "label_status": "automated_review_user_delegated",
     "split": "test"
   }
 ]

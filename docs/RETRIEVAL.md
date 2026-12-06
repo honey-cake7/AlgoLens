@@ -305,3 +305,45 @@ The unit-test query now ranks `ledger_ranges` first by a clear margin (0.426 vs 
 
 **How to read this.** On held-out data the default configuration is unchanged. Elsewhere, recall and precision rise slightly while MRR falls slightly. The test split confirms "no harm to the default", not a general improvement. "No close match" flagging is unchanged (1/7 raw, 2/7 normalized, 0/21 false flags). Full output: [retrieval_results_stage6b.json](retrieval_results_stage6b.json).
 
+
+## Stage 7: data for a fine-tuned retriever (decision 029)
+
+The catalog grew from 72 to 301 records (287 original, 14 Kattis), covering 38 techniques with at least 5 records each. The 13 new techniques are segment tree, Floyd–Warshall, strongly connected components, bridges and articulation points, trie, binary search, backtracking, priority queue, stack, sweep line, maximum subarray, monotonic deque and Euler paths. No records were added for the no-match test topics (string matching, primes, recurrences, games, max flow, hulls, polygon area, enclosing circles), so those queries still test the "no close match" notice. Every new record was checked against all existing queries, and the matching queries gained labels.
+
+There are now 150 queries: 70 `train` (fine-tuning only), 25 `dev` (model and epoch selection) and 55 `test` (held out). Each new query targets a family of records that share a main idea under the [label policy](LABEL_REVIEW.md). Labels were approved by automated review at the user's request and are **not human-reviewed**. A train query that paraphrased a test query was rewritten; the highest train-to-other-split TF-IDF similarity is now 0.36. `backend/app/data/test_split.lock.json` freezes the test queries and catalog content (line endings ignored), and training refuses to run if either changes.
+
+Larger relevant sets (up to 9 records) cap recall@5 lower than in Stage 6, so these numbers are not comparable with earlier stages.
+
+### Baseline before training (catalog `157d6fd713b8f75e`, queries `e71f8af464bb0958`, TF-IDF)
+
+| Split | Queries | Text only R@5 / MRR | + cues R@5 / MRR |
+|---|---|---|---|
+| dev raw | 25 (23 with matches) | 0.247 / 0.491 | 0.373 / 0.625 |
+| test raw | 55 (46 with matches) | 0.243 / 0.446 | **0.325 / 0.602** |
+| test normalized | 55 | 0.469 / 0.909 | 0.485 / 0.885 |
+
+Full rows are in [retrieval_results_stage7_baseline.json](retrieval_results_stage7_baseline.json). The "no close match" notice flags 1 of 9 raw held-out no-match queries with no false flags.
+
+**Success margin, stated before training:** on raw test queries, the fine-tuned model + cues must reach at least **R@5 0.375 and MRR 0.652** (TF-IDF + cues plus 0.05 each). Otherwise the model is reported and not offered. TF-IDF + cues stays the default either way.
+
+Known baseline weakness: `paint_ranges_sum` (range assignment with range sums) repeats the phrase "range-sum queries on an array" and outranks the static-array record `ledger_ranges` for a static range-sum question. Cues lift `ledger_ranges` from 7th to 2nd but cannot overturn that text overlap. Records were not reworded and the cue weight was not retuned to hide it.
+
+## Training on a GPU PC
+
+Training runs on a separate PC with an NVIDIA GPU. Nothing trains during tests, builds or CI.
+
+1. On the training PC, install Git, Python 3.11–3.13 and a current NVIDIA driver. To publish the result, also install the GitHub CLI and sign in (`gh auth login`).
+2. Get the code and run the training script from the repository folder:
+
+   ```powershell
+   git clone https://github.com/honey-cake7/AlgoLens.git
+   cd AlgoLens
+   powershell -ExecutionPolicy Bypass -File scripts\train_gpu.ps1
+   ```
+
+   On an existing clone, run `git pull` instead of `git clone`. For an RTX 50-series card, add `-Cuda cu128`. If the GPU runs out of memory, add `-BatchSize 16`.
+3. The script creates `backend\.venv-train`, installs CUDA PyTorch and the `train` extra, checks the GPU, downloads the base MiniLM model (~90 MB, explicit), checks the test-split lock, runs the backend tests and trains. After each epoch it scores the **dev** split only and keeps the best epoch; epoch 0, the unchanged base model, is a candidate too. The test split is never scored there.
+4. It prints the path of `.cache/release/algolens-minilm-ft-<date>.zip`, its sha256 and a `gh release create` command. Running that command publishes the zip as a GitHub Release asset.
+5. Back on the main PC, pin the asset URL and sha256 in `TRAINED_MODEL_RELEASE` (`backend/app/retrieval/config.py`). Then run `python -m app.retrieval.setup_model --download-trained`, which checks the sha256 before unpacking. Then score the held-out split **once** with `python -m app.retrieval.evaluate`, using `EMBEDDING_MODEL=algolens/minilm-ft`.
+
+Training uses MultipleNegativesRankingLoss on 913 (anchor, positive, hard negative) triples: train queries (raw and normalized) to each relevant record, plus each record's story to its task text. The hard negative is the record TF-IDF ranks highest with a different main technique. Technique labels pick negatives only; they never enter the model's input. The model folder's `algolens_model.json` records the base revision, data hashes, seed, settings and dev metrics.

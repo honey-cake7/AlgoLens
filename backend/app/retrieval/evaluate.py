@@ -28,9 +28,10 @@ class EvaluationQuery(BaseModel):
     notes: str = Field(min_length=1)
     story_pair: str | None = None
     label_status: str = "provisional_author_judgment"
+    # train: Stage 7 fine-tuning only (decision 029), never used for selection.
     # dev: the original 14 queries, used to choose the cue weight.
     # test: written before cue rules existed; held out from all tuning.
-    split: Literal["dev", "test"] = "dev"
+    split: Literal["train", "dev", "test"] = "dev"
 
     @model_validator(mode="after")
     def unique_relevance(self):
@@ -102,7 +103,7 @@ def evaluate(method: str, settings: RetrievalSettings, representation="raw", pat
         "precision_at_5": mean("precision_at_5", rows), "recall_at_5": mean("recall_at_5", labeled),
         "mrr": mean("reciprocal_rank", labeled), "story_pair_top5_jaccard": pairs,
         "out_of_catalog": coverage_rates(rows), "queries": rows,
-        "policy": "P@5 uses denominator 5 even for short lists. No-relevance queries contribute P@5=0 and are excluded from recall/MRR. MRR uses every returned positive-score candidate, with missing relevant results scored zero. Labels are subjective and provisional pending user review."}
+        "policy": "P@5 uses denominator 5 even for short lists. No-relevance queries contribute P@5=0 and are excluded from recall/MRR. MRR uses every returned positive-score candidate, with missing relevant results scored zero. Labels are subjective and were approved by automated review at the user's request (decision 029), not by a human."}
 
 
 def main():
