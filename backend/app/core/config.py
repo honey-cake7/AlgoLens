@@ -51,6 +51,20 @@ def get_settings() -> Settings:
         raise AnalysisError("configuration_error") from None
 
 
+def get_frontend_dist() -> Path | None:
+    """Folder of the built frontend to serve with the API, or None (the default).
+
+    Set only for the hosted build (decision 030). A relative path is resolved
+    from the repository root; a missing folder means nothing is served.
+    """
+    value = (_environment().get("FRONTEND_DIST") or "").strip()
+    if not value:
+        return None
+    folder = Path(value)
+    folder = folder if folder.is_absolute() else REPOSITORY_ROOT / folder
+    return folder if (folder / "index.html").is_file() else None
+
+
 def get_cors_origins() -> list[str]:
     value = _environment().get("CORS_ORIGINS") or "http://localhost:5173,http://127.0.0.1:5173"
     return [origin.strip() for origin in value.split(",") if origin.strip()]

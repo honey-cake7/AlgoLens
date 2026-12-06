@@ -1,0 +1,62 @@
+# Deploy main to the free Hugging Face Space (decision 030). Manual only:
+# run it from the Actions tab. It needs the HF_TOKEN secret (a fine-grained
+# token with write access to that Space only) and the HF_SPACE variable,
+# e.g. your-hf-name/algolens. The Space then builds the Dockerfile itself.
+name: Deploy to Hugging Face Space
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-space
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check settings
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "Add the HF_TOKEN secret first (see docs/DEPLOYMENT.md)."; exit 1; fi
+          if ! printf '%s' "$HF_SPACE" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$'; then
+            echo "Set the HF_SPACE variable to <hf-username>/<space-name> (see docs/DEPLOYMENT.md)."; exit 1
+          fi
+
+      - name: Assemble the Space copy
+        run: |
+          # The Space gets the repository files with the Space card as README.md
+          # (Hugging Face reads its settings from that file's header).
+          mkdir ../space
+          git archive HEAD | tar -x -C ../space
+          cp deploy/huggingface/README.md ../space/README.md
+          # Hugging Face refuses plain-git binary files; this repository has none.
+          # (grep -I treats binary files as having no text; empty files are skipped.)
+          binary=$(cd ../space && find . -type f -size +0 -exec grep -IL . {} +)
+          if [ -n "$binary" ]; then
+            echo "Binary files found; they would need Git LFS/Xet on Hugging Face:"; echo "$binary"; exit 1
+          fi
+
+      - name: Push to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          cd ../space
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7} from GitHub"
+          # The Space holds deploy snapshots only, so its history is replaced.
+          git push -q --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" main
+          echo "Pushed ${GITHUB_SHA::7}. The Space is building: https://huggingface.co/spaces/${HF_SPACE}"
