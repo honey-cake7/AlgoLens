@@ -339,6 +339,11 @@ test('synthetic AI disagreement is shown without replacing either source', async
 
 const retrievalQuery = 'Find inclusive interval sums for many queries on a fixed signed array.'
 
+// Fixture: a server that reports whether the fine-tuned model is installed.
+async function healthWithModel(page: import('@playwright/test').Page, available: boolean) {
+  await page.route('**/api/v1/health', route => route.fulfill({ json: { status: 'ok', service: 'algolens-api', finetuned_available: available } }))
+}
+
 test('standalone practice search uses only local retrieval and preserves paste guidance', async ({ page }, testInfo) => {
   let analyses = 0
   await page.route('**/api/v1/analyze', route => { analyses += 1; return route.abort() })
@@ -395,6 +400,7 @@ test('visible semantic fallback never mislabels lexical matches', async ({ page 
 })
 
 test('matching switch reruns only the practice search with the fine-tuned model', async ({ page }) => {
+  await healthWithModel(page, true)
   const methods: (string | undefined)[] = []
   let analyses = 0
   await page.route('**/api/v1/analyze', route => { analyses += 1; return route.abort() })
@@ -426,6 +432,7 @@ test('matching switch reruns only the practice search with the fine-tuned model'
 })
 
 test('choosing the fine-tuned model without it installed says so visibly', async ({ page }) => {
+  await healthWithModel(page, true)
   await page.route('**/api/v1/similar', async route => {
     const data = await (await route.fetch({ postData: JSON.stringify({ ...route.request().postDataJSON(), method: 'tfidf' }) })).json()
     // Fixture: the server fell back to word match.
@@ -439,6 +446,49 @@ test('choosing the fine-tuned model without it installed says so visibly', async
   await expect(section.getByRole('note')).toContainText('The model you chose is not available on the server.')
   await expect(section).toContainText('TF-IDF word match')
   await expect(section).not.toContainText('Fine-tuned model +')
+})
+
+test('a server without the fine-tuned model disables that choice and keeps word match', async ({ page }) => {
+  await healthWithModel(page, false)
+  await page.goto('/')
+  const matching = page.getByRole('group', { name: 'Similar-problem matching' })
+  await expect(matching.getByRole('radio', { name: 'Fine-tuned model' })).toBeDisabled()
+  await expect(matching.getByRole('radio', { name: 'Word match' })).toBeChecked()
+  await expect(matching).toContainText('not installed on this server')
+  await matching.getByText('Fine-tuned model', { exact: true }).click({ force: true })
+  await expect(matching.getByRole('radio', { name: 'Word match' })).toBeChecked()
+})
+
+test('a sleeping server shows a waking notice, then connects', async ({ page }) => {
+  let release: () => void = () => {}
+  const woken = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/v1/health', async route => {
+    await woken  // Fixture: the free host is still waking up.
+    await route.fulfill({ json: { status: 'ok', service: 'algolens-api', finetuned_available: false } })
+  })
+  await page.goto('/')
+  await expect(page.getByText('Waking the server…', { exact: true })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Waking the server. Free hosting sleeps when idle', { exact: false })).toBeVisible()
+  await page.getByLabel('Problem statement', { exact: true }).fill(retrievalQuery)  // the page stays usable
+  release()
+  await expect(page.getByText('Backend connected', { exact: true })).toBeVisible()
+  await expect(page.getByText('Waking the server. Free hosting sleeps when idle', { exact: false })).toHaveCount(0)
+})
+
+test('the built page carries its security policy and breaks none of it', async ({ page }) => {
+  const violations: string[] = []
+  page.on('console', message => { if (/Content Security Policy/i.test(message.text())) violations.push(message.text()) })
+  await page.addInitScript(() => localStorage.setItem('algolens-theme', 'dark'))
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/)  // theme-init.js ran under the policy
+  const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')
+  expect(policy).toContain("script-src 'self';")
+  expect(policy).toContain("connect-src 'self';")  // the tests build with no separate API address
+  expect(policy).not.toContain('unsafe-eval')
+  await page.getByLabel('Problem statement', { exact: true }).fill(retrievalQuery)
+  await page.getByRole('button', { name: 'Find similar problems', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Similar practice problems', exact: true })).toBeVisible()
+  expect(violations).toEqual([])
 })
 
 test('local search has an explicit empty state', async ({ page }) => {

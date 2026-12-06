@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react'
 import { MAX_STATEMENT_LENGTH, MIN_STATEMENT_LENGTH } from '../types/api'
 import type { MatchingChoice } from '../types/retrieval'
+import type { BackendStatus } from './HealthIndicator'
 import { isLinkOnly, LINK_ONLY_MESSAGE } from '../utils/linkOnly'
 import PasteChecklist from './PasteChecklist'
 
@@ -12,13 +13,16 @@ interface ProblemInputProps {
   matching: MatchingChoice
   rematching: boolean
   onMatching: (choice: MatchingChoice) => void
+  backend: BackendStatus
+  /** false when the server reports no fine-tuned model (e.g. the free hosted API). */
+  finetunedAvailable: boolean | null
   onChange: (statement: string) => void
   onAnalyze: () => void
   onAssess: () => void
   onSimilar: () => void
 }
 
-export default function ProblemInput({ statement, loading, assessing, searching, matching, rematching, onMatching, onChange, onAnalyze, onAssess, onSimilar }: ProblemInputProps) {
+export default function ProblemInput({ statement, loading, assessing, searching, matching, rematching, onMatching, backend, finetunedAvailable, onChange, onAnalyze, onAssess, onSimilar }: ProblemInputProps) {
   // Count Unicode code points, as Python does, rather than UTF-16 code units.
   const count = Array.from(statement.trim()).length
   const linkOnly = isLinkOnly(statement)
@@ -54,13 +58,19 @@ export default function ProblemInput({ statement, loading, assessing, searching,
           <button type="button" disabled={!valid || loading} onClick={onSimilar} className="btn btn-line py-2.5">{searching ? 'Searching…' : 'Find similar problems'}</button>
         </div>
         <p className="mt-2 text-center font-mono text-[0.68rem] text-ink-3">These two run offline and use no AI.</p>
+        {backend === 'waking' && <p role="status" className="mt-3 rounded-xl border border-rule bg-paper p-3 text-sm leading-6 text-ink-2">Waking the server. Free hosting sleeps when idle; this can take up to a minute. You can paste your problem meanwhile.</p>}
+        {backend === 'offline' && <p role="status" className="mt-3 rounded-xl border border-warn/50 bg-warn-soft p-3 text-sm leading-6 text-ink">The server is not answering. Try <strong>Recheck</strong> at the bottom of the page in a moment.</p>}
         <fieldset className="mt-4 min-w-0" disabled={loading} aria-busy={rematching}>
           <legend className="text-sm font-semibold">Similar-problem matching</legend>
           <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl border border-rule p-1">
-            {([['tfidf', 'Word match'], ['finetuned', 'Fine-tuned model']] as const).map(([value, label]) => <label key={value} className={`relative cursor-pointer rounded-lg px-3 py-2 text-center text-sm font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${matching === value ? 'bg-ink text-paper' : 'text-ink-2 hover:text-ink'}`}>
-              <input type="radio" name="matching" value={value} checked={matching === value} onChange={() => onMatching(value)} className="sr-only" />{label}
-            </label>)}
+            {([['tfidf', 'Word match'], ['finetuned', 'Fine-tuned model']] as const).map(([value, label]) => {
+              const unavailable = value === 'finetuned' && finetunedAvailable === false
+              return <label key={value} className={`relative rounded-lg px-3 py-2 text-center text-sm font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${unavailable ? 'cursor-not-allowed text-ink-3 line-through decoration-ink-3/60' : 'cursor-pointer'} ${matching === value ? 'bg-ink text-paper' : unavailable ? '' : 'text-ink-2 hover:text-ink'}`}>
+                <input type="radio" name="matching" value={value} checked={matching === value} disabled={unavailable} onChange={() => onMatching(value)} className="sr-only" />{label}
+              </label>
+            })}
           </div>
+          {finetunedAvailable === false && <p className="mt-1.5 text-xs leading-5 text-ink-3">Fine-tuned model: not installed on this server. It works when you run AlgoLens on your own computer.</p>}
           <p className="mt-1.5 text-xs leading-5 text-ink-3">{matching === 'tfidf' ? 'Ranks by shared words plus task cues. Works everywhere.' : 'Ranks by meaning with the locally trained model plus task cues. Needs the model installed on the server; otherwise word match is used and a note says so.'}{rematching ? ' Updating results…' : ''}</p>
         </fieldset>
       </form>

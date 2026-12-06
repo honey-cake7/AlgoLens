@@ -19,7 +19,9 @@ export async function getHealth(signal: AbortSignal): Promise<HealthResponse> {
       !('service' in data) || data.service !== 'algolens-api') {
     throw new Error('Unexpected health response')
   }
-  return { status: data.status, service: data.service }
+  const finetuned = 'finetuned_available' in data ? data.finetuned_available : undefined
+  if (finetuned !== undefined && typeof finetuned !== 'boolean') throw new Error('Unexpected health response')
+  return { status: data.status, service: data.service, finetuned_available: finetuned }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

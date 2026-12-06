@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import AnalysisResult from './components/AnalysisResult'
 import AlgorithmicResult from './components/AlgorithmicResult'
-import HealthIndicator from './components/HealthIndicator'
+import HealthIndicator, { useBackendHealth } from './components/HealthIndicator'
 import GrowthScrubber from './components/GrowthScrubber'
 import HowItWorks from './components/HowItWorks'
 import LensSpecimen from './components/LensSpecimen'
@@ -32,6 +32,7 @@ export default function App() {
   const [matching, setMatching] = useState<MatchingChoice>('tfidf')
   const [rematching, setRematching] = useState(false)
   const similarRequest = useRef<AbortController | null>(null)
+  const health = useBackendHealth()
   const [operation, setOperation] = useState<Operation | null>(null)
   const loading = operation !== null
   const [error, setError] = useState<string | null>(null)
@@ -67,6 +68,10 @@ export default function App() {
       }
     }
   }
+
+  useEffect(() => {
+    if (health.finetunedAvailable === false && matching === 'finetuned') setMatching('tfidf')
+  }, [health.finetunedAvailable, matching])
 
   function chooseMatching(choice: MatchingChoice) {
     if (choice === matching) return
@@ -170,7 +175,7 @@ export default function App() {
         </section>
 
         <div id="workspace" className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <ProblemInput statement={statement} loading={loading} assessing={operation === 'assessment'} searching={operation === 'similar'} matching={matching} rematching={rematching} onMatching={chooseMatching} onChange={changeStatement} onAnalyze={() => handleAnalyze()} onAssess={() => handleAnalyze('assessment')} onSimilar={() => handleAnalyze('similar')} />
+          <ProblemInput statement={statement} loading={loading} assessing={operation === 'assessment'} searching={operation === 'similar'} matching={matching} rematching={rematching} onMatching={chooseMatching} backend={health.status} finetunedAvailable={health.finetunedAvailable} onChange={changeStatement} onAnalyze={() => handleAnalyze()} onAssess={() => handleAnalyze('assessment')} onSimilar={() => handleAnalyze('similar')} />
           <section ref={results} aria-labelledby="result-title" className="panel min-w-0 scroll-mt-20">
             <div className="mb-5 flex items-center gap-3"><span className="step">02</span><h2 id="result-title" className="font-display text-xl font-semibold">Explore the analysis</h2></div>
             <ResultNav items={navItems} />
@@ -200,7 +205,7 @@ export default function App() {
             <p className="font-display text-lg font-semibold">AlgoLens</p>
             <p className="mt-1 text-xs text-ink-3">Built for learning, one observation at a time.</p>
           </div>
-          <HealthIndicator />
+          <HealthIndicator health={health} />
         </footer>
       </main>
     </div>

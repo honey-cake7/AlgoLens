@@ -1,10 +1,11 @@
 """Provider-independent retrieval, with explicit and honestly labeled fallback."""
 
+from importlib.util import find_spec
 from pathlib import Path
 
 from app.retrieval.cache import get_index, search_index
 from app.retrieval.catalog import CATALOG_PATH, load_catalog
-from app.retrieval.config import CUE_WEIGHT, DEFAULT_FINETUNED_DIR, FINETUNED_MODEL_ID, RetrievalSettings, get_retrieval_settings
+from app.retrieval.config import CUE_WEIGHT, DEFAULT_FINETUNED_DIR, FINETUNED_MODEL_ID, RetrievalSettings, RetrievalUnavailable, get_retrieval_settings
 from app.retrieval.retrievers import CueReranker
 from app.schemas.retrieval import SimilarMatch, SimilarResponse
 
@@ -89,6 +90,16 @@ class SimilarProblemService:
         # Cue vectors are cheap regex features over a small catalog, so the
         # wrapper is rebuilt per search instead of adding another cache.
         return CueReranker(index, CUE_WEIGHT) if settings.rerank == "cues" else index
+
+
+def finetuned_available() -> bool:
+    """Cheap check for the health endpoint: model files present and the
+    optional library installed. Loads nothing and never imports PyTorch."""
+    try:
+        folder = SimilarProblemService._choose(get_retrieval_settings(), "finetuned").model_dir
+    except RetrievalUnavailable:
+        return False
+    return (folder / "algolens_model.json").is_file() and find_spec("sentence_transformers") is not None
 
 
 def get_similar_service() -> SimilarProblemService:
