@@ -48,11 +48,15 @@ export default defineConfig({
       },
     },
     {
-      command: `npm run dev -- --port ${frontendPort}`,
+      // Test the production bundle, built once before any test starts. The Vite
+      // dev server compiles files on first request, which on slow CI machines
+      // sometimes left a blank page past the 30 s test timeout.
+      command: `npm run build && npm run preview -- --port ${frontendPort} --strictPort`,
       url: frontendUrl,
       reuseExistingServer: false,
+      timeout: 120_000,
       // Same path real users take: the page calls /api on its own origin and
-      // the Vite proxy forwards to the test backend.
+      // Vite's preview proxy forwards to the test backend.
       env: { ALGOLENS_API_TARGET: backendUrl, VITE_API_BASE_URL: '' },
     },
   ],

@@ -209,10 +209,10 @@ Stop your running servers first (the tests start their own on ports 5173 and 800
 
 ```powershell
 cd C:\path\to\AlgoLens
-backend/.venv/Scripts/python.exe -m pytest backend/tests -q     # 353 backend tests
+backend/.venv/Scripts/python.exe -m pytest backend/tests -q     # 384 backend tests
 cd frontend
 npm.cmd run build                                               # type check + build
-npm.cmd test                                                    # 74 browser tests (desktop + phone)
+npm.cmd test                                                    # builds, then 78 browser tests (desktop + phone)
 ```
 
 To keep your servers running, give the tests other ports: set `ALGOLENS_TEST_FRONTEND_PORT=5174` and `ALGOLENS_TEST_BACKEND_PORT=8001` before `npm.cmd test`.
@@ -263,7 +263,7 @@ AlgoLens/
 │   │   ├── services/       # combines the parts into one reply
 │   │   ├── core/           # settings, safe errors, security
 │   │   └── main.py         # app entry point
-│   └── tests/              # 353 backend tests
+│   └── tests/              # 384 backend tests
 ├── frontend/
 │   ├── src/
 │   │   ├── components/     # page sections, results, hints
@@ -271,7 +271,7 @@ AlgoLens/
 │   │   ├── services/       # API calls and response checks
 │   │   ├── types/          # API types
 │   │   └── App.tsx         # main page
-│   └── tests/              # 74 browser tests
+│   └── tests/              # 78 browser tests
 ├── docs/                   # design, decisions, results, security
 ├── .env.example            # settings template (no secrets)
 └── AGENTS.md               # rules for contributors and AI assistants
