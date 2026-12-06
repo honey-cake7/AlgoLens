@@ -4,7 +4,7 @@ from pathlib import Path
 
 from app.retrieval.cache import get_index, search_index
 from app.retrieval.catalog import CATALOG_PATH, load_catalog
-from app.retrieval.config import CUE_WEIGHT, RetrievalSettings, get_retrieval_settings
+from app.retrieval.config import CUE_WEIGHT, DEFAULT_FINETUNED_DIR, FINETUNED_MODEL_ID, RetrievalSettings, get_retrieval_settings
 from app.retrieval.retrievers import CueReranker
 from app.schemas.retrieval import SimilarMatch, SimilarResponse
 
@@ -18,8 +18,8 @@ class SimilarProblemService:
         self.settings = settings
         self.catalog_path = catalog_path
 
-    def search(self, statement: str, k: int | None = None, query_source="raw_statement") -> SimilarResponse:
-        settings = self.settings or get_retrieval_settings()
+    def search(self, statement: str, k: int | None = None, query_source="raw_statement", method: str | None = None) -> SimilarResponse:
+        settings = self._choose(self.settings or get_retrieval_settings(), method)
         k = settings.top_k if k is None else k
         if isinstance(k, bool) or not isinstance(k, int) or not 1 <= k <= 20:
             raise ValueError("K must be between 1 and 20")
@@ -34,14 +34,17 @@ class SimilarProblemService:
         if not query or not records:
             warnings.append("The query or practice catalog is empty; no matches are available.")
             return SimilarResponse(query=query, query_source=query_source, requested_method=method, retrieval_method=method, catalog_revision=revision, reranking=reranking, warnings=warnings)
+        finetuned = settings.model == FINETUNED_MODEL_ID
         if method == "semantic":
-            warnings.append("MiniLM is a general-purpose encoder; long statements can be truncated at its 256 word-piece limit.")
+            warnings.append("The fine-tuned MiniLM model can truncate long statements at its 256 word-piece limit." if finetuned else
+                            "MiniLM is a general-purpose encoder; long statements can be truncated at its 256 word-piece limit.")
             try:
                 index = self._index(method, records, revision, settings)
                 ranked = search_index(index, query, k)
             except Exception:
                 method = "tfidf"
-                warnings.append("Semantic retrieval is unavailable locally. Using TF-IDF instead; install optional dependencies and run the explicit model setup command. No model was downloaded.")
+                warnings.append("The fine-tuned model is not installed locally. Using TF-IDF instead; install the optional semantic dependencies and run `python -m app.retrieval.setup_model --download-trained`. No model was downloaded." if finetuned else
+                                "Semantic retrieval is unavailable locally. Using TF-IDF instead; install optional dependencies and run the explicit model setup command. No model was downloaded.")
                 index = self._index(method, records, revision, settings)
                 ranked = search_index(index, query, k)
         else:
@@ -65,7 +68,20 @@ class SimilarProblemService:
                 attribution=problem.attribution, license_url=problem.license_url))
         if not matches:
             warnings.append("No positive-similarity candidates were found; try a concise description of the task and its conditions.")
-        return SimilarResponse(query=query, query_source=query_source, requested_method=settings.method, retrieval_method=method, catalog_revision=revision, reranking=reranking, uncovered_topics=uncovered, matches=matches, warnings=warnings)
+        return SimilarResponse(query=query, query_source=query_source, requested_method=settings.method, retrieval_method=method, catalog_revision=revision, reranking=reranking, embedding_model=settings.model if method == "semantic" else None, uncovered_topics=uncovered, matches=matches, warnings=warnings)
+
+    @staticmethod
+    def _choose(settings: RetrievalSettings, method: str | None) -> RetrievalSettings:
+        """Apply a per-search choice; None keeps the configured settings."""
+        if method is None:
+            return settings
+        if method == "tfidf":
+            return settings.model_copy(update={"method": "tfidf"})
+        if method == "finetuned":
+            # A configured fine-tuned folder is kept; otherwise use its default folder.
+            folder = settings.model_dir if settings.model == FINETUNED_MODEL_ID else DEFAULT_FINETUNED_DIR
+            return settings.model_copy(update={"method": "semantic", "model": FINETUNED_MODEL_ID, "model_dir": folder})
+        raise ValueError("Unknown retrieval method")
 
     @staticmethod
     def _index(method, records, revision, settings):

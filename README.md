@@ -12,7 +12,7 @@ It gives you three things:
 
 The whole project runs on a **₹0 budget**: free tools only, and the AI is called only when you ask for an analysis.
 
-> **Status:** Stages 0–6 are complete, plus the local part of Stage 8 (security, logging, CI). Stage 7 (fine-tuning the local retrieval model) is in progress: the data (301 records, 150 queries with a frozen test split) and training code are ready, and training runs on a separate GPU PC ([how](docs/RETRIEVAL.md#training-on-a-gpu-pc)). Online hosting is planned. See the [roadmap](docs/ROADMAP.md).
+> **Status:** Stages 0–6 are complete, plus the local part of Stage 8 (security, logging, CI). Stage 7 is complete: a fine-tuned local retrieval model passed its pre-stated held-out test (raw recall@5 0.497 vs 0.325, MRR 0.878 vs 0.602; labels from automated review, not human-reviewed) and is available as an option ([results and setup](docs/RETRIEVAL.md#held-out-result-passed-scored-once-on-2026-12-06)). TF-IDF stays the default. Online hosting is planned. See the [roadmap](docs/ROADMAP.md).
 
 ---
 

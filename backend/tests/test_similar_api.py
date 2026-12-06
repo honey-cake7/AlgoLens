@@ -142,3 +142,48 @@ def test_retrieval_deadline_preserves_analysis(monkeypatch):
         response = client.post("/api/v1/analyze", json={"statement": QUERY})
     assert response.status_code == 200 and response.json()["retrieval_warning"]
     assert len(response.json()["hints"]) == 3
+
+
+def test_per_search_finetuned_choice_uses_the_finetuned_model(monkeypatch, tmp_path):
+    from app.services import similar_problem_service
+    from app.retrieval.config import FINETUNED_MODEL_ID
+
+    class MockEncoder:
+        def encode(self, sentences, **kwargs):
+            return [[1, 0] for _ in sentences]
+    loads = []
+    cache.clear_cache()
+    monkeypatch.setattr(similar_problem_service, "DEFAULT_FINETUNED_DIR", tmp_path / "ft")
+    monkeypatch.setattr(cache, "load_local_encoder", lambda folder, model: loads.append((folder, model)) or MockEncoder())
+    with TestClient(create_app()) as client:  # the server default stays TF-IDF
+        chosen = client.post("/api/v1/similar", json={"statement": QUERY, "method": "finetuned"}).json()
+        default = client.post("/api/v1/similar", json={"statement": QUERY}).json()
+    assert chosen["requested_method"] == chosen["retrieval_method"] == "semantic"
+    assert chosen["embedding_model"] == FINETUNED_MODEL_ID and loads == [(tmp_path / "ft", FINETUNED_MODEL_ID)]
+    assert default["retrieval_method"] == "tfidf" and default["embedding_model"] is None
+    cache.clear_cache()
+
+
+def test_per_search_finetuned_choice_falls_back_visibly_when_not_installed(monkeypatch, tmp_path):
+    from app.services import similar_problem_service
+    cache.clear_cache()
+    monkeypatch.setattr(similar_problem_service, "DEFAULT_FINETUNED_DIR", tmp_path / "missing")
+    with TestClient(create_app()) as client:
+        data = client.post("/api/v1/similar", json={"statement": QUERY, "method": "finetuned"}).json()
+    assert data["requested_method"] == "semantic" and data["retrieval_method"] == "tfidf" and data["embedding_model"] is None
+    assert any("--download-trained" in warning and "No model was downloaded" in warning for warning in data["warnings"])
+    cache.clear_cache()
+
+
+def test_per_search_tfidf_choice_overrides_a_semantic_server_default(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL_METHOD", "semantic")
+    monkeypatch.setattr(cache, "load_local_encoder", lambda *_: pytest.fail("Word match must not load a model"))
+    with TestClient(create_app()) as client:
+        data = client.post("/api/v1/similar", json={"statement": QUERY, "method": "tfidf"}).json()
+    assert data["requested_method"] == data["retrieval_method"] == "tfidf"
+
+
+@pytest.mark.parametrize("method", ["semantic", "bm25", "", 1, "FINETUNED"])
+def test_per_search_method_rejects_unknown_values(method):
+    with TestClient(create_app()) as client:
+        assert client.post("/api/v1/similar", json={"statement": QUERY, "method": method}).status_code == 422

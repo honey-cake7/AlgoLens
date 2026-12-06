@@ -2,13 +2,19 @@ import type { SimilarResponse } from '../types/retrieval'
 
 const difficultyDots: Record<string, number> = { easy: 1, medium: 2, hard: 3 }
 
-export default function SimilarProblems({ result, collapsed = false }: { result: SimilarResponse; collapsed?: boolean }) {
-  const method = (result.retrieval_method === 'tfidf' ? 'TF-IDF' : 'Local semantic') + (result.reranking === 'task_cues' ? ' + task cues' : '')
+export default function SimilarProblems({ result, collapsed = false, updating = false }: { result: SimilarResponse; collapsed?: boolean; updating?: boolean }) {
+  const model = result.retrieval_method === 'tfidf' ? 'TF-IDF word match' : result.embedding_model === 'algolens/minilm-ft' ? 'Fine-tuned model' : 'Local semantic'
+  const cues = result.reranking === 'task_cues' ? ' + task cues' : ''
+  const method = model + cues
+  // Short form for each match's score line, which must fit narrow screens.
+  const shortMethod = (result.retrieval_method === 'tfidf' ? 'TF-IDF' : result.embedding_model === 'algolens/minilm-ft' ? 'Fine-tuned' : 'Local semantic') + cues
+  const fellBack = result.requested_method === 'semantic' && result.retrieval_method === 'tfidf'
   const top = Math.max(...result.matches.map(item => item.similarity_score), 0.0001)
-  return <section id="r-similar" aria-label="Similar practice problems" className="rise mt-8 border-t border-rule pt-6">
+  return <section id="r-similar" aria-label="Similar practice problems" aria-busy={updating} className={`rise mt-8 border-t border-rule pt-6 transition-opacity ${updating ? 'opacity-60' : ''}`}>
     <p className="eyebrow">From your text · Local catalog</p>
     <h3 className="mt-1 font-display text-xl font-semibold">Similar Problems</h3>
     <p className="mt-2 text-sm leading-6 text-ink-2">Practice problems whose task reads most like {result.query_source === 'raw_statement' ? 'your text' : 'the AI simplification (not independently verified)'}.</p>
+    {fellBack && <p role="note" className="mt-3 rounded-xl border border-warn/50 bg-warn-soft p-3 text-sm leading-6 text-ink"><strong>The model you chose is not available on the server.</strong> These results use word match instead. To install the fine-tuned model, run <code>python -m app.retrieval.setup_model --download-trained</code> in the backend.</p>}
     {(result.uncovered_topics?.length ?? 0) > 0 && <p role="note" className="mt-3 rounded-xl border border-warn/50 bg-warn-soft p-3 text-sm leading-6 text-ink"><strong>No close match in this catalog.</strong> Your statement mentions {result.uncovered_topics!.join(', ')}, which no practice problem here covers yet. The results below are probably a different kind of task.</p>}
     <details className="mt-3 text-xs leading-5 text-ink-2"><summary className="caret font-mono text-ink-3">About these scores · {method}</summary>
       <p className="mt-2">{result.reranking === 'task_cues' ? 'Scores blend textual similarity with keyword-based task cues.' : 'Cosine scores rank textual similarity.'} They are not confidence probabilities or proof of the same algorithm.</p>
@@ -26,7 +32,7 @@ export default function SimilarProblems({ result, collapsed = false }: { result:
         <ul aria-label="Catalog technique tags" className="mt-3 flex flex-wrap gap-1.5">{item.technique_tags.map(tag => <li key={tag} className="rounded-md border border-rule px-1.5 py-0.5 font-mono text-[0.68rem] text-ink-2">{tag.replaceAll('_', ' ')}</li>)}</ul>
         <div className="mt-3 flex items-center gap-3">
           <div className="score-bar flex-1" aria-hidden="true"><span style={{ ['--w' as string]: `${Math.max(4, (item.similarity_score / top) * 100)}%` }} /></div>
-          <p className="shrink-0 font-mono text-[0.68rem] text-ink-2">{result.reranking === 'task_cues' ? 'Blended score' : 'Cosine score'}: {item.similarity_score.toFixed(3)} · {method}</p>
+          <p className="shrink-0 font-mono text-[0.68rem] text-ink-2">{result.reranking === 'task_cues' ? 'Blended score' : 'Cosine score'}: {item.similarity_score.toFixed(3)} · {shortMethod}</p>
         </div>
         <p className="mt-2 break-words text-xs leading-5 text-ink-3">{item.explanation}</p>
         {item.source_type === 'external_curated' && item.source_url && <a className="mt-2 inline-block break-all font-mono text-xs font-medium text-accent underline underline-offset-4" href={item.source_url} target="_blank" rel="noopener noreferrer">Open original problem (external site)</a>}

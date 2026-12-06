@@ -1,7 +1,7 @@
 import type { AnalyzeResponse, HealthResponse } from '../types/api'
 import type { AlgorithmicAssessment } from '../types/algorithmic'
 import { isAlgorithmicAssessment } from './algorithmicValidation'
-import type { SimilarResponse } from '../types/retrieval'
+import type { MatchingChoice, SimilarResponse } from '../types/retrieval'
 import { isSimilarResponse } from './retrievalValidation'
 
 // Empty by default: requests go to /api on the page's own origin, which the
@@ -59,7 +59,7 @@ function isAnalysis(value: unknown): value is AnalyzeResponse {
     value.hints.every((item, index) => isRecord(item) && item.level === index + 1 && isText(item.text))
 }
 
-async function postStatement(statement: string, signal: AbortSignal, endpoint: 'analyze' | 'assess' | 'similar'): Promise<unknown> {
+async function postStatement(statement: string, signal: AbortSignal, endpoint: 'analyze' | 'assess' | 'similar', extra: Record<string, string> = {}): Promise<unknown> {
   // Longer than the backend's bounded 30s default (40s configurable maximum).
   const timeout = AbortSignal.timeout(45_000)
   let response: Response
@@ -67,7 +67,7 @@ async function postStatement(statement: string, signal: AbortSignal, endpoint: '
     response = await fetch(`${baseUrl}/api/v1/${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ statement: statement.trim() }),
+      body: JSON.stringify({ statement: statement.trim(), ...extra }),
       signal: AbortSignal.any([signal, timeout]),
     })
   } catch (error) {
@@ -128,8 +128,8 @@ export async function assessProblem(statement: string, signal: AbortSignal): Pro
   return data
 }
 
-export async function findSimilarProblems(statement: string, signal: AbortSignal): Promise<SimilarResponse> {
-  const data = await postStatement(statement, signal, 'similar')
+export async function findSimilarProblems(statement: string, signal: AbortSignal, method?: MatchingChoice): Promise<SimilarResponse> {
+  const data = await postStatement(statement, signal, 'similar', method ? { method } : {})
   if (!isSimilarResponse(data)) throw new Error('The API returned an unexpected practice search format. Please try again.')
   return data
 }

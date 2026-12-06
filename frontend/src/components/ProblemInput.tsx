@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react'
 import { MAX_STATEMENT_LENGTH, MIN_STATEMENT_LENGTH } from '../types/api'
+import type { MatchingChoice } from '../types/retrieval'
 import { isLinkOnly, LINK_ONLY_MESSAGE } from '../utils/linkOnly'
 import PasteChecklist from './PasteChecklist'
 
@@ -8,13 +9,16 @@ interface ProblemInputProps {
   loading: boolean
   assessing: boolean
   searching: boolean
+  matching: MatchingChoice
+  rematching: boolean
+  onMatching: (choice: MatchingChoice) => void
   onChange: (statement: string) => void
   onAnalyze: () => void
   onAssess: () => void
   onSimilar: () => void
 }
 
-export default function ProblemInput({ statement, loading, assessing, searching, onChange, onAnalyze, onAssess, onSimilar }: ProblemInputProps) {
+export default function ProblemInput({ statement, loading, assessing, searching, matching, rematching, onMatching, onChange, onAnalyze, onAssess, onSimilar }: ProblemInputProps) {
   // Count Unicode code points, as Python does, rather than UTF-16 code units.
   const count = Array.from(statement.trim()).length
   const linkOnly = isLinkOnly(statement)
@@ -50,6 +54,15 @@ export default function ProblemInput({ statement, loading, assessing, searching,
           <button type="button" disabled={!valid || loading} onClick={onSimilar} className="btn btn-line py-2.5">{searching ? 'Searching…' : 'Find similar problems'}</button>
         </div>
         <p className="mt-2 text-center font-mono text-[0.68rem] text-ink-3">These two run offline and use no AI.</p>
+        <fieldset className="mt-4 min-w-0" disabled={loading} aria-busy={rematching}>
+          <legend className="text-sm font-semibold">Similar-problem matching</legend>
+          <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl border border-rule p-1">
+            {([['tfidf', 'Word match'], ['finetuned', 'Fine-tuned model']] as const).map(([value, label]) => <label key={value} className={`relative cursor-pointer rounded-lg px-3 py-2 text-center text-sm font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${matching === value ? 'bg-ink text-paper' : 'text-ink-2 hover:text-ink'}`}>
+              <input type="radio" name="matching" value={value} checked={matching === value} onChange={() => onMatching(value)} className="sr-only" />{label}
+            </label>)}
+          </div>
+          <p className="mt-1.5 text-xs leading-5 text-ink-3">{matching === 'tfidf' ? 'Ranks by shared words plus task cues. Works everywhere.' : 'Ranks by meaning with the locally trained model plus task cues. Needs the model installed on the server; otherwise word match is used and a note says so.'}{rematching ? ' Updating results…' : ''}</p>
+        </fieldset>
       </form>
     </section>
   )

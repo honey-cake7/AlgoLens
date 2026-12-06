@@ -12,7 +12,7 @@ import ThemeToggle from './components/ThemeToggle'
 import Backdrop from './components/Backdrop'
 import { usePageScroll, useScrollProgress } from './hooks/useScrollEffects'
 import { analyzeProblem, assessProblem, findSimilarProblems } from './services/api'
-import type { SimilarResponse } from './types/retrieval'
+import type { MatchingChoice, SimilarResponse } from './types/retrieval'
 import type { AnalyzeResponse } from './types/api'
 import type { AlgorithmicAssessment } from './types/algorithmic'
 
@@ -28,6 +28,10 @@ export default function App() {
   const [analysis, setAnalysis] = useState<AnalyzeResponse | null>(null)
   const [assessment, setAssessment] = useState<AlgorithmicAssessment | null>(null)
   const [similar, setSimilar] = useState<SimilarResponse | null>(null)
+  // Ranking for similar problems; word match (TF-IDF) is the default.
+  const [matching, setMatching] = useState<MatchingChoice>('tfidf')
+  const [rematching, setRematching] = useState(false)
+  const similarRequest = useRef<AbortController | null>(null)
   const [operation, setOperation] = useState<Operation | null>(null)
   const loading = operation !== null
   const [error, setError] = useState<string | null>(null)
@@ -36,9 +40,42 @@ export default function App() {
   const { scrolled, bar } = usePageScroll()
   const hero = useScrollProgress<HTMLElement>('exit', undefined, 0)
 
-  useEffect(() => () => request.current?.abort(), [])
+  useEffect(() => () => { request.current?.abort(); similarRequest.current?.abort() }, [])
+
+  function stopRematch() {
+    similarRequest.current?.abort()
+    similarRequest.current = null
+    setRematching(false)
+  }
+
+  // Reruns only the similar-problems search; the analysis and assessment stay.
+  async function rematch(choice: MatchingChoice) {
+    stopRematch()
+    const controller = new AbortController()
+    similarRequest.current = controller
+    setRematching(true)
+    setError(null)
+    try {
+      const result = await findSimilarProblems(statement, controller.signal, choice)
+      if (!controller.signal.aborted) setSimilar(result)
+    } catch (failure) {
+      if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'The request failed. Please try again.')
+    } finally {
+      if (similarRequest.current === controller) {
+        similarRequest.current = null
+        setRematching(false)
+      }
+    }
+  }
+
+  function chooseMatching(choice: MatchingChoice) {
+    if (choice === matching) return
+    setMatching(choice)
+    if (similar && !request.current) void rematch(choice)
+  }
 
   function changeStatement(value: string) {
+    stopRematch()
     setStatement(value)
     setAnalysis(null)
     setAssessment(null)
@@ -51,6 +88,7 @@ export default function App() {
     if (request.current) return
     const controller = new AbortController()
     request.current = controller
+    stopRematch()
     setOperation(mode)
     setError(null)
     setAnalysis(null)
@@ -63,7 +101,7 @@ export default function App() {
         const result = await assessProblem(statement, controller.signal)
         if (!controller.signal.aborted) setAssessment(result)
       } else if (mode === 'similar') {
-        const result = await findSimilarProblems(statement, controller.signal)
+        const result = await findSimilarProblems(statement, controller.signal, matching)
         if (!controller.signal.aborted) setSimilar(result)
       } else {
         const result = await analyzeProblem(statement, controller.signal)
@@ -71,6 +109,9 @@ export default function App() {
           setAnalysis(result)
           setAssessment(result.deterministic)
           setSimilar(result.similar_problems ?? null)
+          // Full analysis searches with the server default; redo it when that differs from the choice.
+          const embedded = result.similar_problems
+          if (embedded && (matching === 'finetuned' || embedded.requested_method !== 'tfidf')) void rematch(matching)
         }
       }
     } catch (failure) {
@@ -129,7 +170,7 @@ export default function App() {
         </section>
 
         <div id="workspace" className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <ProblemInput statement={statement} loading={loading} assessing={operation === 'assessment'} searching={operation === 'similar'} onChange={changeStatement} onAnalyze={() => handleAnalyze()} onAssess={() => handleAnalyze('assessment')} onSimilar={() => handleAnalyze('similar')} />
+          <ProblemInput statement={statement} loading={loading} assessing={operation === 'assessment'} searching={operation === 'similar'} matching={matching} rematching={rematching} onMatching={chooseMatching} onChange={changeStatement} onAnalyze={() => handleAnalyze()} onAssess={() => handleAnalyze('assessment')} onSimilar={() => handleAnalyze('similar')} />
           <section ref={results} aria-labelledby="result-title" className="panel min-w-0 scroll-mt-20">
             <div className="mb-5 flex items-center gap-3"><span className="step">02</span><h2 id="result-title" className="font-display text-xl font-semibold">Explore the analysis</h2></div>
             <ResultNav items={navItems} />
@@ -146,7 +187,7 @@ export default function App() {
             {assessment && <AlgorithmicResult result={assessment} />}
             {analysis && <AnalysisResult analysis={analysis} />}
             {analysis?.retrieval_warning && <p role="status" className="mt-4 rounded-xl bg-warn-soft p-3 text-sm text-ink">{analysis.retrieval_warning}</p>}
-            {similar && <SimilarProblems key={similar.query} result={similar} collapsed={Boolean(analysis)} />}
+            {similar && <SimilarProblems key={similar.query} result={similar} collapsed={Boolean(analysis)} updating={rematching} />}
           </section>
         </div>
 

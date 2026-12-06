@@ -104,7 +104,7 @@ def main(argv=None):
         download_base()
     if args.download_trained:
         try:
-            marker = download_trained()
+            marker = download_trained(TRAINED_MODEL_RELEASE)
         except SetupError as error:
             parser.exit(1, f"{error}\n")
         print(f"Installed fine-tuned model {marker['model']} (revision {marker['revision'][:12]}) in {DEFAULT_FINETUNED_DIR}.")

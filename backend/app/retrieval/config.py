@@ -17,7 +17,10 @@ DEFAULT_FINETUNED_DIR = REPOSITORY_ROOT / ".cache" / "models" / "algolens-minilm
 # Pinned after the model is published as a GitHub Release asset. The explicit
 # `setup_model --download-trained` command refuses to run while these are None
 # and rejects any download whose sha256 differs.
-TRAINED_MODEL_RELEASE: dict = {"url": None, "sha256": None}
+TRAINED_MODEL_RELEASE: dict = {
+    "url": "https://github.com/honey-cake7/AlgoLens/releases/download/model-v1/algolens-minilm-ft-20261206.zip",
+    "sha256": "9d6662ef03c9d444d0393eed6440dd2f32748393b6d7f27953ff4d15f29b88da",
+}
 # Task-cue blend weight, selected on the dev split only (docs/RETRIEVAL.md).
 CUE_WEIGHT = 0.2
 

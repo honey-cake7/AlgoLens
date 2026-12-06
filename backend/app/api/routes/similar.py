@@ -12,6 +12,6 @@ router = APIRouter()
 def similar(request: SimilarRequest, service: Annotated[SimilarProblemService, Depends(get_similar_service)]) -> SimilarResponse:
     """CPU work runs in FastAPI's worker pool, without any LLM dependency."""
     try:
-        return service.search(request.statement, request.k)
+        return service.search(request.statement, request.k, method=request.method)
     except Exception:
         raise HTTPException(status_code=503, detail={"code": "retrieval_unavailable", "message": "Local practice search is unavailable. Check the retrieval settings and catalog."}) from None

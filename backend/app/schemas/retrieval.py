@@ -63,6 +63,9 @@ class PracticeProblem(RetrievalModel):
 
 class SimilarRequest(StatementRequest):
     k: int | None = Field(default=None, ge=1, le=20, strict=True)
+    # Optional per-search choice made in the browser. None keeps the server's
+    # configured method; "finetuned" asks for the Stage 7 model (decision 029).
+    method: Literal["tfidf", "finetuned"] | None = None
 
 
 class SimilarMatch(RetrievalModel):
@@ -95,6 +98,8 @@ class SimilarResponse(RetrievalModel):
     retrieval_method: Method
     catalog_revision: Text
     reranking: Literal["none", "task_cues"] = "none"
+    # The local embedding model that ranked the matches; None for TF-IDF.
+    embedding_model: Text | None = None
     # Query topics with no catalog coverage (from task cues); empty means none detected,
     # which is not proof that a strong match exists.
     uncovered_topics: list[Text] = Field(default_factory=list)
