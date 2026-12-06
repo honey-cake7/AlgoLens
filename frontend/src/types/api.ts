@@ -4,6 +4,8 @@ import type { SimilarResponse } from './retrieval'
 export interface HealthResponse {
   status: 'ok'
   service: 'algolens-api'
+  /** Whether the fine-tuned matching model works on this server; absent from older servers. */
+  finetuned_available?: boolean
 }
 
 // Keep these limits in sync with backend/app/schemas/analysis.py.

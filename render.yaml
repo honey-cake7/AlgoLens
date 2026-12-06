@@ -1,0 +1,34 @@
+# Render Blueprint for the AlgoLens API (decision 030): one free web service,
+# word-match search only (no PyTorch, so it fits the free 512 MB instance).
+# The frontend is hosted separately on Vercel. See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: algolens-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    # Deploy a new commit on main only after the GitHub CI checks pass.
+    autoDeployTrigger: checksPass
+    envVars:
+      # Render needs a full version here; CI also tests Python 3.13.
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      # Demo mode: no Groq calls. To turn on AI analysis, add a GROQ_API_KEY
+      # secret and set LLM_PROVIDER=groq in the Render dashboard.
+      - key: LLM_PROVIDER
+        value: fake
+      - key: GROQ_REQUESTS_PER_MINUTE
+        value: "5"
+      - key: RETRIEVAL_METHOD
+        value: tfidf
+      # One math thread suits the 0.1 CPU and keeps NumPy from reserving
+      # a buffer per host core (measured: 589 MB committed -> 138 MB).
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      # The Vercel address of the frontend, e.g. https://algolens.vercel.app.
+      # Render asks for it when the Blueprint is created.
+      - key: CORS_ORIGINS
+        sync: false

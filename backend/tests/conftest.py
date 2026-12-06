@@ -5,6 +5,7 @@ import socket
 import pytest
 
 from app.core import config
+from app.services import similar_problem_service
 
 
 @pytest.fixture(autouse=True)
@@ -21,6 +22,8 @@ def offline_environment(monkeypatch, tmp_path):
         "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
     }.items():
         monkeypatch.setenv(name, value)
+    # A developer's installed fine-tuned model must not change test results.
+    monkeypatch.setattr(similar_problem_service, "DEFAULT_FINETUNED_DIR", tmp_path / "absent-finetuned")
 
     original_connect = socket.socket.connect
     original_connect_ex = socket.socket.connect_ex
