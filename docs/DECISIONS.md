@@ -171,3 +171,15 @@ Success margin, stated in advance: on the frozen test split, raw queries, fine-t
 Training runs on the user's separate NVIDIA PC through an explicit script (`scripts/train_gpu.ps1`); a GPU is allowed for training only. The model returns as a GitHub Release asset whose sha256 is pinned in the repository. It is downloaded only by an explicit setup command and loaded local-only on CPU. Tests and CI never train or download.
 
 Outcome (2026-12-06): the model trained on the GPU PC (best dev epoch 4 of 4, dev raw + cues R@5 0.503, MRR 0.815) was published as release `model-v1` and pinned by sha256 `9d6662ef…88da`. The test split was scored once, afterwards: raw fine-tuned + cues R@5 0.497 and MRR 0.878 against the required 0.375 and 0.652. The margin is met, so `algolens/minilm-ft` is offered as an option through `RETRIEVAL_METHOD=semantic` and `EMBEDDING_MODEL=algolens/minilm-ft`. TF-IDF + cues stays the default. Nothing was retuned after the test scores; a later model needs a new frozen test split or must report these as already-seen results.
+
+## 030 — Free hosting: one container on a Hugging Face Space
+
+On 2026-12-06 the user chose to host AlgoLens online on a free Hugging Face Space (Docker, CPU basic), as one container. FastAPI serves the built frontend (`FRONTEND_DIST`) and the API on one address, so the page's relative `/api` calls need no CORS. Free hosts with 512 MB RAM were rejected because they cannot hold CPU PyTorch and the fine-tuned model; Vercel for the frontend was not needed.
+
+- **Cost:** ₹0. Free CPU Space, no card, no paid fallback. If the free tier changes, the site stops.
+- **Model:** downloaded once at image build time by the existing explicit setup command, with the pinned sha256 (decision 029). The running app loads it offline and never downloads.
+- **Defaults:** `LLM_PROVIDER=fake` and `RETRIEVAL_METHOD=tfidf`. Live Groq calls happen only if the user adds a `GROQ_API_KEY` secret and `LLM_PROVIDER=groq` in the Space settings, capped at `GROQ_REQUESTS_PER_MINUTE=5` for the whole server.
+- **Headers:** API paths keep the strict policy. Page and asset responses get a page policy that allows only the site's own files and API, no inline scripts, and framing only by huggingface.co. The inline theme script moved to `frontend/public/theme-init.js` for this.
+- **Deploy:** manual GitHub Actions workflow (`deploy-space.yml`), using the user's `HF_TOKEN` secret and `HF_SPACE` variable. It copies `main` with the Space card as README and force-pushes it to the Space, which builds the Dockerfile. Nothing deploys on push.
+- **Out of scope:** authentication, a database, paid monitoring and custom domains.
+

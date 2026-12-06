@@ -18,7 +18,7 @@ def offline_environment(monkeypatch, tmp_path):
         "RETRIEVAL_METHOD": "tfidf", "RETRIEVAL_TOP_K": "5", "RETRIEVAL_RERANK": "cues",
         "EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
         "EMBEDDING_CACHE_DIR": str(tmp_path / "absent-model"),
-        "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "FRONTEND_DIST": "",
     }.items():
         monkeypatch.setenv(name, value)
 

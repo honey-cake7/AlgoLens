@@ -4,6 +4,9 @@
   JSON parsing. Pydantic's 20,000-character limit only applies after the whole
   body has been read and parsed, so without this a huge body costs memory/CPU.
 - SecurityHeadersMiddleware adds conservative headers to every API response.
+  When the built frontend is served too (decision 030), page and asset
+  responses get a page policy instead: the strict API policy would block the
+  page's own scripts, styles and fonts.
 - ProviderRateLimiter caps live provider calls per minute so a script, another
   tab, or a LAN client (if someone binds 0.0.0.0) cannot drain the free quota.
   It is per process and in memory: a local safeguard, not authentication.
@@ -27,6 +30,22 @@ SECURITY_HEADERS = [
 ]
 # FastAPI's interactive docs load their own scripts/styles, so they keep defaults.
 DOCS_PATHS = ("/docs", "/redoc", "/openapi.json")
+API_PREFIX = "/api/"
+# Pages may load only this site's own files and call only this site's API.
+# Inline style attributes are used by components (score bars), and Vite inlines
+# small font files into the CSS as data: URLs; inline scripts are not allowed. Only huggingface.co may frame the app (its Space page).
+PAGE_POLICY = (b"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+               b"font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; "
+               b"frame-ancestors https://huggingface.co")
+PAGE_HEADERS = [
+    (b"x-content-type-options", b"nosniff"),
+    (b"referrer-policy", b"no-referrer"),
+    (b"content-security-policy", PAGE_POLICY),
+]
+# Vite puts a content hash in every file name under /assets/, so those can be
+# cached for good; everything else (index.html) is revalidated on each visit.
+ASSET_CACHE = (b"cache-control", b"public, max-age=31536000, immutable")
+PAGE_CACHE = (b"cache-control", b"no-cache")
 
 
 def _json_error(status: int, code: str, message: str):
@@ -83,17 +102,24 @@ class BodySizeLimitMiddleware:
 
 
 class SecurityHeadersMiddleware:
-    def __init__(self, app):
-        self.app = app
+    def __init__(self, app, serve_pages: bool = False):
+        self.app, self.serve_pages = app, serve_pages
+
+    def _headers_for(self, path: str, status: int):
+        if not self.serve_pages or path.startswith(API_PREFIX):
+            return SECURITY_HEADERS
+        # Only a found asset may be cached for good; a 404 must not stick.
+        return PAGE_HEADERS + [ASSET_CACHE if path.startswith("/assets/") and status == 200 else PAGE_CACHE]
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope.get("path", "").startswith(DOCS_PATHS):
+        path = scope.get("path", "")
+        if scope["type"] != "http" or path.startswith(DOCS_PATHS):
             return await self.app(scope, receive, send)
-
         async def with_headers(message):
             if message["type"] == "http.response.start":
+                headers = self._headers_for(path, message.get("status", 200))
                 existing = {name.lower() for name, _ in message.get("headers", [])}
-                message["headers"] = list(message.get("headers", [])) + [item for item in SECURITY_HEADERS if item[0] not in existing]
+                message["headers"] = list(message.get("headers", [])) + [item for item in headers if item[0] not in existing]
             await send(message)
 
         await self.app(scope, receive, with_headers)

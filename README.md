@@ -12,7 +12,7 @@ It gives you three things:
 
 The whole project runs on a **₹0 budget**: free tools only, and the AI is called only when you ask for an analysis.
 
-> **Status:** Stages 0–6 are complete, plus the local part of Stage 8 (security, logging, CI). Stage 7 is complete: a fine-tuned local retrieval model passed its pre-stated held-out test (raw recall@5 0.497 vs 0.325, MRR 0.878 vs 0.602; labels from automated review, not human-reviewed) and is available as an option ([results and setup](docs/RETRIEVAL.md#held-out-result-passed-scored-once-on-2026-12-06)). TF-IDF stays the default. Online hosting is planned. See the [roadmap](docs/ROADMAP.md).
+> **Status:** Stages 0–6 are complete, plus the local part of Stage 8 (security, logging, CI). Stage 7 is complete: a fine-tuned local retrieval model passed its pre-stated held-out test (raw recall@5 0.497 vs 0.325, MRR 0.878 vs 0.602; labels from automated review, not human-reviewed) and is available as an option ([results and setup](docs/RETRIEVAL.md#held-out-result-passed-scored-once-on-2026-12-06)). TF-IDF stays the default. AlgoLens can be hosted for free as one container on a Hugging Face Space ([how](docs/DEPLOYMENT.md)). See the [roadmap](docs/ROADMAP.md).
 
 ---
 
@@ -296,7 +296,7 @@ Requests take `{"statement": "..."}` with 20–20,000 characters. Errors always 
 - **Hints are not secret.** All three arrive together; the reveal buttons are a study aid.
 - **The constraint reader covers common English patterns only.** Unusual wording and symbolic formulas are reported as unknown rather than guessed. Feasibility labels are rough guides, not judge verdicts.
 - **The catalog is small (72 problems).** Topics such as string matching, number theory, games and max flow are missing.
-- **No login and no online hosting yet.** The app is meant to run on your own computer or Wi-Fi.
+- **No login.** The app runs on your own computer or Wi-Fi, or as a free public Hugging Face Space ([hosting](docs/DEPLOYMENT.md)) that anyone with the link can use.
 
 What AlgoLens deliberately does **not** use: databases, web scraping, paid APIs, model training, or automatic retries and fallbacks.
 
@@ -312,6 +312,7 @@ What AlgoLens deliberately does **not** use: databases, web scraping, paid APIs,
 | [LABEL_REVIEW.md](docs/LABEL_REVIEW.md) | Labelling policy and the sign-off checklist |
 | [EVALUATION.md](docs/EVALUATION.md) | Checklist for reviewing real AI hints |
 | [SECURITY.md](docs/SECURITY.md) | Security review: issues found and fixed |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Free hosting on a Hugging Face Space |
 | [DECISIONS.md](docs/DECISIONS.md) | Log of every important design decision |
 | [ROADMAP.md](docs/ROADMAP.md) | Stages 0–8: done and planned |
 | [LEARNING_LOG.md](docs/LEARNING_LOG.md) | Notes and lessons along the way |
